@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Welcome to SITER Academy Norway. Discover learning opportunities and take your next step with us.">
+  <meta name="theme-color" content="#10243a">
+  <title>Welcome to SITER Academy Norway</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10243a;
+      --blue: #245b83;
+      --gold: #e7b75a;
+      --ink: #203044;
+      --muted: #64748b;
+      --paper: #f5f8fb;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #e8edf2;
+      backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; color: var(--navy); letter-spacing: -.3px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; color: var(--navy); background: #f8e9c9; font-size: 20px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 600; color: #45566a; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 14px;
+      background: var(--gold); color: var(--navy); transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: #f0c875; }
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background: radial-gradient(ellipse at 82% 18%, rgba(74,132,170,.35), transparent 36%), linear-gradient(120deg, #10243a, #173e5d 68%, #245b83);
+      padding: 104px 0 112px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px; right: -150px; bottom: -250px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { margin: 18px 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.08; letter-spacing: -2.5px; }
+    .hero p { max-width: 620px; margin: 0 0 30px; color: #dce7f0; font-size: 18px; }
+    .hero .button { padding: 14px 24px; }
+    .welcome-note { margin-top: 22px; color: #c3d3e0; font-size: 13px; }
+    section { padding: 76px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 8px 0 12px; color: var(--navy); font-size: clamp(28px, 4vw, 38px); letter-spacing: -1px; line-height: 1.2; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+    .intro-panel { padding: 30px; border-radius: 16px; background: var(--paper); border: 1px solid #e8eef4; }
+    .intro-panel strong { display: block; color: var(--navy); font-size: 20px; margin-bottom: 10px; }
+    .intro-panel p { margin: 0; color: var(--muted); }
+    .features { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: white; padding: 26px; border: 1px solid #e7edf3; border-radius: 14px; }
+    .card-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #f8e9c9; font-size: 20px; }
+    .card h3 { margin: 18px 0 8px; color: var(--navy); font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .cta { text-align: center; background: white; }
+    .cta-inner { padding: 48px 28px; border-radius: 18px; background: var(--navy); color: white; }
+    .cta h2 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); }
+    .cta p { margin: 0 auto 24px; max-width: 580px; color: #d2deea; }
+    footer { padding: 28px 0; background: #0b1b2b; color: #c4d0dc; font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 78px 0 84px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 24px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="SITER Academy Norway home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SITER Academy <span style="font-weight:500">Norway</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#learning">Learning</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Learn · Grow · Achieve</div>
+        <h1>Welcome to<br>SITER Academy Norway</h1>
+        <p>We're glad you're here. Explore opportunities to learn, develop your skills, and take confident steps towards your future.</p>
+        <a class="button" href="#about">Discover SITER Academy</a>
+        <div class="welcome-note">A place to begin your next learning journey.</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container intro-grid">
+        <div class="section-heading">
+          <div class="eyebrow" style="color:#9a6b19">A warm welcome</div>
+          <h2>Your learning journey starts here.</h2>
+          <p>SITER Academy Norway welcomes learners, curious minds, and people ready to take their next step. This sample homepage introduces the academy and provides a starting point for its future website.</p>
+        </div>
+        <div class="intro-panel">
+          <strong>Welcome to our community</strong>
+          <p>We believe learning is a continuous journey. Stay curious, build your knowledge, and keep moving towards your goals with SITER Academy Norway.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="learning">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow" style="color:#9a6b19">Explore</div>
+          <h2>What you can discover</h2>
+          <p>These sample sections can be updated with the academy's confirmed courses, services, and student resources.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Learning opportunities</h3>
+            <p>Discover learning pathways and educational opportunities that support your ambitions.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3>Skills and development</h3>
+            <p>Build knowledge, strengthen practical skills, and prepare for new challenges.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">↗</div>
+            <h3>Your next steps</h3>
+            <p>Find useful information to help you explore possibilities and plan your learning journey.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-inner">
+          <h2>Ready to explore?</h2>
+          <p>Have a question or want to learn more about SITER Academy Norway? Get in touch with our team.</p>
+          <a class="button" href="mailto:info@siteracademy.no">Contact SITER Academy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> SITER Academy Norway. All rights reserved.</span>
+      <span>Welcome to your learning journey.</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
