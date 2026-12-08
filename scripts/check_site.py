@@ -115,6 +115,10 @@ def is_prefixed_canonical_page(relative: str) -> bool:
     return locale_for_path(relative) is not None
 
 
+def is_indexable_canonical_page(relative: str) -> bool:
+    return is_prefixed_canonical_page(relative) or relative.startswith("blogs/")
+
+
 errors: list[str] = []
 html_files = sorted(
     file for file in ROOT.rglob("*.html")
@@ -204,7 +208,7 @@ for file in html_files:
             errors.append(f"{relative}: expected exactly one H1, found {parser.h1_count}")
         if not parser.canonical.startswith(DOMAIN + "/"):
             errors.append(f"{relative}: missing or invalid absolute canonical URL")
-        elif prefixed_page:
+        elif is_indexable_canonical_page(relative):
             previous = canonical_owners.get(parser.canonical)
             if previous:
                 errors.append(f"{relative}: duplicate canonical also used by {previous}")
