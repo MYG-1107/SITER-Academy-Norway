@@ -193,8 +193,13 @@ else:
 
 shared_js = ROOT / "assets/js/site.js"
 shared_css = ROOT / "assets/css/site.css"
-if not shared_js.exists() or "closeOtherDropdowns" not in shared_js.read_text(encoding="utf-8"):
-    errors.append("assets/js/site.js must enforce one open navigation dropdown")
+if not shared_js.exists():
+    errors.append("assets/js/site.js is missing")
+else:
+    nav_script = shared_js.read_text(encoding="utf-8")
+    for required in ("closeOtherDropdowns", "pointerenter", "pointerleave", 'document.addEventListener("click"', 'event.key === "Escape"'):
+        if required not in nav_script:
+            errors.append(f"assets/js/site.js is missing navigation behaviour: {required}")
 if not shared_css.exists() or ".nav-dropdown .dropdown-menu" not in shared_css.read_text(encoding="utf-8"):
     errors.append("assets/css/site.css must provide dropdown and responsive navigation styles")
 
