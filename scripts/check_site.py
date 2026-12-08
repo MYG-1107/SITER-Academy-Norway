@@ -116,7 +116,7 @@ def is_prefixed_canonical_page(relative: str) -> bool:
 
 
 def is_indexable_canonical_page(relative: str) -> bool:
-    return is_prefixed_canonical_page(relative) or relative.startswith("blogs/")
+    return is_prefixed_canonical_page(relative)
 
 
 errors: list[str] = []
