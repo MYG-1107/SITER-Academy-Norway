@@ -850,3 +850,186 @@ input:focus, select:focus, textarea:focus {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================================
+   Refinement: photography, rotating homepage hero and menus
+   ========================================================== */
+
+/* Keep the dropdown connected to its trigger so the pointer
+   never crosses a dead zone before reaching submenu links. */
+.site-nav { position: relative; z-index: 220; }
+.nav-dropdown { position: relative; z-index: 221; }
+.nav-dropdown > summary::after {
+  content: none !important;
+  display: none !important;
+}
+.nav-dropdown > summary {
+  gap: 0;
+  padding-inline: 2px;
+}
+.nav-dropdown .dropdown-menu {
+  top: 100%;
+  z-index: 260;
+  padding: 8px;
+  pointer-events: auto;
+}
+.nav-dropdown .dropdown-menu a {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+.nav-dropdown[open] { z-index: 260; }
+@media (min-width: 901px) {
+  .nav-dropdown .dropdown-menu { margin-top: 0; }
+}
+
+/* Homepage image carousel */
+.hero-slider {
+  position: relative;
+  display: block;
+  min-height: clamp(560px, 68vh, 720px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080806;
+}
+.hero-slider::before,
+.hero-slider::after { display: none; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(70px, 9vw, 112px) 0 clamp(112px, 12vw, 150px);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .85s ease, visibility .85s ease;
+}
+.hero-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+.hero-slide::before,
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-slide::before {
+  background-image: var(--slide-image);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.015);
+}
+.hero-slide::after {
+  background:
+    linear-gradient(90deg, rgba(7, 7, 5, .93) 0%, rgba(8, 8, 6, .78) 48%, rgba(8, 8, 6, .35) 100%),
+    linear-gradient(0deg, rgba(8, 8, 6, .55), transparent 58%);
+}
+.hero-slide .container { position: relative; z-index: 2; }
+.hero-slide .hero-content { max-width: 790px; }
+.hero-slide h1 {
+  max-width: 800px;
+  margin: 15px 0 18px;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(39px, 5.5vw, 68px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+.hero-slide p {
+  max-width: 680px;
+  margin: 0 0 28px;
+  color: #e6e1d8;
+  font-size: clamp(15px, 1.65vw, 18px);
+  line-height: 1.8;
+}
+.hero-slide .eyebrow { color: var(--gold); }
+.hero-slide .hero-note { color: #d1c8b8; }
+.hero-slider-ui {
+  position: absolute;
+  right: 0;
+  bottom: 27px;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.hero-slider-ui button {
+  min-width: 40px;
+  min-height: 38px;
+  border: 1px solid rgba(255, 183, 47, .58);
+  border-radius: 5px;
+  background: rgba(9, 8, 6, .65);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.hero-slider-ui button:hover,
+.hero-slider-ui button:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #17120a;
+}
+.hero-slider-arrows { display: flex; gap: 8px; }
+.hero-slider-dots { display: flex; align-items: center; gap: 8px; }
+.hero-slider-dots button {
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.hero-slider-dots button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #17120a;
+}
+.hero-slider-pause {
+  min-width: 78px !important;
+  padding-inline: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+@media (max-width: 680px) {
+  .hero-slider { min-height: 620px; }
+  .hero-slide {
+    align-items: flex-start;
+    padding: 76px 0 130px;
+  }
+  .hero-slide::after {
+    background:
+      linear-gradient(90deg, rgba(7, 7, 5, .91), rgba(8, 8, 6, .62)),
+      linear-gradient(0deg, rgba(8, 8, 6, .7), transparent 70%);
+  }
+  .hero-slide h1 { font-size: clamp(34px, 9.5vw, 46px); }
+  .hero-slider-ui {
+    bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .hero-slider-dots { order: 3; width: 100%; justify-content: center; }
+  .hero-slider-pause { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+}
+
+/* Interior page banners receive a contextual Unsplash photograph.
+   A dark overlay retains contrast and makes the gold palette readable. */
+.page-hero {
+  background-color: #090806;
+  background-image:
+    linear-gradient(105deg, rgba(8, 8, 6, .94) 0%, rgba(15, 13, 9, .84) 58%, rgba(15, 13, 9, .58) 100%),
+    var(--page-hero-image, none);
+  background-position: center;
+  background-size: cover;
+}
+.page-hero::after {
+  border-color: rgba(255, 183, 47, .2);
+}
