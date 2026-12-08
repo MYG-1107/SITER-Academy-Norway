@@ -1,15 +1,9 @@
 # EJITE website assets
 
-This folder is reserved for files used by the EJITE pages.
+- `files/` — approved public downloads such as the EJITE paper template, copyright form, proceedings PDFs, and author/reviewer manuals.
+- `images/` — image source credits and image documentation. Public pages load photographs from Pixabay and Pexels CDNs, with attribution beside the images.
+- `/ejite/ejite-logo.png` — full EJITE wordmark for the website header and footer.
+- `/ejite/ejite-logo%20title.png` — shield mark for browser tab icon and social previews.
+- `/assets/ejite/` — shared journal styles and scripts.
 
-## Current structure
-
-- `files/` - public downloadable documents (paper template, copyright form, author/reviewer manuals, proceedings and other approved files).
-- The EJITE site logo is stored one level above this folder at `/ejite/ejite-logo.png`.
-- EJITE page styling and navigation scripts are maintained in the repository-wide `/assets/ejite/` directory.
-
-Place approved public files in `files/` and link them using their website path, for example:
-
-`/ejite/assets/files/ejite-paper-template.docx`
-
-Do not upload passwords, database backups, unpublished manuscripts, reviewer reports, private account data or internal server configuration files into this public directory.
+Do not upload passwords, database credentials, unpublished manuscripts, private reviewer reports or server configuration files into this public folder.
