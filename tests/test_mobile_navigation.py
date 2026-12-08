@@ -57,7 +57,7 @@ async def test_siter(browser) -> None:
         await page.evaluate("window.scrollTo(0, 300)")
         await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
         await page.evaluate("window.scrollTo(0, 0)")
-        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
+        await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
@@ -108,11 +108,11 @@ async def test_ejite(browser) -> None:
 
         # Hide on downward scroll and reveal on upward scroll.
         await page.evaluate("window.scrollTo(0, 420)")
-        await expect(header).to_have_class(".*is-scroll-hidden.*")
+        await page.wait_for_function("() => document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
         await page.evaluate("window.scrollTo(0, 300)")
-        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
+        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
         await page.evaluate("window.scrollTo(0, 0)")
-        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
+        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
