@@ -1,26 +1,14 @@
 (() => {
-  const toggle = document.querySelector(".ejite-menu-toggle");
-  const nav = document.querySelector(".ejite-nav");
-  if (toggle && nav) {
-    const closeMenu = () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded","false");
-      toggle.textContent = "Menu";
-    };
-    toggle.addEventListener("click", () => {
-      const open = !nav.classList.contains("is-open");
-      nav.classList.toggle("is-open",open);
-      toggle.setAttribute("aria-expanded",String(open));
-      toggle.textContent = open ? "Close" : "Menu";
-    });
-    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click",closeMenu));
-    document.addEventListener("keydown",(event)=>{if(event.key==="Escape")closeMenu();});
-  }
-  const path = window.location.pathname.replace(/index\.html$/,"").replace(/\/{2,}/g,"/");
-  document.querySelectorAll(".ejite-nav a[data-path]").forEach((link)=>{
-    if(link.dataset.path===path) link.setAttribute("aria-current","page");
-  });
-  const translate = document.querySelector(".ejite-translate");
-  if(translate) translate.href = "https://translate.google.com/translate?sl=auto&tl=no&u="+encodeURIComponent(window.location.href);
-  document.querySelectorAll("[data-ejite-year]").forEach((node)=>node.textContent=String(new Date().getFullYear()));
+const iconPath="/ejite/ejite-logo%20title.png",brandPath="/ejite/ejite-logo.png";
+const localRoute=(href,label="")=>{let u;try{u=new URL(href,location.origin)}catch{return href}if(!["ejite.no","www.ejite.no"].includes(u.hostname.toLowerCase()))return href;let p=u.pathname.toLowerCase();if(p.startsWith("/sign-up"))return/review/i.test(label)?"/ejite/reviewer-registration/":"/ejite/author-registration/";if(p==="/sign"||p.startsWith("/sign/"))return"/ejite/reviewer-registration/";if(p.startsWith("/institute-registration"))return"/ejite/institute-registration/";if(p.startsWith("/admn-login"))return"/ejite/editor-login/";if(p.startsWith("/login"))return"/ejite/login/";if(p.includes("symposium-proceedings"))return"/ejite/proceedings/international-symposium-2025/";if(p.startsWith("/conference"))return"/ejite/proceedings/iciteb-2024/";if(p.startsWith("/latest-issues"))return"/ejite/latest-issues/";return"/ejite/";};
+document.querySelectorAll("a[href]").forEach(a=>{let n=localRoute(a.getAttribute("href")||"",a.textContent||"");if(n!==a.getAttribute("href"))a.setAttribute("href",n);if(/paperchair/i.test(a.textContent||""))a.href="/ejite/paperchair/";});
+const t=document.querySelector(".ejite-menu-toggle"),nav=document.querySelector(".ejite-nav");if(t&&nav){const close=()=>{nav.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.textContent="Menu";};t.addEventListener("click",()=>{let o=!nav.classList.contains("is-open");nav.classList.toggle("is-open",o);t.setAttribute("aria-expanded",String(o));t.textContent=o?"Close":"Menu";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});}
+document.querySelectorAll(".ejite-brand-copy").forEach(n=>n.remove());let logo=document.querySelector(".ejite-brand img");if(logo){logo.src=brandPath;logo.alt="EJITE journal logo";logo.style.objectFit="contain";}
+let ico=document.querySelector('link[rel="icon"]');if(!ico){ico=document.createElement("link");ico.rel="icon";document.head.appendChild(ico);}ico.type="image/png";ico.href=iconPath;
+let apple=document.querySelector('link[rel="apple-touch-icon"]');if(!apple){apple=document.createElement("link");apple.rel="apple-touch-icon";document.head.appendChild(apple);}apple.href=iconPath;
+["og:image","twitter:image"].forEach(k=>{let m=document.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]');if(!m){m=document.createElement("meta");m.setAttribute(k.startsWith("og:")?"property":"name",k);document.head.appendChild(m);}m.content=new URL(iconPath,location.origin).href;});
+let foot=document.querySelector(".ejite-footer-grid>div:first-child");if(foot&&!foot.querySelector(".ejite-footer-logo-link")){let a=document.createElement("a");a.className="ejite-footer-logo-link";a.href="/ejite/";a.setAttribute("aria-label","EJITE home");let im=document.createElement("img");im.className="ejite-footer-logo";im.src=brandPath;im.alt="EJITE journal logo";a.appendChild(im);foot.prepend(a);}
+let p=location.pathname.replace(/index\.html$/,"").replace(/\/{2,}/g,"/");document.querySelectorAll(".ejite-nav a[data-path]").forEach(a=>{if(a.dataset.path===p)a.setAttribute("aria-current","page");});
+let tr=document.querySelector(".ejite-translate");if(tr)tr.href="https://translate.google.com/translate?sl=auto&tl=no&u="+encodeURIComponent(location.href);
+document.querySelectorAll("[data-ejite-year]").forEach(n=>n.textContent=String(new Date().getFullYear()));document.querySelectorAll("img:not([loading])").forEach(im=>{if(!im.closest(".ejite-brand,.ejite-footer-logo-link"))im.loading="lazy";});
 })();
