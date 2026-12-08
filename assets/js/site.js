@@ -305,4 +305,8 @@
   document.querySelectorAll("[data-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
+  const localeSwitcherScript = document.createElement("script");
+  localeSwitcherScript.src = "/assets/js/locale-switcher.js";
+  localeSwitcherScript.defer = true;
+  document.body.appendChild(localeSwitcherScript);
 })();
