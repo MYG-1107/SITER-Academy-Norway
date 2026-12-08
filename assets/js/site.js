@@ -78,6 +78,7 @@
     ]},
     { type: "menu", label: "News & Blogs", links: [
       ["Insights & Resources", "/insights/"],
+      ["Blogs", "/blogs/"],
       ["Technical Articles", "/category/technical-blogs/"],
       ["Professional Development Articles", "/category/non-technical-blogs/"],
       ["AI Engineer vs Data Engineer", "/insights/ai-engineer-vs-data-engineer/"],
