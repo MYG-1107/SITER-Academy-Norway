@@ -135,6 +135,50 @@ def render_site_home(data: dict) -> str:
         f'<a class="text-link" href="{href}">Explore →</a></article>'
         for icon, key, href in cards
     )
+    slide_specs = [
+        ("photo-1522071820081-009f0129c71c", data["navCourses"], data["heroTitle"], data["heroLead"],
+         data["ctaCourses"], "/en/courses/", data["navAbout"], "/en/about/"),
+        ("photo-1551288049-bebda4e38f71", data["navCourses"], data["sectionTitle"], data["sectionLead"],
+         data["ctaCourses"], "/en/courses/", data["navContact"], "/en/contact/"),
+        ("photo-1451187580459-43490279c0fa", data["navResearch"], data["researchTitle"], data["researchLead"],
+         data["navResearch"], "/en/research/", data["ctaContact"], "/en/contact/"),
+        ("photo-1518770660439-4636190af475", data["ejiteTitle"], data["ejiteTitle"], data["ejiteLead"],
+         data["ejiteTitle"], f"/ejite/{lang}/", data["navContact"], "/en/contact/"),
+    ]
+    slide_articles = []
+    for index, (photo, kicker, heading, lead, primary, primary_href, secondary, secondary_href) in enumerate(slide_specs):
+        active = index == 0
+        heading_tag = "h1" if active else "h2"
+        slide_articles.append(
+            f'<article class="hero-slide{" is-active" if active else ""}" data-hero-slide '
+            f'data-photo="{photo}" aria-hidden="{str(not active).lower()}">'
+            f'<div class="container"><div class="hero-content">'
+            f'<span class="eyebrow">{escape(kicker)}</span>'
+            f'<{heading_tag}>{escape(heading)}</{heading_tag}>'
+            f'<p>{escape(lead)}</p><div class="hero-actions">'
+            f'<a class="btn" href="{primary_href}">{escape(primary)} <span aria-hidden="true">↗</span></a>'
+            f'<a class="btn btn-outline" href="{secondary_href}">{escape(secondary)}</a>'
+            f'</div></div></div></article>'
+        )
+    slider_controls = (
+        f'<div class="hero-slider-ui container" aria-label="{escape(data["language"])} slideshow controls">'
+        '<div class="hero-slider-arrows">'
+        '<button type="button" data-hero-prev aria-label="Previous slide">←</button>'
+        '<button type="button" data-hero-next aria-label="Next slide">→</button></div>'
+        '<div class="hero-slider-dots" role="group" aria-label="Choose a slide">'
+        + "".join(
+            f'<button type="button" data-hero-dot="{index}" aria-label="Show slide {index + 1}" '
+            f'aria-pressed="{str(index == 0).lower()}"></button>'
+            for index in range(4)
+        )
+        + '</div><button class="hero-slider-pause" type="button" data-hero-pause '
+        'aria-pressed="false" aria-label="Pause slideshow"><span data-hero-pause-label>Pause</span></button></div>'
+    )
+    slider_html = (
+        '<section class="hero hero-slider" data-hero-slider aria-label="Featured SITER Academy learning pathways">'
+        + "".join(slide_articles) + slider_controls + '</section>'
+    )
+
     return f'''<!doctype html>
 <html lang="{escape(lang)}" dir="{escape(data["dir"])}">
 <head>
@@ -172,10 +216,7 @@ def render_site_home(data: dict) -> str:
 <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button></div>
 </div></header>
 <main id="main">
-<section class="hero"><div class="container hero-content"><span class="eyebrow">SITER Academy Norway</span>
-<h1>{escape(data["heroTitle"])}</h1><p>{description}</p>
-<div class="hero-actions"><a class="btn" href="/en/courses/">{escape(data["ctaCourses"])} ↗</a>
-<a class="btn btn-outline" href="/en/contact/">{escape(data["ctaContact"])}</a></div></div></section>
+{slider_html}
 <section class="section section-muted"><div class="container">
 <div class="section-heading"><span class="eyebrow">{escape(data["navCourses"])}</span>
 <h2>{escape(data["sectionTitle"])}</h2><p>{escape(data["sectionLead"])}</p></div>
@@ -195,7 +236,7 @@ def render_site_home(data: dict) -> str:
 <div><h2 class="footer-title">{escape(data["navResearch"])}</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/ejite/{lang}/">EJITE</a></div></div>
 <div><h2 class="footer-title">{escape(data["navContact"])}</h2><div class="footer-links"><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy</a></div></div>
 </div><div class="footer-bottom"><span>© SITER Academy Norway · {escape(data["footer"])}</span></div></div></footer>
-<script src="/assets/js/locale-switcher.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </body></html>'''
 
 
