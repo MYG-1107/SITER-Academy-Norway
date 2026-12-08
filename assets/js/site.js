@@ -11,7 +11,11 @@
     : currentPath === href || currentPath.startsWith(href);
 
   const groups = [
-    { type: "link", label: "About", href: "/about/" },
+    { type: "menu", label: "About", links: [
+      ["About SITER Academy", "/about/"],
+      ["B2B Collaboration", "/collaboration/"],
+      ["Academic Collaboration", "/academic-collaboration/"]
+    ]},
     { type: "menu", label: "Learning", links: [
       ["All Courses & Programmes", "/courses/"],
       ["AI Engineer", "/ai-engineer/"],
@@ -47,7 +51,17 @@
       ["Faculty Development Programmes", "/faculty-development-programmes/"],
       ["Academic Collaboration", "/academic-collaboration/"]
     ]},
-    { type: "link", label: "Insights", href: "/insights/" },
+    { type: "menu", label: "Insights", links: [
+      ["Insights & Resources", "/insights/"],
+      ["Technical Articles", "/category/technical-blogs/"],
+      ["Professional Development Articles", "/category/non-technical-blogs/"],
+      ["AI Engineer vs Data Engineer", "/insights/ai-engineer-vs-data-engineer/"],
+      ["Building a Cloud Portfolio", "/insights/building-a-cloud-portfolio/"],
+      ["Full Stack Developer Roadmap", "/insights/full-stack-developer-roadmap/"],
+      ["Certification Study Plan", "/insights/certification-study-plan/"],
+      ["Research Integrity", "/insights/research-integrity/"],
+      ["Technology Career CV Guide", "/insights/technology-career-cv/"]
+    ]},
     { type: "link", label: "Contact", href: "/contact/" }
   ];
 
