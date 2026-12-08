@@ -255,3 +255,12 @@ body{background:#f4f4f1;color:#192a3a}.ejite-wrap{width:min(1280px,calc(100% - 5
  .ejite-footer-logo-link{width:230px;height:98px}
  .ejite-pdf-viewer{height:560px}
 }
+
+/* International language selector */
+.site-language-control{display:inline-flex;align-items:center;flex:0 0 auto;margin-left:8px}
+.site-language-control select{max-width:180px;min-height:36px;padding:7px 28px 7px 9px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);font:700 12px "DM Sans","Segoe UI",sans-serif;cursor:pointer}
+.site-language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.site-language-control select:focus-visible{outline:3px solid #d0a84e;outline-offset:2px}
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] .ejite-header-inner,html[dir="rtl"] .ejite-nav{flex-direction:row-reverse}
+@media(max-width:900px){.site-language-control{width:100%;margin:10px 0 0}.site-language-control select{width:100%;max-width:none}}
