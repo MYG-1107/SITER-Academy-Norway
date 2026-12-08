@@ -86,9 +86,8 @@ if(t&&nav){
   });
   window.addEventListener("resize",()=>{if(!isMobile())setOpen(false);});
 }
-// The journal header follows scroll direction on mobile.
+// The journal header follows scroll direction on every screen size.
 if(header){
-  const mobileHeaderQuery=window.matchMedia("(max-width: 980px)");
   let lastHeaderScrollY=Math.max(0,window.scrollY||0);
   let headerScrollScheduled=false;
   const revealHeader=()=>header.classList.remove("is-scroll-hidden");
@@ -96,7 +95,7 @@ if(header){
     const currentY=Math.max(0,window.scrollY||0);
     const delta=currentY-lastHeaderScrollY;
     const menuIsOpen=Boolean(nav&&nav.classList.contains("is-open"));
-    if(!mobileHeaderQuery.matches||currentY<=88||menuIsOpen){
+    if(currentY<=88||menuIsOpen){
       revealHeader();
     }else if(delta>6){
       header.classList.add("is-scroll-hidden");
