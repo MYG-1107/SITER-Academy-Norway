@@ -55,13 +55,12 @@ def page_file_route(route: str) -> Path:
     return ROOT / route.lstrip("/") / "index.html"
 
 def set_html_language(source: str, code: str, direction: str) -> str:
-    if re.search(r"<html\b[^>]*>", source, re.I):
-        source = re.sub(r"<html\b([^>]*)>", lambda m: re.sub(
-            r'\s(?:lang|dir)=["\'][^"\']*["\']', "", m.group(1), flags=re.I
-        ) and f'<html{re.sub(r"\s(?:lang|dir)=["\'][^"\']*["\']", "", m.group(1), flags=re.I)} lang="{code}" dir="{direction}">',
-            source, count=1, flags=re.I
-        )
-    return source
+    match = re.search(r"<html\b([^>]*)>", source, re.I)
+    if not match:
+        return source
+    attrs = re.sub(r"""\s(?:lang|dir)=(?:"[^"]*"|'[^']*')""", "", match.group(1), flags=re.I)
+    tag = f'<html{attrs} lang="{code}" dir="{direction}">'
+    return source[:match.start()] + tag + source[match.end():]
 
 def set_meta(source: str, attribute: str, key: str, content: str) -> str:
     pattern = re.compile(
@@ -270,7 +269,7 @@ def main_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="{base}/" aria-label="SITER Academy Norway home"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">{escape(home['tagline'])}</span></span></a><nav id="site-navigation" class="site-nav" aria-label="Main navigation">{nav}</nav><div class="nav-actions"><a class="btn" href="{base}/contact/">{escape(ui['getInTouch'])}</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button></div></div></header>
 <main id="main"><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="{base}/">{escape(ui['home'])}</a></div><span class="eyebrow">{escape(eyebrow)}</span><h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></section>{content}</main>
-<footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand footer-brand" href="{base}/"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy Norway</span><span class="brand-sub" style="color:#aebdca">{escape(home['tagline'])}</span></span></a><p class="footer-about">{escape(home['aboutText'])}</p></div><div><h2 class="footer-title">{escape(ui['programs'])}</h2><div class="footer-links"><a href="{base}/courses/">{escape(ui['courses'])}</a><a href="{base}/about/">{escape(ui['about'])}</a><a href="/ejite/{code}/">{escape(ui['journal'])}</a></div></div><div><h2 class="footer-title">{escape(ui['contact'])}</h2><div class="footer-links"><a href="{base}/contact/">{escape(ui['getInTouch'])}</a><a href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div></div></div><div class="footer-bottom"><span>© {date.today().year} SITER Academy Norway. {escape(ui['allRights']) if 'allRights' in ui else 'All rights reserved.'}</span></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand footer-brand" href="{base}/"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy Norway</span><span class="brand-sub" style="color:#aebdca">{escape(home['tagline'])}</span></span></a><p class="footer-about">{escape(home['aboutText'])}</p></div><div><h2 class="footer-title">{escape(ui['programs'])}</h2><div class="footer-links"><a href="{base}/courses/">{escape(ui['courses'])}</a><a href="{base}/about/">{escape(ui['about'])}</a><a href="/ejite/{code}/">{escape(ui['journal'])}</a></div></div><div><h2 class="footer-title">{escape(ui['contact'])}</h2><div class="footer-links"><a href="{base}/contact/">{escape(ui['getInTouch'])}</a><a href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div></div></div><div class="footer-bottom"><span>© {date.today().year} SITER Academy Norway</span></div></div></footer>
 <script src="/assets/js/site.js" defer></script><script src="{SWITCHER}" defer></script></body></html>"""
 
 def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
@@ -305,7 +304,7 @@ def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str
         ]
     }
     alternate = alternates_for("ejite", page, manifest)
-    nav = f'<a href="{base}/">{escape(ui["home"])}</a><a href="{base}/about/">{escape(ui["about"])}</a><a href="{base}/aims-scope/">{escape(ui["topics"])}</a><a href="{base}/call-for-papers/">{escape(ui["call"])}</a><a href="{base}/submission-guidelines/">{escape(ui["guidelines"])}</a><a href="{base}/peer-review/">{escape(ui["review"])}</a><a href="{base}/contact/">{escape(ui["contact"])}</a>'
+    nav = f'<a href="{base}/">{escape(ui["home"])}</a><a href="{base}/about/">{escape(ui["about"])}</a><a href="{base}/aims-scope/">{escape(home["topics"])}</a><a href="{base}/call-for-papers/">{escape(home["authors"])}</a><a href="{base}/submission-guidelines/">{escape(home["submit"])}</a><a href="{base}/peer-review/">{escape(home["peer"])}</a><a href="{base}/contact/">{escape(ui["contact"])}</a>'
     return f"""<!doctype html>
 <html lang="{code}" dir="{lang['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(intro,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#132d43">
@@ -315,7 +314,7 @@ def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str
 <link rel="stylesheet" href="/assets/ejite/ejite.css"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(",",":"))}</script><title>{escape(title)}</title></head>
 <body><a class="ejite-skip" href="#main">Skip to main content</a><header class="ejite-header"><div class="ejite-wrap ejite-header-inner"><a class="ejite-brand" href="{base}/" aria-label="EJITE journal home"><img src="{EJITE_LOGO}" alt="EJITE journal logo"></a><button class="ejite-menu-toggle" type="button" aria-expanded="false" aria-controls="ejite-navigation">Menu</button><nav id="ejite-navigation" class="ejite-nav" aria-label="EJITE journal navigation">{nav}</nav></div></header>
 <section class="ejite-page-hero"><div class="ejite-wrap"><div class="ejite-breadcrumb"><a href="{base}/">{escape(ui['home'])}</a></div><span class="ejite-eyebrow">{escape(eyebrow)}</span><h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></section><main id="main">{content}</main>
-<footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid"><div><a class="ejite-footer-logo-link" href="{base}/"><img class="ejite-footer-logo" src="{EJITE_LOGO}" alt="EJITE journal logo"></a><p>{escape(home['lead'])}</p><a class="ejite-footer-contact" href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div><div><h2>{escape(ui['journal'])}</h2><div class="ejite-footer-links"><a href="{base}/about/">{escape(ui['about'])}</a><a href="{base}/aims-scope/">{escape(ui['topics'])}</a><a href="{base}/contact/">{escape(ui['contact'])}</a></div></div><div><h2>{escape(ui['authors']) if 'authors' in ui else ui['programs']}</h2><div class="ejite-footer-links"><a href="{base}/call-for-papers/">{escape(ui['call'])}</a><a href="{base}/submission-guidelines/">{escape(ui['guidelines'])}</a><a href="{base}/peer-review/">{escape(ui['review'])}</a></div></div></div><div class="ejite-footer-bottom"><span>© {date.today().year} EJITE. All rights reserved.</span><span>Journal management support by SITER Academy Norway</span></div></div></footer>
+<footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid"><div><a class="ejite-footer-logo-link" href="{base}/"><img class="ejite-footer-logo" src="{EJITE_LOGO}" alt="EJITE journal logo"></a><p>{escape(home['lead'])}</p><a class="ejite-footer-contact" href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div><div><h2>{escape(ui['journal'])}</h2><div class="ejite-footer-links"><a href="{base}/about/">{escape(ui['about'])}</a><a href="{base}/aims-scope/">{escape(home['topics'])}</a><a href="{base}/contact/">{escape(ui['contact'])}</a></div></div><div><h2>{escape(home['authors'])}</h2><div class="ejite-footer-links"><a href="{base}/call-for-papers/">{escape(home['authors'])}</a><a href="{base}/submission-guidelines/">{escape(home['submit'])}</a><a href="{base}/peer-review/">{escape(home['peer'])}</a></div></div></div><div class="ejite-footer-bottom"><span>© {date.today().year} EJITE</span><span>Journal management support by SITER Academy Norway</span></div></div></footer>
 <script src="/assets/ejite/ejite.js" defer></script><script src="{SWITCHER}" defer></script></body></html>"""
 
 def alternates_for(section: str, page: str, manifest: dict) -> str:
