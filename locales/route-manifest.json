@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native": "English",
+      "dir": "ltr",
+      "ogLocale": "en_GB",
+      "label": "EN · English"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian Bokmål",
+      "native": "Norsk bokmål",
+      "dir": "ltr",
+      "ogLocale": "nb_NO",
+      "label": "NO · Norsk bokmål"
+    },
+    {
+      "code": "sv",
+      "name": "Swedish",
+      "native": "Svenska",
+      "dir": "ltr",
+      "ogLocale": "sv_SE",
+      "label": "SV · Svenska"
+    },
+    {
+      "code": "da",
+      "name": "Danish",
+      "native": "Dansk",
+      "dir": "ltr",
+      "ogLocale": "da_DK",
+      "label": "DA · Dansk"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish",
+      "native": "Suomi",
+      "dir": "ltr",
+      "ogLocale": "fi_FI",
+      "label": "FI · Suomi"
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "dir": "ltr",
+      "ogLocale": "de_DE",
+      "label": "DE · Deutsch"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "native": "Français",
+      "dir": "ltr",
+      "ogLocale": "fr_FR",
+      "label": "FR · Français"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "dir": "ltr",
+      "ogLocale": "es_ES",
+      "label": "ES · Español"
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "native": "Italiano",
+      "dir": "ltr",
+      "ogLocale": "it_IT",
+      "label": "IT · Italiano"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "native": "Português",
+      "dir": "ltr",
+      "ogLocale": "pt_PT",
+      "label": "PT · Português"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "native": "Nederlands",
+      "dir": "ltr",
+      "ogLocale": "nl_NL",
+      "label": "NL · Nederlands"
+    },
+    {
+      "code": "pl",
+      "name": "Polish",
+      "native": "Polski",
+      "dir": "ltr",
+      "ogLocale": "pl_PL",
+      "label": "PL · Polski"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "native": "Українська",
+      "dir": "ltr",
+      "ogLocale": "uk_UA",
+      "label": "UK · Українська"
+    },
+    {
+      "code": "el",
+      "name": "Greek",
+      "native": "Ελληνικά",
+      "dir": "ltr",
+      "ogLocale": "el_GR",
+      "label": "EL · Ελληνικά"
+    },
+    {
+      "code": "cs",
+      "name": "Czech",
+      "native": "Čeština",
+      "dir": "ltr",
+      "ogLocale": "cs_CZ",
+      "label": "CS · Čeština"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian",
+      "native": "Română",
+      "dir": "ltr",
+      "ogLocale": "ro_RO",
+      "label": "RO · Română"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian",
+      "native": "Magyar",
+      "dir": "ltr",
+      "ogLocale": "hu_HU",
+      "label": "HU · Magyar"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "native": "العربية",
+      "dir": "rtl",
+      "ogLocale": "ar",
+      "label": "AR · العربية"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "dir": "ltr",
+      "ogLocale": "hi_IN",
+      "label": "HI · हिन्दी"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "native": "日本語",
+      "dir": "ltr",
+      "ogLocale": "ja_JP",
+      "label": "JA · 日本語"
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "native": "한국어",
+      "dir": "ltr",
+      "ogLocale": "ko_KR",
+      "label": "KO · 한국어"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese (Simplified)",
+      "native": "简体中文",
+      "dir": "ltr",
+      "ogLocale": "zh_CN",
+      "label": "ZH · 简体中文"
+    }
+  ],
+  "site": {
+    "en": [
+      "/",
+      "/about/",
+      "/courses/",
+      "/microsoft-certifications/",
+      "/career-guidance/",
+      "/contact/",
+      "/ai-engineer/",
+      "/data-engineer/",
+      "/ai-data-engineer/",
+      "/full-stack-development/",
+      "/full-stack-development-cloud-engineering/",
+      "/full-stack-software-engineer-certification-course/",
+      "/europe-master-certification/",
+      "/ai-tools/",
+      "/microsoft-cloud-engineer/",
+      "/microsoft-azure/",
+      "/azure-developer/",
+      "/microsoft-azure-administrator/",
+      "/azure-security-engineer/",
+      "/cisco-courses/",
+      "/cyberops-associate/",
+      "/network-security/",
+      "/linux-administration/",
+      "/training-labs/",
+      "/2-month-programs/",
+      "/e-learning/",
+      "/admissions/",
+      "/language-studies/",
+      "/faq/",
+      "/success-manager/",
+      "/career-opportunities/",
+      "/latest-jobs/",
+      "/talent-pool/",
+      "/emap/",
+      "/collaboration/",
+      "/academic-collaboration/",
+      "/faculty-development-programmes/",
+      "/research/",
+      "/research-consortium/",
+      "/paperchair-peer-review/",
+      "/conferences/",
+      "/norway-conference/",
+      "/insights/",
+      "/category/technical-blogs/",
+      "/category/non-technical-blogs/",
+      "/insights/ai-engineer-vs-data-engineer/",
+      "/insights/building-a-cloud-portfolio/",
+      "/insights/full-stack-developer-roadmap/",
+      "/insights/certification-study-plan/",
+      "/insights/research-integrity/",
+      "/insights/technology-career-cv/",
+      "/privacy-policy/",
+      "/cookie-policy/",
+      "/terms-of-use/",
+      "/disclaimer/",
+      "/accessibility/",
+      "/sitemap/"
+    ],
+    "no": [
+      "/"
+    ],
+    "sv": [
+      "/"
+    ],
+    "da": [
+      "/"
+    ],
+    "fi": [
+      "/"
+    ],
+    "de": [
+      "/"
+    ],
+    "fr": [
+      "/"
+    ],
+    "es": [
+      "/"
+    ],
+    "it": [
+      "/"
+    ],
+    "pt": [
+      "/"
+    ],
+    "nl": [
+      "/"
+    ],
+    "pl": [
+      "/"
+    ],
+    "uk": [
+      "/"
+    ],
+    "el": [
+      "/"
+    ],
+    "cs": [
+      "/"
+    ],
+    "ro": [
+      "/"
+    ],
+    "hu": [
+      "/"
+    ],
+    "ar": [
+      "/"
+    ],
+    "hi": [
+      "/"
+    ],
+    "ja": [
+      "/"
+    ],
+    "ko": [
+      "/"
+    ],
+    "zh": [
+      "/"
+    ]
+  },
+  "ejite": {
+    "en": [
+      "/",
+      "/about/",
+      "/aims-scope/",
+      "/call-for-papers/",
+      "/submission-guidelines/",
+      "/for-authors/",
+      "/for-reviewers/",
+      "/peer-review/",
+      "/plagiarism-policy/",
+      "/publication-process/",
+      "/archives/",
+      "/about-publisher/",
+      "/editorial/",
+      "/message-from-editor-in-chief/",
+      "/contact/",
+      "/open-access/",
+      "/publication-fees/",
+      "/corrections-retractions/",
+      "/privacy-policy/",
+      "/terms-and-conditions/",
+      "/paperchair/",
+      "/author-registration/",
+      "/reviewer-registration/",
+      "/login/",
+      "/institute-registration/",
+      "/editor-login/",
+      "/proceedings/",
+      "/proceedings/iciteb-2024/",
+      "/proceedings/international-symposium-2025/",
+      "/latest-issues/",
+      "/publication-ethics/"
+    ],
+    "no": [
+      "/"
+    ],
+    "sv": [
+      "/"
+    ],
+    "da": [
+      "/"
+    ],
+    "fi": [
+      "/"
+    ],
+    "de": [
+      "/"
+    ],
+    "fr": [
+      "/"
+    ],
+    "es": [
+      "/"
+    ],
+    "it": [
+      "/"
+    ],
+    "pt": [
+      "/"
+    ],
+    "nl": [
+      "/"
+    ],
+    "pl": [
+      "/"
+    ],
+    "uk": [
+      "/"
+    ],
+    "el": [
+      "/"
+    ],
+    "cs": [
+      "/"
+    ],
+    "ro": [
+      "/"
+    ],
+    "hu": [
+      "/"
+    ],
+    "ar": [
+      "/"
+    ],
+    "hi": [
+      "/"
+    ],
+    "ja": [
+      "/"
+    ],
+    "ko": [
+      "/"
+    ],
+    "zh": [
+      "/"
+    ]
+  },
+  "translationCoverage": {
+    "site": {
+      "en": "full",
+      "others": "landing-page"
+    },
+    "ejite": {
+      "en": "full",
+      "others": "landing-page"
+    }
+  }
+}
