@@ -134,6 +134,8 @@ for file in html_files:
     relative = file.relative_to(ROOT).as_posix()
     source_text = file.read_text(encoding="utf-8")
     parser = parse_page(file)
+    if "GTM-PZ63RRCV" not in source_text:
+        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
     is_noindex = "noindex" in parser.robots
     is_ejite_portal = relative.startswith("ejite/")
     prefixed_page = is_prefixed_canonical_page(relative)
