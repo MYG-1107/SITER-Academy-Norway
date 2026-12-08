@@ -47,8 +47,17 @@ async def test_siter(browser) -> None:
         await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
         toggle = page.locator(".menu-toggle")
         nav = page.locator(".site-nav")
+        header = page.locator(".site-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
+
+        # Hide on downward scroll and reveal on upward scroll.
+        await page.evaluate("window.scrollTo(0, 420)")
+        await expect(header).to_have_class(".*is-scroll-hidden.*")
+        await page.evaluate("window.scrollTo(0, 300)")
+        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
+        await page.evaluate("window.scrollTo(0, 0)")
+        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
@@ -93,8 +102,17 @@ async def test_ejite(browser) -> None:
         await page.goto(f"{BASE_URL}/ejite/", wait_until="domcontentloaded")
         toggle = page.locator(".ejite-menu-toggle")
         nav = page.locator(".ejite-nav")
+        header = page.locator(".ejite-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
+
+        # Hide on downward scroll and reveal on upward scroll.
+        await page.evaluate("window.scrollTo(0, 420)")
+        await expect(header).to_have_class(".*is-scroll-hidden.*")
+        await page.evaluate("window.scrollTo(0, 300)")
+        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
+        await page.evaluate("window.scrollTo(0, 0)")
+        await expect(header).not_to_have_class(".*is-scroll-hidden.*")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
