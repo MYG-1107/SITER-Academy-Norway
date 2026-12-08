@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
+SITEMAP = ROOT / "sitemap.xml"
 LANGUAGES = [
     "en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl",
     "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh",
