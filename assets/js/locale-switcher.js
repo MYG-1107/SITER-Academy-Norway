@@ -26,8 +26,10 @@
           href.startsWith("/feed") || href.startsWith("/sitemap.xml") ||
           href.startsWith("/robots.txt") || href.startsWith("/locales/") ||
           href.startsWith("/en/") || href.startsWith("/ejite/en/")) return;
-      if (href === "/" || href === "/ejite" || href === "/ejite/") {
-        anchor.setAttribute("href", isEjite ? "/ejite/en/" : (href.startsWith("/ejite") ? "/ejite/en/" : "/en/"));
+      if (href === "/") {
+        anchor.setAttribute("href", "/en/");
+      } else if (href === "/ejite" || href === "/ejite/") {
+        anchor.setAttribute("href", "/ejite/en/");
       } else if (href.startsWith("/ejite/")) {
         anchor.setAttribute("href", "/ejite/en/" + href.slice(7).replace(/^\/+/, ""));
       } else {
