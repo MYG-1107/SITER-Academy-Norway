@@ -1094,3 +1094,24 @@ html[dir="rtl"] .check-list li::before { left:auto; right:0; }
   .locale-switcher { display:flex; width:100%; margin:8px 0 2px; padding:8px 0; border-top:1px solid var(--line); }
   .locale-switcher select { width:100%; min-height:42px; }
 }
+
+
+/* Compact globe-based language switcher */
+.locale-switcher{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:8px;z-index:400;flex:0 0 auto}
+.locale-trigger{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line,#d7dfe6);border-radius:50%;background:#fff;color:var(--navy,#17324a);cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.locale-trigger:hover,.locale-switcher.is-open .locale-trigger{background:#f4f1e8;border-color:#b9a16c;transform:translateY(-1px)}
+.locale-trigger svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.locale-trigger:focus-visible,.locale-choice:focus-visible{outline:3px solid #c2a35d;outline-offset:3px}
+.locale-menu{position:absolute;top:calc(100% + 9px);inset-inline-end:0;width:244px;max-height:min(360px,70vh);overflow:auto;padding:7px;border:1px solid #dce2e7;border-radius:8px;background:#fff;box-shadow:0 16px 38px rgba(16,37,56,.18);z-index:500}
+.locale-menu[hidden]{display:none!important}
+.locale-choice{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:7px 9px;border:0;border-radius:5px;background:transparent;color:#263b4e;text-align:start;font:500 12px/1.35 inherit;cursor:pointer}
+.locale-choice:hover,.locale-choice[aria-current="true"]{background:#f1f3f4;color:#153c5d}
+.locale-code{flex:0 0 29px;color:#8b7545;font-size:10px;font-weight:800;letter-spacing:.05em}
+.locale-name{flex:1;min-width:0}
+.locale-current-mark{flex:0 0 14px;color:#1d6a51;font-weight:800}
+@media(max-width:900px){
+ .locale-switcher{display:inline-flex;width:auto;margin:7px 0 2px;padding:0;border:0}
+ .locale-trigger{width:40px;height:40px}
+ .locale-menu{top:calc(100% + 7px);inset-inline-end:0;width:min(260px,calc(100vw - 36px))}
+}
+html[dir="rtl"] .locale-menu{text-align:right}

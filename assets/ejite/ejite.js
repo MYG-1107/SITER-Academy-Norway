@@ -3,6 +3,56 @@ const iconPath="/ejite/ejite-logo%20title.png",brandPath="/ejite/ejite-logo.png"
 // Keep the journal masthead clean: remove the old strapline strip and stock-image credits from visible pages.
 document.querySelectorAll(".ejite-topbar,.ejite-photo-credit,.ejite-image-caption").forEach(node=>node.remove());
 document.querySelectorAll(".ejite-photo-card figcaption small").forEach(node=>node.remove());
+document.querySelectorAll(".ejite-translate").forEach(node=>node.remove());
+
+// Use free Unsplash image-CDN photography matched to each journal page topic.
+const rawJournalPath = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
+const journalPath = rawJournalPath.replace(/^\/ejite\/[a-z]{2}(?=\/|$)/, "/ejite");
+const journalRoute = journalPath.replace(/^\/ejite\/?/, "");
+const pageImages = [
+  [/contact/, "photo-1497366754035-f200968a6e72", "A calm professional office environment"],
+  [/aims-scope/, "photo-1532094349884-543bc11b234d", "A modern scientific research laboratory"],
+  [/call-for-papers|submission-guidelines|author-registration/, "photo-1455390582262-044cdead277a", "A researcher preparing a manuscript at a desk"],
+  [/for-reviewers|peer-review|publication-ethics|plagiarism-policy/, "photo-1454165804606-c3d57bc86b40", "Colleagues reviewing research documents together"],
+  [/editorial|message-from-editor-in-chief|about-publisher/, "photo-1521737711867-e3b97375f902", "An academic team meeting"],
+  [/archives|latest-issues|open-access/, "photo-1481627834876-b7833e8f5570", "A university research library"],
+  [/publication-process|proceedings/, "photo-1591115765373-5207764f72e7", "An academic conference auditorium"],
+  [/publication-fees/, "photo-1554224155-6726b3ff858f", "Financial records arranged on a desk"],
+  [/privacy-policy|terms-and-conditions|corrections-retractions/, "photo-1450101499163-c8848c66ca85", "A professional reviewing formal documents"],
+  [/paperchair|login|institute-registration|editor-login/, "photo-1518770660439-4636190af475", "A detailed view of electronic technology"],
+  [/about/, "photo-1523240795612-9a054b0db644", "Students collaborating in a university setting"]
+];
+const pageImage = pageImages.find(([pattern]) => pattern.test(journalRoute)) || pageImages[pageImages.length - 1];
+const imageUrl = "https://images.unsplash.com/" + pageImage[1] + "?auto=format&fit=crop&w=1200&q=85";
+
+const pageHero = document.querySelector(".ejite-page-hero");
+if (pageHero && !pageHero.querySelector(".ejite-page-hero-media")) {
+  const wrap = pageHero.querySelector(":scope > .ejite-wrap");
+  if (wrap) {
+    const copy = document.createElement("div");
+    copy.className = "ejite-page-hero-copy";
+    while (wrap.firstChild) copy.appendChild(wrap.firstChild);
+
+    const figure = document.createElement("figure");
+    figure.className = "ejite-page-hero-media";
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = pageImage[2];
+    image.loading = "lazy";
+    image.decoding = "async";
+    figure.appendChild(image);
+
+    wrap.append(copy, figure);
+    pageHero.classList.add("ejite-page-hero-has-image");
+  }
+}
+
+const localizedJournalHome = document.querySelector(".ejite-home-hero");
+if (localizedJournalHome && !localizedJournalHome.querySelector(".ejite-hero-image")) {
+  localizedJournalHome.classList.add("ejite-localized-home-hero");
+  localizedJournalHome.style.setProperty("--ejite-home-photo", imageUrl);
+}
+
 const localRoute=(href,label="")=>{let u;try{u=new URL(href,location.origin)}catch{return href}if(!["ejite.no","www.ejite.no"].includes(u.hostname.toLowerCase()))return href;let p=u.pathname.toLowerCase();if(p.startsWith("/sign-up"))return/review/i.test(label)?"/ejite/reviewer-registration/":"/ejite/author-registration/";if(p==="/sign"||p.startsWith("/sign/"))return"/ejite/reviewer-registration/";if(p.startsWith("/institute-registration"))return"/ejite/institute-registration/";if(p.startsWith("/admn-login"))return"/ejite/editor-login/";if(p.startsWith("/login"))return"/ejite/login/";if(p.includes("symposium-proceedings"))return"/ejite/proceedings/international-symposium-2025/";if(p.startsWith("/conference"))return"/ejite/proceedings/iciteb-2024/";if(p.startsWith("/latest-issues"))return"/ejite/latest-issues/";return"/ejite/";};
 document.querySelectorAll("a[href]").forEach(a=>{let n=localRoute(a.getAttribute("href")||"",a.textContent||"");if(n!==a.getAttribute("href"))a.setAttribute("href",n);if(/paperchair/i.test(a.textContent||""))a.href="/ejite/paperchair/";});
 const t=document.querySelector(".ejite-menu-toggle"),nav=document.querySelector(".ejite-nav");if(t&&nav){const close=()=>{nav.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.textContent="Menu";};t.addEventListener("click",()=>{let o=!nav.classList.contains("is-open");nav.classList.toggle("is-open",o);t.setAttribute("aria-expanded",String(o));t.textContent=o?"Close":"Menu";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});}
