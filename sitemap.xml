@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://siteracademynorge.no/en/</loc>
     <lastmod>2026-12-08</lastmod>
@@ -1703,5 +1703,27 @@
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/ejite/en/publication-ethics/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/ejite/en/publication-ethics/" />
+  </url>
+
+  <url>
+    <loc>https://siteracademynorge.no/blogs/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/blogs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/blogs/" />
+  </url>
+
+  <url>
+    <loc>https://siteracademynorge.no/blogs/what-is-nipah-virus/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80</image:loc>
+      <image:title>Fruit bat, a natural host of Nipah virus</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/blogs/what-is-nipah-virus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/blogs/what-is-nipah-virus/" />
   </url>
 </urlset>
