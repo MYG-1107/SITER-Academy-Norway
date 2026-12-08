@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Lightweight static-site SEO and internal-link validation for GitHub Pages."""
+"""Static-site metadata, content, asset and navigation validation."""
 from __future__ import annotations
+
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
 SITEMAP = ROOT / "sitemap.xml"
+
 
 class PageParser(HTMLParser):
     def __init__(self) -> None:
@@ -22,6 +25,7 @@ class PageParser(HTMLParser):
         self.canonical = ""
         self.h1_count = 0
         self.links: list[str] = []
+        self.images: list[dict[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
@@ -37,10 +41,13 @@ class PageParser(HTMLParser):
                 self.robots = values.get("content", "").lower()
         elif tag == "link" and "canonical" in (values.get("rel") or "").lower().split():
             self.canonical = values.get("href", "").strip()
+
         if tag in {"a", "link"} and values.get("href"):
             self.links.append(values["href"])
         if tag in {"img", "script"} and values.get("src"):
             self.links.append(values["src"])
+        if tag == "img":
+            self.images.append(values)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
@@ -50,10 +57,12 @@ class PageParser(HTMLParser):
         if self.in_title:
             self.title += data.strip()
 
+
 def parse_page(path: Path) -> PageParser:
     parser = PageParser()
     parser.feed(path.read_text(encoding="utf-8"))
     return parser
+
 
 def resolve_local(target: str, source: Path) -> Path | None:
     parts = urlsplit(target)
@@ -69,6 +78,7 @@ def resolve_local(target: str, source: Path) -> Path | None:
         candidate = candidate / "index.html" if candidate.is_dir() else candidate.with_suffix(".html")
     return candidate.resolve()
 
+
 def is_inside_root(path: Path) -> bool:
     try:
         path.relative_to(ROOT.resolve())
@@ -76,15 +86,49 @@ def is_inside_root(path: Path) -> bool:
     except ValueError:
         return False
 
+
 errors: list[str] = []
 html_files = sorted(ROOT.rglob("*.html"))
 indexable: dict[str, PageParser] = {}
 canonical_owners: dict[str, str] = {}
 
+copy_checks = [
+    (r"\bDemonstratble\b", "Demonstratble spelling"),
+    (r"Lean how to work productively", "Learn wording typo"),
+    (r"SITER Alumni's", "SITER Alumni possessive wording"),
+    (r"guarantee a placement", "unsupported placement guarantee"),
+    (r"accredited by Cisco\s+Norway\s+region", "unverified Cisco accreditation claim"),
+    (r"\b(?:AZ900|AI900)\b", "non-standard Microsoft certification code"),
+    (r"Click here to Apply", "generic application link wording"),
+    (r"Visit this Link", "generic link wording"),
+]
+
 for file in html_files:
     relative = file.relative_to(ROOT).as_posix()
+    source_text = file.read_text(encoding="utf-8")
     parser = parse_page(file)
     is_noindex = "noindex" in parser.robots
+
+    for image in parser.images:
+        if "alt" not in image:
+            errors.append(f"{relative}: image is missing an alt attribute")
+        if not image.get("src", "").strip():
+            errors.append(f"{relative}: image is missing a source")
+
+    if re.search(r"\*\*[^*\n]+\*\*", source_text):
+        errors.append(f"{relative}: raw Markdown bold markers are present")
+
+    for pattern, label in copy_checks:
+        if re.search(pattern, source_text, re.IGNORECASE):
+            errors.append(f"{relative}: copy review required for {label}")
+
+    header = re.search(r"<header\b[\s\S]*?</header>", source_text, re.IGNORECASE)
+    if header and "/SITER%20Academy%20Norway.png" not in header.group(0):
+        errors.append(f"{relative}: header must use the horizontal SITER logo")
+    footer = re.search(r"<footer\b[\s\S]*?</footer>", source_text, re.IGNORECASE)
+    if footer and "/SITER%20Academy%20Norway.png" not in footer.group(0):
+        errors.append(f"{relative}: footer must use the horizontal SITER logo")
+
     if relative != "404.html" and not is_noindex:
         if not parser.title.strip():
             errors.append(f"{relative}: missing <title>")
@@ -128,11 +172,11 @@ else:
             if target is None or not target.exists():
                 errors.append(f"sitemap.xml: URL does not map to a site page: {url}")
                 continue
-            parser = parse_page(target)
-            if "noindex" in parser.robots:
+            page_parser = parse_page(target)
+            if "noindex" in page_parser.robots:
                 errors.append(f"sitemap.xml: noindex page included: {url}")
-            if parser.canonical != url:
-                errors.append(f"sitemap.xml: canonical mismatch for {url} (found {parser.canonical})")
+            if page_parser.canonical != url:
+                errors.append(f"sitemap.xml: canonical mismatch for {url} (found {page_parser.canonical})")
         for canonical, relative in indexable.items():
             if canonical not in sitemap_urls:
                 errors.append(f"sitemap.xml: indexable page missing from sitemap: {relative}")
@@ -142,7 +186,6 @@ else:
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML: {exc}")
 
-# Dropdown UX and responsive menu styling are part of the shared site shell.
 shared_js = ROOT / "assets/js/site.js"
 shared_css = ROOT / "assets/css/site.css"
 if not shared_js.exists() or "closeOtherDropdowns" not in shared_js.read_text(encoding="utf-8"):
@@ -159,4 +202,5 @@ if errors:
     for error in errors:
         print(f" - {error}")
     sys.exit(1)
-print(f"Static site validation passed: {len(html_files)} HTML files, {len(indexable)} indexable canonical pages, sitemap and internal links checked.")
+
+print(f"Static site validation passed: {len(html_files)} HTML files, {len(indexable)} indexable canonical pages, assets, copy and navigation checked.")
