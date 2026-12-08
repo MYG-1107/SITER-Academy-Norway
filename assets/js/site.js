@@ -10,14 +10,12 @@
     ? currentPath === "/"
     : currentPath === href || currentPath.startsWith(href);
 
+  // Navigation labels follow the new SITER Academy structure while all
+  // existing programme, service, event and article URLs remain unchanged.
   const groups = [
-    { type: "menu", label: "About", links: [
-      ["About SITER Academy", "/about/"],
-      ["B2B Collaboration", "/collaboration/"],
-      ["Academic Collaboration", "/academic-collaboration/"]
-    ]},
-    { type: "menu", label: "Learning", links: [
-      ["All Courses & Programmes", "/courses/"],
+    { type: "link", label: "Home", href: "/" },
+    { type: "menu", label: "Programs", links: [
+      ["All Programs", "/courses/"],
       ["AI Engineer", "/ai-engineer/"],
       ["Data Engineer", "/data-engineer/"],
       ["AI & Data Engineer", "/ai-data-engineer/"],
@@ -27,31 +25,35 @@
       ["Microsoft Azure", "/microsoft-azure/"],
       ["Cisco Networking Courses", "/cisco-courses/"],
       ["Training Labs", "/training-labs/"],
-      ["Short Programmes & Bootcamps", "/2-month-programs/"],
+      ["Short Programs & Bootcamps", "/2-month-programs/"],
       ["Language Studies", "/language-studies/"]
     ]},
-    { type: "menu", label: "Learner Services", links: [
+    { type: "menu", label: "Events", links: [
+      ["Conferences & Events", "/conferences/"],
+      ["Norway Conference", "/norway-conference/"],
+      ["Faculty Development Programs", "/faculty-development-programmes/"],
+      ["Research Consortium", "/research-consortium/"],
+      ["EJITE Journal", "/ejite-journal/"],
+      ["PaperChair Peer Review", "/paperchair-peer-review/"]
+    ]},
+    { type: "menu", label: "Services", links: [
       ["Admissions", "/admissions/"],
       ["Career Guidance", "/career-guidance/"],
       ["Career Opportunities", "/career-opportunities/"],
-      ["Technology Job Search", "/latest-jobs/"],
+      ["Latest Jobs", "/latest-jobs/"],
       ["SITER Talent Pool", "/talent-pool/"],
       ["e-Map", "/emap/"],
       ["e-Learning Portal", "/e-learning/"],
       ["Success Manager", "/success-manager/"],
       ["FAQs", "/faq/"]
     ]},
-    { type: "menu", label: "Research & Events", links: [
-      ["Research & Development", "/research/"],
-      ["Research Consortium", "/research-consortium/"],
-      ["EJITE Journal", "/ejite-journal/"],
-      ["PaperChair Peer Review", "/paperchair-peer-review/"],
-      ["Conferences & Events", "/conferences/"],
-      ["Norway Conference", "/norway-conference/"],
-      ["Faculty Development Programmes", "/faculty-development-programmes/"],
-      ["Academic Collaboration", "/academic-collaboration/"]
+    { type: "menu", label: "About", links: [
+      ["About SITER Academy", "/about/"],
+      ["B2B Collaboration", "/collaboration/"],
+      ["Academic Collaboration", "/academic-collaboration/"],
+      ["Research & Development", "/research/"]
     ]},
-    { type: "menu", label: "Insights", links: [
+    { type: "menu", label: "News & Blogs", links: [
       ["Insights & Resources", "/insights/"],
       ["Technical Articles", "/category/technical-blogs/"],
       ["Professional Development Articles", "/category/non-technical-blogs/"],
