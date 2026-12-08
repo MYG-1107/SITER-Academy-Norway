@@ -131,7 +131,7 @@
       // Do not close while the pointer moves from the label to its own
       // absolutely positioned menu. Close only after leaving the full item.
       item.addEventListener("pointerleave", (event) => {
-        const movingInside = event.relatedTarget && item.contains(event.relatedTarget);
+        const movingInside = event.relatedTarget instanceof Node && item.contains(event.relatedTarget);
         if (!movingInside &&
             window.innerWidth > 900 &&
             window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
