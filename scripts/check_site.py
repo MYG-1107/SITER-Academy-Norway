@@ -197,9 +197,20 @@ if not shared_js.exists():
     errors.append("assets/js/site.js is missing")
 else:
     nav_script = shared_js.read_text(encoding="utf-8")
-    for required in ("closeOtherDropdowns", "pointerenter", "pointerleave", 'document.addEventListener("click"', 'event.key === "Escape"'):
+    for required in ("closeOtherDropdowns", "pointermove", "pointerleave", 'document.addEventListener("click"', 'event.key === "Escape"', "currentPageInGroup"):
         if required not in nav_script:
             errors.append(f"assets/js/site.js is missing navigation behaviour: {required}")
+
+    if "(expanded ? ' open' : '')" in nav_script:
+        errors.append("assets/js/site.js must not auto-open a dropdown for the current destination page")
+
+    # The shared JavaScript builds navigation links dynamically, so validate
+    # those destinations as well as the links present directly in HTML files.
+    nav_targets = set(re.findall(r'\["[^"]+",\s*"(/[^"]*)"\]', nav_script))
+    for target in nav_targets:
+        local = resolve_local(target, shared_js)
+        if local is None or not is_inside_root(local) or not local.exists():
+            errors.append(f"assets/js/site.js contains a broken navigation destination: {target}")
 if not shared_css.exists() or ".nav-dropdown .dropdown-menu" not in shared_css.read_text(encoding="utf-8"):
     errors.append("assets/css/site.css must provide dropdown and responsive navigation styles")
 
