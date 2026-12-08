@@ -3,8 +3,8 @@
   const nav = document.querySelector(".site-nav");
 
   const currentPath = window.location.pathname
-    .replace(/index\\.html$/, "")
-    .replace(/\\/{2,}/g, "/") || "/";
+    .replace(/index\.html$/, "")
+    .replace(/\/{2,}/g, "/") || "/";
 
   const isCurrent = (href) => href === "/"
     ? currentPath === "/"
