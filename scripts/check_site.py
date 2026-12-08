@@ -123,8 +123,13 @@ for file in html_files:
             errors.append(f"{relative}: copy review required for {label}")
 
     header = re.search(r"<header\b[\s\S]*?</header>", source_text, re.IGNORECASE)
-    if header and "/SITER%20Academy%20Norway.png" not in header.group(0):
-        errors.append(f"{relative}: header must use the horizontal SITER logo")
+    if header:
+        if "/SITER%20Academy%20Norway.png" not in header.group(0):
+            errors.append(f"{relative}: header must use the horizontal SITER logo")
+        if "/assets/css/site.css" not in source_text:
+            errors.append(f"{relative}: page shell is missing the shared legacy stylesheet")
+        if "/assets/js/site.js" not in source_text:
+            errors.append(f"{relative}: page shell is missing the shared navigation script")
     footer = re.search(r"<footer\b[\s\S]*?</footer>", source_text, re.IGNORECASE)
     if footer and "/SITER%20Academy%20Norway.png" not in footer.group(0):
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
