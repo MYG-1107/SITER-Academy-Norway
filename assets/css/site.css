@@ -932,7 +932,7 @@ input:focus, select:focus, textarea:focus {
 }
 .hero-slide .container { position: relative; z-index: 2; }
 .hero-slide .hero-content { max-width: 790px; }
-.hero-slide h1 {
+.hero-slide h1, .hero-slide h2 {
   max-width: 800px;
   margin: 15px 0 18px;
   color: #fff;
@@ -1009,7 +1009,7 @@ input:focus, select:focus, textarea:focus {
       linear-gradient(90deg, rgba(7, 7, 5, .91), rgba(8, 8, 6, .62)),
       linear-gradient(0deg, rgba(8, 8, 6, .7), transparent 70%);
   }
-  .hero-slide h1 { font-size: clamp(34px, 9.5vw, 46px); }
+  .hero-slide h1, .hero-slide h2 { font-size: clamp(34px, 9.5vw, 46px); }
   .hero-slider-ui {
     bottom: 18px;
     flex-wrap: wrap;
