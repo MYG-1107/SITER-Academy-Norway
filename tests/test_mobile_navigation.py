@@ -67,8 +67,7 @@ async def test_scroll_direction_all_devices(browser) -> None:
             await page.evaluate("window.scrollTo(0, 420)")
             await page.wait_for_function("window.scrollY >= 400")
             await page.wait_for_function(
-                "(selector) => document.querySelector(selector).classList.contains('is-scroll-hidden')",
-                selector,
+                f"() => document.querySelector('{selector}').classList.contains('is-scroll-hidden')"
             )
             box_down = await header.bounding_box()
             assert box_down is None or box_down["y"] + box_down["height"] <= 0, (
@@ -78,8 +77,7 @@ async def test_scroll_direction_all_devices(browser) -> None:
             await page.evaluate("window.scrollTo(0, 300)")
             await page.wait_for_function("window.scrollY <= 305")
             await page.wait_for_function(
-                "(selector) => !document.querySelector(selector).classList.contains('is-scroll-hidden')",
-                selector,
+                f"() => !document.querySelector('{selector}').classList.contains('is-scroll-hidden')"
             )
             box_up = await header.bounding_box()
             assert box_up is not None and -1 <= box_up["y"] <= 2, (
