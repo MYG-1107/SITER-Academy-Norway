@@ -122,16 +122,23 @@ for file in html_files:
         if re.search(pattern, source_text, re.IGNORECASE):
             errors.append(f"{relative}: copy review required for {label}")
 
+    is_ejite_portal = relative.startswith("ejite/")
     header = re.search(r"<header\b[\s\S]*?</header>", source_text, re.IGNORECASE)
     if header:
-        if "/SITER%20Academy%20Norway.png" not in header.group(0):
-            errors.append(f"{relative}: header must use the horizontal SITER logo")
-        if "/assets/css/site.css" not in source_text:
-            errors.append(f"{relative}: page shell is missing the shared legacy stylesheet")
-        if "/assets/js/site.js" not in source_text:
-            errors.append(f"{relative}: page shell is missing the shared navigation script")
+        if is_ejite_portal:
+            if "/assets/ejite/ejite.css" not in source_text:
+                errors.append(f"{relative}: EJITE page is missing its dedicated stylesheet")
+            if "/assets/ejite/ejite.js" not in source_text:
+                errors.append(f"{relative}: EJITE page is missing its dedicated navigation script")
+        else:
+            if "/SITER%20Academy%20Norway.png" not in header.group(0):
+                errors.append(f"{relative}: header must use the horizontal SITER logo")
+            if "/assets/css/site.css" not in source_text:
+                errors.append(f"{relative}: page shell is missing the shared legacy stylesheet")
+            if "/assets/js/site.js" not in source_text:
+                errors.append(f"{relative}: page shell is missing the shared navigation script")
     footer = re.search(r"<footer\b[\s\S]*?</footer>", source_text, re.IGNORECASE)
-    if footer and "/SITER%20Academy%20Norway.png" not in footer.group(0):
+    if footer and not is_ejite_portal and "/SITER%20Academy%20Norway.png" not in footer.group(0):
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
 
     if relative != "404.html" and not is_noindex:

@@ -55,7 +55,7 @@
       ["Norway Conference", "/norway-conference/"],
       ["Faculty Development Programs", "/faculty-development-programmes/"],
       ["Research Consortium", "/research-consortium/"],
-      ["EJITE Journal", "/ejite-journal/"],
+      ["EJITE Journal", "/ejite/"],
       ["PaperChair Peer Review", "/paperchair-peer-review/"]
     ]},
     { type: "menu", label: "Services", links: [
