@@ -148,6 +148,10 @@ for file in html_files:
 
     if re.search(r"\*\*[^*\n]+\*\*", source_text):
         errors.append(f"{relative}: raw Markdown bold markers are present")
+    if "https://siteracademynorge.no/en/SITER%20Academy%20Norway.png" in source_text:
+        errors.append(f"{relative}: JSON-LD logo URL has an invalid /en/ prefix")
+    if "https://siteracademynorge.no/en/ejite/en/" in source_text or "https://siteracademynorge.no/ejite/en//" in source_text:
+        errors.append(f"{relative}: EJITE structured-data URL is malformed")
     if "{{" in source_text and "}}" in source_text:
         errors.append(f"{relative}: unresolved template placeholder is present")
     for pattern, label in copy_checks:
@@ -200,6 +204,10 @@ for file in html_files:
                 errors.append(f"{relative}: missing html lang attribute")
             if parser.html_dir not in {"ltr", "rtl"}:
                 errors.append(f"{relative}: html dir must be ltr or rtl")
+            if locale_for_path(relative) == "ar" and parser.html_dir != "rtl":
+                errors.append(f"{relative}: Arabic pages must use RTL direction")
+            if locale_for_path(relative) != "ar" and parser.html_dir != "ltr":
+                errors.append(f"{relative}: non-Arabic pages must use LTR direction")
             if parser.html_lang != locale_for_path(relative):
                 errors.append(f"{relative}: html lang does not match the language route")
             codes = {lang for lang, _ in parser.alternates}
