@@ -1706,24 +1706,19 @@
   </url>
 
   <url>
-    <loc>https://siteracademynorge.no/blogs/</loc>
+    <loc>https://siteracademynorge.no/en/blogs/</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/blogs/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/blogs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/" />
   </url>
-
   <url>
-    <loc>https://siteracademynorge.no/blogs/what-is-nipah-virus/</loc>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-nipah-virus/</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80</image:loc>
       <image:title>Fruit bat, a natural host of Nipah virus</image:title>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/blogs/what-is-nipah-virus/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/blogs/what-is-nipah-virus/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-nipah-virus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-nipah-virus/" />
   </url>
 </urlset>
