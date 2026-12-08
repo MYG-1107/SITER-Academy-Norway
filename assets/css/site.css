@@ -356,3 +356,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .site-header .brand-mark { width: 166px; height: 54px; }
   .footer-brand .brand-mark { width: 180px; height: 58px; }
 }
+
+/* Native <details> content is hidden until its parent is open. */
+.nav-dropdown:not([open]) > .dropdown-menu { display: none; }
+.nav-dropdown[open] { z-index: 130; }
+.nav-dropdown[open] > .dropdown-menu { display: grid; }
