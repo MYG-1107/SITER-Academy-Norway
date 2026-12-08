@@ -14,4 +14,8 @@ let foot=document.querySelector(".ejite-footer-grid>div:first-child");if(foot&&!
 let p=location.pathname.replace(/index\.html$/,"").replace(/\/{2,}/g,"/");document.querySelectorAll(".ejite-nav a[data-path]").forEach(a=>{if(a.dataset.path===p)a.setAttribute("aria-current","page");});
 let tr=document.querySelector(".ejite-translate");if(tr)tr.href="https://translate.google.com/translate?sl=auto&tl=no&u="+encodeURIComponent(location.href);
 document.querySelectorAll("[data-ejite-year]").forEach(n=>n.textContent=String(new Date().getFullYear()));document.querySelectorAll("img:not([loading])").forEach(im=>{if(!im.closest(".ejite-brand,.ejite-footer-logo-link"))im.loading="lazy";});
+  const localeSwitcherScript = document.createElement("script");
+  localeSwitcherScript.src = "/assets/js/locale-switcher.js";
+  localeSwitcherScript.defer = true;
+  document.body.appendChild(localeSwitcherScript);
 })();

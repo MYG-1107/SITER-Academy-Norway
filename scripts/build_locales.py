@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""Build SITER and EJITE localized landing routes, route manifest and hreflang sitemap.
+
+Usage:
+    python scripts/build_locales.py          # regenerate localized landing routes
+    python scripts/build_locales.py --check  # validate locale inputs and generated routes
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = "https://siteracademynorge.no"
+SITEMAP = ROOT / "sitemap.xml"
+LANGUAGES = [
+    "en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl",
+    "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh",
+]
+
+SITE_REQUIRED = {
+    "navAbout", "navCourses", "navResearch", "navServices", "navInsights",
+    "navContact", "skip", "language", "heroTitle", "heroLead", "ctaCourses",
+    "ctaContact", "sectionTitle", "sectionLead", "ai", "data", "software",
+    "cloud", "researchTitle", "researchLead", "ejiteTitle", "ejiteLead",
+    "note", "footer", "code", "name", "nativeName", "dir", "ogLocale",
+}
+EJITE_REQUIRED = {
+    "navTopics", "navCall", "navGuidelines", "navReview", "navPublications",
+    "navEditorial", "navPaperchair", "heroTitle", "tagline", "heroLead",
+    "ctaCall", "ctaTopics", "aboutTitle", "aboutText", "peerTitle",
+    "peerText", "openTitle", "openText", "note", "footer", "code", "name",
+    "nativeName", "dir", "ogLocale",
+}
+
+
+def read_dictionary(scope: str, lang: str) -> dict:
+    path = ROOT / "locales" / scope / f"{lang}.json"
+    if not path.exists():
+        raise ValueError(f"Missing locale dictionary: {path.relative_to(ROOT)}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    required = SITE_REQUIRED if scope == "site" else EJITE_REQUIRED
+    missing = sorted(required - data.keys())
+    if missing:
+        raise ValueError(f"{path.relative_to(ROOT)} is missing keys: {', '.join(missing)}")
+    if data["code"] != lang:
+        raise ValueError(f"{path.relative_to(ROOT)} has mismatched language code")
+    if data["dir"] not in {"ltr", "rtl"}:
+        raise ValueError(f"{path.relative_to(ROOT)} has invalid text direction")
+    return data
+
+
+def hreflang_links(scope: str, locale: str) -> str:
+    prefix = "" if scope == "site" else "/ejite"
+    links = [
+        f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN}{prefix}/{lang}/">'
+        for lang in LANGUAGES
+    ]
+    links.append(
+        f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{prefix}/en/">'
+    )
+    return "\n".join(links)
+
+
+def organization_jsonld() -> str:
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "EducationalOrganization",
+                "name": "SITER Academy Norway",
+                "url": f"{DOMAIN}/",
+                "logo": f"{DOMAIN}/SITER%20Academy%20Norway.png",
+                "email": "siteracademynorge@gmail.com",
+                "telephone": "+47 412 86 050",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Langenesvegen 25",
+                    "postalCode": "5258",
+                    "addressLocality": "Blomsterdalen, Bergen",
+                    "addressCountry": "NO",
+                },
+            }
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False)
+
+
+def site_course_graph(data: dict) -> str:
+    provider = {"@type": "EducationalOrganization", "name": "SITER Academy Norway"}
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "EducationalOrganization",
+                "name": "SITER Academy Norway",
+                "url": f"{DOMAIN}/",
+                "logo": f"{DOMAIN}/SITER%20Academy%20Norway.png",
+                "email": "siteracademynorge@gmail.com",
+                "telephone": "+47 412 86 050",
+            },
+            *[
+                {
+                    "@type": "Course",
+                    "name": data[key],
+                    "description": data["sectionLead"],
+                    "provider": provider,
+                }
+                for key in ("ai", "data", "software", "cloud")
+            ],
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False)
+
+
+def render_site_home(data: dict) -> str:
+    lang = data["code"]
+    base = f"{DOMAIN}/{lang}/"
+    title = escape(data["heroTitle"] + " | SITER Academy Norway")
+    description = escape(data["heroLead"])
+    cards = [
+        ("AI", "ai", "/en/ai-engineer/"),
+        ("D", "data", "/en/data-engineer/"),
+        ("⌘", "software", "/en/full-stack-development/"),
+        ("☁", "cloud", "/en/microsoft-cloud-engineer/"),
+    ]
+    card_html = "".join(
+        f'<article class="card"><div class="card-icon">{icon}</div>'
+        f'<h3>{escape(data[key])}</h3><p>{escape(data["sectionLead"])}</p>'
+        f'<a class="text-link" href="{href}">Explore →</a></article>'
+        for icon, key, href in cards
+    )
+    return f'''<!doctype html>
+<html lang="{escape(lang)}" dir="{escape(data["dir"])}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{description}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#10243a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SITER Academy Norway">
+<meta property="og:locale" content="{escape(data["ogLocale"])}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
+<meta property="og:url" content="{base}">
+<meta property="og:image" content="{DOMAIN}/SITER%20Academy%20Norway.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{DOMAIN}/SITER%20Academy%20Norway.png">
+<link rel="canonical" href="{base}">
+{hreflang_links("site", lang)}
+<link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{site_course_graph(data)}</script>
+<title>{title}</title>
+</head>
+<body>
+<a class="skip-link" href="#main">{escape(data["skip"])}</a>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="/{lang}/" aria-label="SITER Academy Norway home">
+<img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo">
+<span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span></a>
+<nav id="site-navigation" class="site-nav" aria-label="{escape(data["language"])}">
+<a href="/en/about/">{escape(data["navAbout"])}</a><a href="/en/courses/">{escape(data["navCourses"])}</a>
+<a href="/en/research/">{escape(data["navResearch"])}</a><a href="/en/career-guidance/">{escape(data["navServices"])}</a>
+<a href="/en/insights/">{escape(data["navInsights"])}</a><a href="/en/contact/">{escape(data["navContact"])}</a>
+</nav>
+<div class="nav-actions"><a class="btn" href="/en/contact/">{escape(data["ctaContact"])} ↗</a>
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button></div>
+</div></header>
+<main id="main">
+<section class="hero"><div class="container hero-content"><span class="eyebrow">SITER Academy Norway</span>
+<h1>{escape(data["heroTitle"])}</h1><p>{description}</p>
+<div class="hero-actions"><a class="btn" href="/en/courses/">{escape(data["ctaCourses"])} ↗</a>
+<a class="btn btn-outline" href="/en/contact/">{escape(data["ctaContact"])}</a></div></div></section>
+<section class="section section-muted"><div class="container">
+<div class="section-heading"><span class="eyebrow">{escape(data["navCourses"])}</span>
+<h2>{escape(data["sectionTitle"])}</h2><p>{escape(data["sectionLead"])}</p></div>
+<div class="grid-4">{card_html}</div></div></section>
+<section class="section"><div class="container split"><div><span class="eyebrow">{escape(data["navResearch"])}</span>
+<div class="section-heading"><h2>{escape(data["researchTitle"])}</h2><p>{escape(data["researchLead"])}</p></div>
+<a class="btn btn-light" href="/en/research/">{escape(data["navResearch"])} →</a></div>
+<div class="panel"><h3>{escape(data["ejiteTitle"])}</h3><p>{escape(data["ejiteLead"])}</p>
+<a class="text-link" href="/ejite/{lang}/">{escape(data["ejiteTitle"])} →</a></div></div></section>
+<section class="section section-muted"><div class="container"><div class="notice">{escape(data["note"])}</div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+<div><a class="brand footer-brand" href="/{lang}/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo">
+<span><span class="brand-name" style="color:#fff">SITER Academy Norway</span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a>
+<p class="footer-about">{escape(data["footer"])}</p></div>
+<div><h2 class="footer-title">{escape(data["navCourses"])}</h2><div class="footer-links"><a href="/en/courses/">All courses</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a></div></div>
+<div><h2 class="footer-title">{escape(data["navResearch"])}</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/ejite/{lang}/">EJITE</a></div></div>
+<div><h2 class="footer-title">{escape(data["navContact"])}</h2><div class="footer-links"><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy</a></div></div>
+</div><div class="footer-bottom"><span>© SITER Academy Norway · {escape(data["footer"])}</span></div></div></footer>
+<script src="/assets/js/locale-switcher.js" defer></script>
+</body></html>'''
+
+
+def ejite_jsonld(data: dict, canonical: str) -> str:
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Periodical",
+                "name": "European Journal of Ingenious Technology and Engineering",
+                "alternateName": "EJITE",
+                "url": f"{DOMAIN}/ejite/",
+                "inLanguage": data["code"],
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "European Journal of Ingenious Technology and Engineering",
+                },
+            },
+            {
+                "@type": "Organization",
+                "name": "European Journal of Ingenious Technology and Engineering",
+                "url": f"{DOMAIN}/ejite/",
+                "email": "siteracademynorge@gmail.com",
+            },
+            {
+                "@type": "WebPage",
+                "name": data["heroTitle"],
+                "description": data["heroLead"],
+                "url": canonical,
+                "inLanguage": data["code"],
+            },
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False)
+
+
+def render_ejite_home(data: dict) -> str:
+    lang = data["code"]
+    base = f"{DOMAIN}/ejite/{lang}/"
+    title = escape(data["heroTitle"] + " | EJITE — European Journal of Ingenious Technology and Engineering")
+    description = escape(data["heroLead"])
+    return f'''<!doctype html>
+<html lang="{escape(lang)}" dir="{escape(data["dir"])}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#142d47">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EJITE">
+<meta property="og:locale" content="{escape(data["ogLocale"])}"><meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}"><meta property="og:url" content="{base}">
+<meta property="og:image" content="{DOMAIN}/ejite/ejite-logo.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}"><meta name="twitter:image" content="{DOMAIN}/ejite/ejite-logo.png">
+<link rel="canonical" href="{base}">
+{hreflang_links("ejite", lang)}
+<link rel="icon" type="image/png" href="/ejite/ejite-logo%20title.png">
+<link rel="stylesheet" href="/assets/ejite/ejite.css">
+<script type="application/ld+json">{ejite_jsonld(data, base)}</script><title>{title}</title></head>
+<body><a class="ejite-skip" href="#main">Skip to main content</a>
+<header class="ejite-header"><div class="ejite-wrap ejite-header-inner">
+<a class="ejite-brand" href="/ejite/{lang}/" aria-label="EJITE home"><img src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>
+<button class="ejite-menu-toggle" type="button" aria-expanded="false" aria-controls="ejite-navigation">Menu</button>
+<nav id="ejite-navigation" class="ejite-nav" aria-label="EJITE navigation">
+<a href="/ejite/en/about/">{escape(data["navEditorial"])}</a><a href="/ejite/en/aims-scope/">{escape(data["navTopics"])}</a>
+<a href="/ejite/en/call-for-papers/">{escape(data["navCall"])}</a><a href="/ejite/en/submission-guidelines/">{escape(data["navGuidelines"])}</a>
+<a href="/ejite/en/peer-review/">{escape(data["navReview"])}</a><a href="/ejite/en/archives/">{escape(data["navPublications"])}</a>
+<a href="/ejite/en/paperchair/">{escape(data["navPaperchair"])}</a></nav></div></header>
+<main id="main"><section class="ejite-home-hero"><div class="ejite-wrap"><div class="ejite-home-grid"><div>
+<span class="ejite-kicker">{escape(data["tagline"])}</span><h1>{escape(data["heroTitle"])}</h1>
+<span class="ejite-one-line">{escape(data["tagline"])}</span><p class="ejite-lead">{description}</p>
+<div class="ejite-actions"><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
+<a class="ejite-btn ejite-btn-outline" href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])}</a></div></div>
+<div class="ejite-hero-panel"><h2>{escape(data["aboutTitle"])}</h2><p>{escape(data["aboutText"])}</p>
+<div class="ejite-fact-row"><span>{escape(data["peerTitle"])}</span><strong>EJITE</strong></div>
+<p class="ejite-note-small">{escape(data["note"])}</p></div></div></div></section>
+<section class="ejite-section ejite-section-white"><div class="ejite-wrap"><div class="ejite-section-heading">
+<span class="ejite-eyebrow">{escape(data["aboutTitle"])}</span><h2>{escape(data["aboutTitle"])}</h2><p>{escape(data["aboutText"])}</p></div>
+<div class="ejite-grid-3"><article class="ejite-card"><h3>{escape(data["peerTitle"])}</h3><p>{escape(data["peerText"])}</p><a href="/ejite/en/peer-review/">{escape(data["navReview"])} →</a></article>
+<article class="ejite-card"><h3>{escape(data["openTitle"])}</h3><p>{escape(data["openText"])}</p><a href="/ejite/en/open-access/">{escape(data["openTitle"])} →</a></article>
+<article class="ejite-card"><h3>{escape(data["navTopics"])}</h3><p>{description}</p><a href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])} →</a></article></div></div></section>
+<section class="ejite-section ejite-section-soft"><div class="ejite-wrap"><div class="ejite-section-heading">
+<h2>{escape(data["ctaCall"])}</h2><p>{description}</p><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
+</div></div></section></main>
+<footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid">
+<div><a class="ejite-footer-logo-link" href="/ejite/{lang}/"><img class="ejite-footer-logo" src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>
+<p>{escape(data["footer"])}</p><a class="ejite-footer-contact" href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div>
+<div><h2>{escape(data["navEditorial"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/about/">About EJITE</a><a href="/ejite/en/archives/">Publications</a></div></div>
+<div><h2>{escape(data["navGuidelines"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/call-for-papers/">Call for Papers</a><a href="/ejite/en/submission-guidelines/">Guidelines</a><a href="/ejite/en/peer-review/">Peer Review</a></div></div>
+<div><h2>{escape(data["navTopics"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/aims-scope/">Topics</a><a href="/ejite/en/open-access/">Open Access</a><a href="/ejite/en/contact/">Contact</a><a href="/{lang}/">SITER Academy Norway</a></div></div>
+</div><div class="ejite-footer-bottom"><span>© EJITE · {escape(data["footer"])}</span></div></div></footer>
+<script src="/assets/ejite/ejite.js" defer></script>
+</body></html>'''
+
+
+def route_list(root: Path) -> list[str]:
+    routes = ["/"]
+    if root.exists():
+        for page in sorted(root.rglob("index.html")):
+            rel = page.parent.relative_to(root).as_posix()
+            if rel != ".":
+                routes.append("/" + rel + "/")
+    return routes
+
+
+def build_manifest() -> dict:
+    languages = []
+    site_routes = route_list(ROOT / "en")
+    ejite_routes = route_list(ROOT / "ejite" / "en")
+    manifest = {
+        "version": 1,
+        "languages": languages,
+        "site": {},
+        "ejite": {},
+        "translationCoverage": {
+            "site": {"en": "full", "others": "landing-page"},
+            "ejite": {"en": "full", "others": "landing-page"},
+        },
+    }
+    for lang in LANGUAGES:
+        site = read_dictionary("site", lang)
+        journal = read_dictionary("ejite", lang)
+        languages.append({
+            "code": lang,
+            "name": site["name"],
+            "native": site["nativeName"],
+            "dir": site["dir"],
+            "ogLocale": site["ogLocale"],
+            "label": f"{lang.upper()} · {site['nativeName']}",
+        })
+        manifest["site"][lang] = site_routes if lang == "en" else ["/"]
+        manifest["ejite"][lang] = ejite_routes if lang == "en" else ["/"]
+    return manifest
+
+
+def build_sitemap(manifest: dict) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    lastmod = date.today().isoformat()
+
+    def add(url: str, alternates: list[tuple[str, str]]) -> None:
+        lines.extend(["  <url>", f"    <loc>{DOMAIN}{url}</loc>", f"    <lastmod>{lastmod}</lastmod>"])
+        for language, href in alternates:
+            lines.append(
+                f'    <xhtml:link rel="alternate" hreflang="{language}" href="{DOMAIN}{href}" />'
+            )
+        lines.append("  </url>")
+
+    site_root_alts = [(lang, f"/{lang}/") for lang in LANGUAGES]
+    site_root_alts.append(("x-default", "/en/"))
+    for lang in LANGUAGES:
+        add(f"/{lang}/", site_root_alts)
+    for route in manifest["site"]["en"]:
+        if route != "/":
+            path = "/en" + route
+            add(path, [("en", path), ("x-default", path)])
+
+    ejite_root_alts = [(lang, f"/ejite/{lang}/") for lang in LANGUAGES]
+    ejite_root_alts.append(("x-default", "/ejite/en/"))
+    for lang in LANGUAGES:
+        add(f"/ejite/{lang}/", ejite_root_alts)
+    for route in manifest["ejite"]["en"]:
+        if route != "/":
+            path = "/ejite/en" + route
+            add(path, [("en", path), ("x-default", path)])
+
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def check_existing(manifest: dict) -> None:
+    failures = []
+    for lang in LANGUAGES:
+        site_page = ROOT / lang / "index.html"
+        ejite_page = ROOT / "ejite" / lang / "index.html"
+        if not site_page.exists():
+            failures.append(f"Missing generated landing page: {site_page.relative_to(ROOT)}")
+        if not ejite_page.exists():
+            failures.append(f"Missing generated EJITE landing page: {ejite_page.relative_to(ROOT)}")
+    for lang in LANGUAGES:
+        for route in manifest["site"][lang]:
+            target = ROOT / lang / (route.strip("/") + "/index.html" if route != "/" else "index.html")
+            if not target.exists():
+                failures.append(f"Missing site route: /{lang}{route}")
+        for route in manifest["ejite"][lang]:
+            target = ROOT / "ejite" / lang / (route.strip("/") + "/index.html" if route != "/" else "index.html")
+            if not target.exists():
+                failures.append(f"Missing EJITE route: /ejite/{lang}{route}")
+    if failures:
+        raise ValueError("\n".join(failures))
+
+
+def normalize_legacy_ejite_urls() -> None:
+    malformed_url = f"{DOMAIN}/en/ejite/en/"
+    canonical_url = f"{DOMAIN}/ejite/en/"
+    for path in ROOT.rglob("*.html"):
+        content = path.read_text(encoding="utf-8")
+        normalized = content.replace(malformed_url, canonical_url)
+        if normalized != content:
+            path.write_text(normalized, encoding="utf-8")
+
+
+def build() -> None:
+    normalize_legacy_ejite_urls()
+    for lang in LANGUAGES:
+        if lang == "en":
+            continue  # The full English page trees are copied from the original site.
+        site = read_dictionary("site", lang)
+        ejite = read_dictionary("ejite", lang)
+        site_path = ROOT / lang / "index.html"
+        ejite_path = ROOT / "ejite" / lang / "index.html"
+        site_path.parent.mkdir(parents=True, exist_ok=True)
+        ejite_path.parent.mkdir(parents=True, exist_ok=True)
+        site_path.write_text(render_site_home(site), encoding="utf-8")
+        ejite_path.write_text(render_ejite_home(ejite), encoding="utf-8")
+
+    manifest = build_manifest()
+    (ROOT / "locales" / "route-manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (ROOT / "sitemap.xml").write_text(build_sitemap(manifest), encoding="utf-8")
+    print(f"Generated 42 localized landing pages for {len(LANGUAGES)} languages and updated the route manifest and sitemap.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="validate dictionaries and generated routes without writing files")
+    args = parser.parse_args()
+    try:
+        manifest = build_manifest()
+        if args.check:
+            check_existing(manifest)
+            ET.parse(SITEMAP)
+            print("Locale generation check passed: all dictionaries, landing routes and route manifest are present.")
+        else:
+            build()
+    except (OSError, ValueError, ET.ParseError) as exc:
+        print(f"Locale build failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
