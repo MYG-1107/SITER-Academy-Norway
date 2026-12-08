@@ -1076,3 +1076,13 @@ input:focus, select:focus, textarea:focus {
 .site-nav > .nav-dropdown > summary[aria-current="page"] {
   color: var(--gold);
 }
+
+
+/* International language selector */
+.site-language-control{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:8px;color:var(--muted);font-size:11px;font-weight:700}
+.site-language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.site-language-control select{max-width:172px;min-height:36px;padding:6px 26px 6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.site-language-control select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] .hero-actions,html[dir="rtl"] .nav-actions{flex-direction:row-reverse}
+@media(max-width:900px){.site-language-control{margin:10px 0 2px;width:100%}.site-language-control select{width:100%;max-width:none}}
