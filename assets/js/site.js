@@ -128,7 +128,7 @@
     });
 
     const supportsDesktopHover = () =>
-      window.innerWidth > 900 &&
+      window.innerWidth > 980 &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     // pointerenter can fire as soon as a new page is painted under a stationary
@@ -159,11 +159,12 @@
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-label", "Open navigation menu");
           toggle.textContent = "☰";
+          document.body.classList.remove("mobile-menu-open");
         }
       });
       if (!link.closest(".dropdown-menu")) {
         link.addEventListener("pointerenter", () => {
-          if (window.innerWidth > 900) closeAllDropdowns();
+          if (window.innerWidth > 980) closeAllDropdowns();
         });
       }
     });
@@ -173,13 +174,21 @@
     });
   }
 
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
+    document.body.classList.remove("mobile-menu-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open navigation menu");
     toggle.textContent = "☰";
     nav.querySelectorAll(".nav-dropdown").forEach((item) => { item.open = false; });
+    nav.querySelectorAll(".locale-menu").forEach((menu) => { menu.hidden = true; });
+    nav.querySelectorAll(".locale-switcher").forEach((switcher) => {
+      switcher.classList.remove("is-open");
+      const trigger = switcher.querySelector(".locale-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+    if (restoreFocus) toggle.focus();
   };
 
   if (toggle && nav) {
@@ -189,13 +198,28 @@
       toggle.setAttribute("aria-expanded", String(willOpen));
       toggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
       toggle.textContent = willOpen ? "×" : "☰";
+      document.body.classList.toggle("mobile-menu-open", willOpen);
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (
+        window.innerWidth <= 980 &&
+        nav.classList.contains("is-open") &&
+        !nav.contains(event.target) &&
+        !toggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        event.preventDefault();
+        closeMenu(true);
+      }
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) closeMenu();
+      if (window.innerWidth > 980) closeMenu();
     });
   }
 
