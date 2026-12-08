@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
 :root {
   --navy: #10243a;
   --navy-2: #183b58;
@@ -368,7 +370,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
    Applied centrally so the visual language is consistent
    across every page and programme detail.
    ========================================================== */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
 
 :root {
   color-scheme: light;
