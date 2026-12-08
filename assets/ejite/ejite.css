@@ -196,3 +196,62 @@ body{background:#f4f4f1;color:#192a3a}.ejite-wrap{width:min(1280px,calc(100% - 5
 @media(max-width:980px){.ejite-hero-editorial{grid-template-columns:1fr}.ejite-hero-copy{padding:58px 28px}.ejite-hero-image{min-height:390px}.ejite-photo-grid{grid-template-columns:1fr 1fr}.ejite-photo-card:first-child{grid-column:1/-1}.ejite-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.ejite-wrap{width:calc(100% - 32px)}.ejite-header-inner{min-height:76px}.ejite-brand{min-width:0;max-width:calc(100% - 85px)}.ejite-brand img{width:150px;height:66px}.ejite-hero-copy{padding:50px 22px}.ejite-home-hero h1{font-size:clamp(34px,8.8vw,46px)}.ejite-hero-image{min-height:300px}.ejite-photo-grid{grid-template-columns:1fr}.ejite-photo-card:first-child{grid-column:auto}.ejite-stat-strip{grid-template-columns:1fr}.ejite-footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.ejite-footer-grid>div:first-child{grid-column:1/-1}.ejite-footer-logo-link{width:185px;height:82px}}
 @media(prefers-reduced-motion:reduce){.ejite-photo-card img,.ejite-card,.ejite-topic-card{transition:none}}
+
+/* Final header, footer and contact alignment */
+.ejite-topbar{display:none!important}
+.ejite-header-inner{min-height:94px;padding:4px 0}
+.ejite-brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 245px;min-width:220px;max-width:245px;margin:0}
+.ejite-brand img{display:block;width:232px;height:86px;max-width:100%;object-fit:contain;object-position:left center;margin:0;padding:0}
+.ejite-header-actions{flex:1;min-width:0}
+.ejite-nav{align-items:center;justify-content:flex-end}
+.ejite-footer{position:relative;clear:both;z-index:1;overflow:hidden}
+.ejite-footer-grid{display:grid;grid-template-columns:minmax(245px,1.35fr) repeat(3,minmax(0,1fr));align-items:start;gap:32px}
+.ejite-footer-grid>div{min-width:0;position:relative}
+.ejite-footer-grid>div:first-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;background:transparent}
+.ejite-footer-logo-link{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;width:245px;height:108px;max-width:100%;margin:0 0 18px;padding:5px 8px;background:#fff;border:1px solid rgba(255,255,255,.15);overflow:hidden}
+.ejite-footer-logo{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:left center;margin:0}
+.ejite-footer-grid>div:first-child p{max-width:310px}
+.ejite-footer-bottom{position:relative;z-index:1}
+.ejite-contact-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:24px;align-items:stretch}
+.ejite-contact-stack{display:grid;gap:16px;align-content:start}
+.ejite-contact-card{height:100%;padding:25px 27px;border:1px solid var(--line);border-top:3px solid var(--gold);background:#fff;box-shadow:0 8px 24px rgba(19,45,67,.045)}
+.ejite-contact-card h2,.ejite-contact-card h3{margin:0 0 10px;color:var(--navy);font-family:"Libre Baskerville",Georgia,serif}
+.ejite-contact-card p{color:#596d80;font-size:14px}
+.ejite-contact-email{display:block;margin:9px 0 14px;color:var(--navy);font:700 clamp(19px,2vw,25px)/1.4 "Libre Baskerville",Georgia,serif;overflow-wrap:anywhere}
+.ejite-contact-address{font-style:normal;color:#4f6377;line-height:1.9}
+.ejite-contact-detail{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ejite-contact-detail:last-child{border-bottom:0}
+.ejite-contact-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#edf2f6;color:var(--navy);font-size:17px}
+.ejite-contact-detail strong{display:block;color:var(--navy);font-size:13px}
+.ejite-contact-detail span{display:block;color:var(--muted);font-size:13px}
+.ejite-contact-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px}
+.ejite-contact-reason{padding:19px 20px;background:#eef2f5;border-top:2px solid #b99a59}
+.ejite-contact-reason h3{margin:0 0 7px;color:var(--navy);font:700 15px "Libre Baskerville",Georgia,serif}
+.ejite-contact-reason p{margin:0;color:#637487;font-size:13px}
+.ejite-contact-reason a{display:inline-block;margin-top:10px;font-size:12px;font-weight:700}
+.ejite-map-action{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 15px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;border-radius:2px}
+.ejite-map-action:hover{background:#214f70;color:#fff;text-decoration:none}
+.ejite-pdf-panel{margin-top:30px;border:1px solid var(--line);background:#f2f4f6;padding:18px}
+.ejite-pdf-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.ejite-pdf-toolbar h2{margin:0;color:var(--navy);font:700 21px "Libre Baskerville",Georgia,serif}
+.ejite-pdf-viewer{display:block;width:100%;height:780px;border:1px solid #cfd8e1;background:#fff}
+.ejite-pdf-fallback{padding:14px;background:#fff;color:#596d80;font-size:13px}
+@media(max-width:1080px){
+ .ejite-header-inner{gap:10px}
+ .ejite-brand{flex-basis:190px;min-width:170px;max-width:190px}
+ .ejite-brand img{width:185px;height:78px}
+ .ejite-nav a{font-size:11px;padding:7px 6px}
+ .ejite-footer-grid{grid-template-columns:minmax(210px,1.2fr) repeat(3,minmax(0,1fr));gap:19px}
+}
+@media(max-width:780px){
+ .ejite-header-inner{min-height:78px;padding:4px 0;flex-wrap:nowrap}
+ .ejite-brand{flex:0 1 180px;min-width:0;max-width:180px}
+ .ejite-brand img{width:176px;height:70px;object-position:left center}
+ .ejite-contact-layout{grid-template-columns:1fr}
+ .ejite-contact-reasons{grid-template-columns:1fr}
+ .ejite-contact-card{padding:21px}
+ .ejite-footer-grid{grid-template-columns:1fr 1fr;gap:24px 18px}
+ .ejite-footer-grid>div:first-child{grid-column:1/-1}
+ .ejite-footer-logo-link{width:230px;height:98px}
+ .ejite-pdf-viewer{height:560px}
+}
