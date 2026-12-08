@@ -1,6 +1,6 @@
 (() => {
   const TITLE_LOGO = "/SITER%20Academy%20Norway%20-Title%20logo.png";
-  const currentPath = window.location.pathname.replace(/index\\.html$/, "").replace(/\\/{2,}/g, "/") || "/";
+  const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/{2,}/g, "/") || "/";
 
   // Use the compact SITER mark in every browser tab and touch shortcut.
   const setIcon = (rel, type) => {
@@ -15,6 +15,8 @@
   };
   setIcon("icon", "image/png");
   setIcon("apple-touch-icon");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = "#373b91";
 
   // Keep only the mark in the header; retain the full name and tagline in the footer.
   document.querySelectorAll(".site-header .brand-name, .site-header .brand-sub").forEach((node) => node.remove());
