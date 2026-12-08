@@ -29,6 +29,7 @@
     ? currentPath === "/"
     : currentPath === href || currentPath.startsWith(href);
 
+  const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
 
@@ -199,6 +200,7 @@
       toggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
       toggle.textContent = willOpen ? "×" : "☰";
       document.body.classList.toggle("mobile-menu-open", willOpen);
+      if (willOpen && header) header.classList.remove("is-scroll-hidden");
     });
 
     document.addEventListener("pointerdown", (event) => {
@@ -223,6 +225,37 @@
     });
   }
 
+  // Mobile header follows scroll direction: hide down, reveal up.
+  if (header) {
+    const mobileHeaderQuery = window.matchMedia("(max-width: 980px)");
+    let lastHeaderScrollY = Math.max(0, window.scrollY || 0);
+    let headerScrollScheduled = false;
+    const revealHeader = () => header.classList.remove("is-scroll-hidden");
+    const updateHeaderVisibility = () => {
+      const currentY = Math.max(0, window.scrollY || 0);
+      const delta = currentY - lastHeaderScrollY;
+      const menuIsOpen = Boolean(nav && nav.classList.contains("is-open"));
+      if (!mobileHeaderQuery.matches || currentY <= 88 || menuIsOpen) {
+        revealHeader();
+      } else if (delta > 6) {
+        header.classList.add("is-scroll-hidden");
+      } else if (delta < -5) {
+        revealHeader();
+      }
+      lastHeaderScrollY = currentY;
+      headerScrollScheduled = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (headerScrollScheduled) return;
+      headerScrollScheduled = true;
+      window.requestAnimationFrame(updateHeaderVisibility);
+    }, { passive: true });
+    header.addEventListener("focusin", revealHeader);
+    window.addEventListener("resize", () => {
+      lastHeaderScrollY = Math.max(0, window.scrollY || 0);
+      revealHeader();
+    }, { passive: true });
+  }
   // Free Unsplash CDN photographs are matched to the subject of each page.
   // Backgrounds are decorative; page headings and copy remain the source of
   // meaning, so the images do not introduce factual claims.
