@@ -150,7 +150,6 @@
     nav.addEventListener("pointerleave", () => {
       if (supportsDesktopHover()) closeAllDropdowns();
     });
-    });
 
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
