@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 
 # Machine-readable XML sitemap for canonical SITER Academy and EJITE pages.
-# Human-readable website directory: https://siteracademynorge.no/en/sitemap/
+# The human-facing HTML directory is /sitemap/ (canonical page: /en/sitemap/).
 Sitemap: https://siteracademynorge.no/sitemap.xml

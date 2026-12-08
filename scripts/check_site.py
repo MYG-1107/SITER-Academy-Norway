@@ -14,7 +14,6 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
 SITEMAP = ROOT / "sitemap.xml"
-HTML_SITEMAP_ALIAS = ROOT / "sitemap" / "index.html"
 LANGUAGES = ["en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl", "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh"]
 
 
@@ -117,7 +116,15 @@ def is_prefixed_canonical_page(relative: str) -> bool:
 
 
 errors: list[str] = []
-html_files = sorted(ROOT.rglob("*.html"))
+html_files = sorted(file for file in ROOT.rglob("*.html") if not re.fullmatch(r"google[a-f0-9]+\.html", file.name, re.IGNORECASE))
+
+# Google Search Console ownership files are plain-text verification assets, not site content pages.
+for verification_file in ROOT.glob("google*.html"):
+    if re.fullmatch(r"google[a-f0-9]+\.html", verification_file.name, re.IGNORECASE):
+        expected_token = f"google-site-verification: {verification_file.name}"
+        if verification_file.read_text(encoding="utf-8").strip() != expected_token:
+            errors.append(f"{verification_file.name}: Google site verification token does not match its filename")
+
 indexable: dict[str, PageParser] = {}
 canonical_owners: dict[str, str] = {}
 copy_checks = [
@@ -286,10 +293,17 @@ for scope in ("site", "ejite"):
             except (ValueError, OSError) as exc:
                 errors.append(f"locale dictionary invalid: {dictionary.relative_to(ROOT)}: {exc}")
 
+# Sitemap and public crawling configuration.
+html_sitemap_page = ROOT / "sitemap" / "index.html"
+if html_sitemap_page.exists():
+    html_sitemap_source = html_sitemap_page.read_text(encoding="utf-8")
+    if 'href="/sitemap.xml"' not in html_sitemap_source:
+        errors.append("HTML sitemap page must link visitors and crawlers to /sitemap.xml")
+    if "HTML Sitemap" not in html_sitemap_source:
+        errors.append("The /sitemap/ route must be clearly identified as the human-facing HTML directory")
+
 # Validate sitemap URL coverage and hreflang targets.
-# The extensionless /sitemap/ route must not serve an HTML page as a search sitemap.
-if HTML_SITEMAP_ALIAS.exists():
-    errors.append("sitemap/: remove the root HTML alias; use /en/sitemap/ for the visitor directory and /sitemap.xml for search engines")
+# /sitemap/ is the human-facing HTML directory; search engines must use /sitemap.xml.
 if not SITEMAP.exists():
     errors.append("sitemap.xml is missing")
 else:
