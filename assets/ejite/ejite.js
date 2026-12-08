@@ -55,7 +55,7 @@ if (localizedJournalHome && !localizedJournalHome.querySelector(".ejite-hero-ima
 
 const localRoute=(href,label="")=>{let u;try{u=new URL(href,location.origin)}catch{return href}if(!["ejite.no","www.ejite.no"].includes(u.hostname.toLowerCase()))return href;let p=u.pathname.toLowerCase();if(p.startsWith("/sign-up"))return/review/i.test(label)?"/ejite/reviewer-registration/":"/ejite/author-registration/";if(p==="/sign"||p.startsWith("/sign/"))return"/ejite/reviewer-registration/";if(p.startsWith("/institute-registration"))return"/ejite/institute-registration/";if(p.startsWith("/admn-login"))return"/ejite/editor-login/";if(p.startsWith("/login"))return"/ejite/login/";if(p.includes("symposium-proceedings"))return"/ejite/proceedings/international-symposium-2025/";if(p.startsWith("/conference"))return"/ejite/proceedings/iciteb-2024/";if(p.startsWith("/latest-issues"))return"/ejite/latest-issues/";return"/ejite/";};
 document.querySelectorAll("a[href]").forEach(a=>{let n=localRoute(a.getAttribute("href")||"",a.textContent||"");if(n!==a.getAttribute("href"))a.setAttribute("href",n);if(/paperchair/i.test(a.textContent||""))a.href="/ejite/paperchair/";});
-const t=document.querySelector(".ejite-menu-toggle"),nav=document.querySelector(".ejite-nav");
+const header=document.querySelector(".ejite-header"),t=document.querySelector(".ejite-menu-toggle"),nav=document.querySelector(".ejite-nav");
 if(t&&nav){
   const isMobile=()=>window.matchMedia("(max-width: 980px)").matches;
   const setOpen=(open,restoreFocus=false)=>{
@@ -64,6 +64,7 @@ if(t&&nav){
     t.setAttribute("aria-expanded",String(open));
     t.setAttribute("aria-label",open?"Close journal navigation":"Open journal navigation");
     document.body.classList.toggle("ejite-mobile-menu-open",open);
+    if(open&&header)header.classList.remove("is-scroll-hidden");
     if(!open){
       nav.querySelectorAll(".locale-menu").forEach(menu=>{menu.hidden=true;});
       nav.querySelectorAll(".locale-switcher").forEach(switcher=>{
@@ -84,6 +85,37 @@ if(t&&nav){
     if(event.key==="Escape"&&nav.classList.contains("is-open")){event.preventDefault();setOpen(false,true);}
   });
   window.addEventListener("resize",()=>{if(!isMobile())setOpen(false);});
+}
+// The journal header follows scroll direction on mobile.
+if(header){
+  const mobileHeaderQuery=window.matchMedia("(max-width: 980px)");
+  let lastHeaderScrollY=Math.max(0,window.scrollY||0);
+  let headerScrollScheduled=false;
+  const revealHeader=()=>header.classList.remove("is-scroll-hidden");
+  const updateHeaderVisibility=()=>{
+    const currentY=Math.max(0,window.scrollY||0);
+    const delta=currentY-lastHeaderScrollY;
+    const menuIsOpen=Boolean(nav&&nav.classList.contains("is-open"));
+    if(!mobileHeaderQuery.matches||currentY<=88||menuIsOpen){
+      revealHeader();
+    }else if(delta>6){
+      header.classList.add("is-scroll-hidden");
+    }else if(delta < -5){
+      revealHeader();
+    }
+    lastHeaderScrollY=currentY;
+    headerScrollScheduled=false;
+  };
+  window.addEventListener("scroll",()=>{
+    if(headerScrollScheduled)return;
+    headerScrollScheduled=true;
+    window.requestAnimationFrame(updateHeaderVisibility);
+  },{passive:true});
+  header.addEventListener("focusin",revealHeader);
+  window.addEventListener("resize",()=>{
+    lastHeaderScrollY=Math.max(0,window.scrollY||0);
+    revealHeader();
+  },{passive:true});
 }
 document.querySelectorAll(".ejite-brand-copy").forEach(n=>n.remove());let logo=document.querySelector(".ejite-brand img");if(logo){logo.src=brandPath;logo.alt="EJITE journal logo";logo.style.objectFit="contain";}
 let ico=document.querySelector('link[rel="icon"]');if(!ico){ico=document.createElement("link");ico.rel="icon";document.head.appendChild(ico);}ico.type="image/png";ico.href=iconPath;

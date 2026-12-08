@@ -44,11 +44,20 @@ async def test_siter(browser) -> None:
     for viewport in VIEWPORTS:
         page = await browser.new_page(viewport=viewport)
         await page.route("https://**/*", lambda route: route.abort())
-        await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
+        await page.goto(f"{BASE_URL}/en/", wait_until="load")
         toggle = page.locator(".menu-toggle")
         nav = page.locator(".site-nav")
+        header = page.locator(".site-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
+
+        # Hide on downward scroll and reveal on upward scroll.
+        await page.evaluate("window.scrollTo(0, 420)")
+        await page.wait_for_function("() => document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
+        await page.evaluate("window.scrollTo(0, 300)")
+        await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
+        await page.evaluate("window.scrollTo(0, 0)")
+        await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
@@ -90,11 +99,20 @@ async def test_ejite(browser) -> None:
     for viewport in VIEWPORTS:
         page = await browser.new_page(viewport=viewport)
         await page.route("https://**/*", lambda route: route.abort())
-        await page.goto(f"{BASE_URL}/ejite/", wait_until="domcontentloaded")
+        await page.goto(f"{BASE_URL}/ejite/en/", wait_until="load")
         toggle = page.locator(".ejite-menu-toggle")
         nav = page.locator(".ejite-nav")
+        header = page.locator(".ejite-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
+
+        # Hide on downward scroll and reveal on upward scroll.
+        await page.evaluate("window.scrollTo(0, 420)")
+        await page.wait_for_function("() => document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
+        await page.evaluate("window.scrollTo(0, 300)")
+        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
+        await page.evaluate("window.scrollTo(0, 0)")
+        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
