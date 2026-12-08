@@ -1,103 +1,147 @@
 (() => {
-  const TITLE_LOGO = "/SITER%20Academy%20Norway%20-Title%20logo.png";
-  const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/{2,}/g, "/") || "/";
-
-  // Use the compact SITER mark in every browser tab and touch shortcut.
-  const setIcon = (rel, type) => {
-    let link = document.querySelector('link[rel~="' + rel + '"]');
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = rel;
-      if (type) link.type = type;
-      document.head.appendChild(link);
-    }
-    link.href = TITLE_LOGO;
-  };
-  setIcon("icon", "image/png");
-  setIcon("apple-touch-icon");
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = "#373b91";
-
-  // Keep only the mark in the header; retain the full name and tagline in the footer.
-  document.querySelectorAll(".site-header .brand-name, .site-header .brand-sub").forEach((node) => node.remove());
-  document.querySelectorAll(".site-header .brand-mark, .footer-brand .brand-mark").forEach((img) => {
-    img.src = TITLE_LOGO;
-    img.alt = "SITER Academy Norway logo";
-    img.decoding = "async";
-  });
-
-  // A lightweight branded loading cover remains visible while the page's assets load.
-  const loader = document.createElement("div");
-  loader.className = "site-loader";
-  loader.setAttribute("role", "status");
-  loader.setAttribute("aria-live", "polite");
-  loader.innerHTML = '<div class="site-loader-inner"><img src="' + TITLE_LOGO + '" alt="SITER Academy Norway"><span class="site-loader-ring" aria-hidden="true"></span><span class="site-loader-text">Loading SITER Academy Norway</span><span class="sr-only">Please wait while the page loads.</span></div>';
-  if (document.body) document.body.prepend(loader);
-  const finishLoading = () => {
-    loader.classList.add("is-hidden");
-    window.setTimeout(() => loader.remove(), 350);
-  };
-  if (document.readyState === "complete") {
-    finishLoading();
-  } else {
-    window.addEventListener("load", finishLoading, { once: true });
-    window.addEventListener("pageshow", finishLoading, { once: true });
-    // A broken third-party resource should never leave the page covered indefinitely.
-    window.setTimeout(finishLoading, 15000);
-  }
-
-  // Restore the wider SITER site structure in a compact, keyboard-accessible navigation.
+  const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
+
+  const currentPath = window.location.pathname
+    .replace(/index\.html$/, "")
+    .replace(/\/{2,}/g, "/") || "/";
+
+  const isCurrent = (href) => href === "/"
+    ? currentPath === "/"
+    : currentPath === href || currentPath.startsWith(href);
+
+  const groups = [
+    { type: "menu", label: "About", links: [
+      ["About SITER Academy", "/about/"],
+      ["B2B Collaboration", "/collaboration/"],
+      ["Academic Collaboration", "/academic-collaboration/"]
+    ]},
+    { type: "menu", label: "Learning", links: [
+      ["All Courses & Programmes", "/courses/"],
+      ["AI Engineer", "/ai-engineer/"],
+      ["Data Engineer", "/data-engineer/"],
+      ["AI & Data Engineer", "/ai-data-engineer/"],
+      ["Full Stack Development", "/full-stack-development/"],
+      ["Full Stack & Cloud Engineering", "/full-stack-development-cloud-engineering/"],
+      ["Microsoft Certifications", "/microsoft-certifications/"],
+      ["Microsoft Azure", "/microsoft-azure/"],
+      ["Cisco Networking Courses", "/cisco-courses/"],
+      ["Training Labs", "/training-labs/"],
+      ["Short Programmes & Bootcamps", "/2-month-programs/"],
+      ["Language Studies", "/language-studies/"]
+    ]},
+    { type: "menu", label: "Learner Services", links: [
+      ["Admissions", "/admissions/"],
+      ["Career Guidance", "/career-guidance/"],
+      ["Career Opportunities", "/career-opportunities/"],
+      ["Technology Job Search", "/latest-jobs/"],
+      ["SITER Talent Pool", "/talent-pool/"],
+      ["e-Map", "/emap/"],
+      ["e-Learning Portal", "/e-learning/"],
+      ["Success Manager", "/success-manager/"],
+      ["FAQs", "/faq/"]
+    ]},
+    { type: "menu", label: "Research & Events", links: [
+      ["Research & Development", "/research/"],
+      ["Research Consortium", "/research-consortium/"],
+      ["EJITE Journal", "/ejite-journal/"],
+      ["PaperChair Peer Review", "/paperchair-peer-review/"],
+      ["Conferences & Events", "/conferences/"],
+      ["Norway Conference", "/norway-conference/"],
+      ["Faculty Development Programmes", "/faculty-development-programmes/"],
+      ["Academic Collaboration", "/academic-collaboration/"]
+    ]},
+    { type: "menu", label: "Insights", links: [
+      ["Insights & Resources", "/insights/"],
+      ["Technical Articles", "/category/technical-blogs/"],
+      ["Professional Development Articles", "/category/non-technical-blogs/"],
+      ["AI Engineer vs Data Engineer", "/insights/ai-engineer-vs-data-engineer/"],
+      ["Building a Cloud Portfolio", "/insights/building-a-cloud-portfolio/"],
+      ["Full Stack Developer Roadmap", "/insights/full-stack-developer-roadmap/"],
+      ["Certification Study Plan", "/insights/certification-study-plan/"],
+      ["Research Integrity", "/insights/research-integrity/"],
+      ["Technology Career CV Guide", "/insights/technology-career-cv/"]
+    ]},
+    { type: "link", label: "Contact", href: "/contact/" }
+  ];
+
   if (nav) {
-    const groups = [
-      { type: "link", label: "Home", href: "/" },
-      { type: "link", label: "About", href: "/about/" },
-      { type: "menu", label: "Learning", links: [
-        ["All programmes", "/courses/"], ["AI Engineering", "/ai-engineer/"],
-        ["Data Engineering", "/data-engineer/"], ["Full Stack + Cloud", "/full-stack-development-cloud-engineering/"],
-        ["Microsoft Curriculum", "/microsoft-curriculum/"], ["Microsoft Certifications", "/microsoft-certifications/"],
-        ["Cisco & Cybersecurity", "/cisco-courses/"], ["Training Labs", "/training-labs/"],
-        ["Bootcamps", "/bootcamps/"]
-      ]},
-      { type: "menu", label: "Learner Services", links: [
-        ["All learner services", "/services/"], ["SITER Talent Pool", "/talent-pool/"],
-        ["Career Guidance", "/career-guidance/"], ["e-Map", "/emap/"],
-        ["e-Learning Portal", "/e-learning/"], ["Admissions", "/admissions/"],
-        ["Success Manager", "/success-manager/"], ["Language Studies", "/language-studies/"]
-      ]},
-      { type: "menu", label: "Research & Events", links: [
-        ["Research & Development", "/research/"], ["EJITE Journal", "/ejite-journal/"],
-        ["Research Consortium", "/research-consortium/"], ["Norway Conference", "/norway-conference/"],
-        ["Conferences & Events", "/conferences/"], ["Faculty Development", "/faculty-development-programmes/"]
-      ]},
-      { type: "link", label: "Insights", href: "/insights/" },
-      { type: "link", label: "Contact", href: "/contact/" }
-    ];
-    const isCurrent = (href) => href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(href);
-    const linkMarkup = (label, href) => '<a href="' + href + '"' + (isCurrent(href) ? ' aria-current="page"' : "") + '>' + label + '</a>';
-    nav.innerHTML = groups.map((group, index) => {
+    const linkMarkup = (label, href) =>
+      '<a href="' + href + '"' + (isCurrent(href) ? ' aria-current="page"' : "") + '>' + label + '</a>';
+
+    nav.innerHTML = groups.map((group) => {
       if (group.type === "link") return linkMarkup(group.label, group.href);
-      const open = group.links.some(([,href]) => isCurrent(href));
-      return '<details class="nav-dropdown' + (open ? ' is-current' : '') + '"' + (open ? ' open' : '') + '><summary>' + group.label + '</summary><div class="dropdown-menu">' + group.links.map(([label,href]) => linkMarkup(label,href)).join("") + '</div></details>';
+      const expanded = group.links.some(([, href]) => isCurrent(href));
+      return '<details class="nav-dropdown"' + (expanded ? ' open' : '') + '>' +
+        '<summary>' + group.label + '</summary>' +
+        '<div class="dropdown-menu">' +
+        group.links.map(([label, href]) => linkMarkup(label, href)).join("") +
+        '</div></details>';
     }).join("");
+
+    const dropdowns = Array.from(nav.querySelectorAll(".nav-dropdown"));
+    const closeOtherDropdowns = (keep = null) => {
+      dropdowns.forEach((item) => {
+        if (item !== keep) item.open = false;
+      });
+    };
+    const closeAllDropdowns = () => closeOtherDropdowns(null);
+
+    dropdowns.forEach((item) => {
+      const summary = item.querySelector("summary");
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const shouldOpen = !item.open;
+        closeOtherDropdowns(item);
+        item.open = shouldOpen;
+      });
+
+      item.addEventListener("pointerenter", () => {
+        if (window.innerWidth > 900 &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          closeOtherDropdowns(item);
+          item.open = true;
+        }
+      });
+      item.addEventListener("pointerleave", () => {
+        if (window.innerWidth > 900 &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          item.open = false;
+        }
+      });
+    });
+
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
+        closeAllDropdowns();
         nav.classList.remove("is-open");
-        nav.querySelectorAll("details[open]").forEach((item) => item.removeAttribute("open"));
-        const toggle = document.querySelector(".menu-toggle");
-        if (toggle) toggle.setAttribute("aria-expanded", "false");
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Open navigation menu");
+          toggle.textContent = "☰";
+        }
       });
+      if (!link.closest(".dropdown-menu")) {
+        link.addEventListener("pointerenter", () => {
+          if (window.innerWidth > 900) closeAllDropdowns();
+        });
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!nav.contains(event.target)) closeAllDropdowns();
     });
   }
 
-  const toggle = document.querySelector(".menu-toggle");
   const closeMenu = () => {
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open navigation menu");
     toggle.textContent = "☰";
+    nav.querySelectorAll(".nav-dropdown").forEach((item) => { item.open = false; });
   };
+
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
       const willOpen = !nav.classList.contains("is-open");
@@ -106,16 +150,9 @@
       toggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
       toggle.textContent = willOpen ? "×" : "☰";
     });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-        nav.querySelectorAll("details[open]").forEach((item) => item.removeAttribute("open"));
-      }
-    });
-    document.addEventListener("click", (event) => {
-      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-        nav.querySelectorAll("details[open]").forEach((item) => item.removeAttribute("open"));
-      }
+      if (event.key === "Escape") closeMenu();
     });
     window.addEventListener("resize", () => {
       if (window.innerWidth > 900) closeMenu();
