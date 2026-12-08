@@ -897,6 +897,7 @@ input:focus, select:focus, textarea:focus {
 .hero-slider::before,
 .hero-slider::after { display: none; }
 .hero-slide {
+  isolation: isolate;
   position: absolute;
   inset: 0;
   display: flex;
