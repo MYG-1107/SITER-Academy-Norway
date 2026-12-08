@@ -1,33 +1,37 @@
 (() => {
   "use strict";
   const MANIFEST_URL = "/locales/route-manifest.json";
-  const path = window.location.pathname.replace(/index\\.html$/, "").replace(/\\/{2,}/g, "/") || "/";
+  const path = window.location.pathname.replace(/index[.]html$/, "").replace(/[/]{2,}/g, "/") || "/";
   const isEjite = path === "/ejite" || path.startsWith("/ejite/");
   const scope = isEjite ? "ejite" : "site";
-  const match = isEjite ? path.match(/^\\/ejite\\/([a-z]{2})(?:\\/(.*))?$/) : path.match(/^\\/([a-z]{2})(?:\\/(.*))?$/);
+  const match = isEjite
+    ? path.match(/^\/ejite\/([a-z]{2})(?:\/(.*))?$/)
+    : path.match(/^\/([a-z]{2})(?:\/(.*))?$/);
   const prefixedLanguage = match ? match[1] : null;
   const currentLanguage = prefixedLanguage || "en";
-  const relativePath = match ? (match[2] ? "/" + match[2].replace(/\\/$/, "") + "/" : "/") : (isEjite ? (path.replace(/^\\/ejite/, "") || "/") : path);
-  const storageKey = isEjite ? "siteracademy.ejite.language" : "siteracademy.language";
+  const relativePath = match
+    ? (match[2] ? "/" + match[2].replace(/\/$/, "") + "/" : "/")
+    : (isEjite ? (path.slice("/ejite".length) || "/") : path);
+  const storageKey = isEjite ? "siteracademynorge.ejite.language" : "siteracademynorge.language";
+  const readPreferred = () => {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  };
 
-  const rewriteLinks = () => {
+  const rewriteEnglishLinks = () => {
     if (!prefixedLanguage || currentLanguage !== "en") return;
     document.querySelectorAll('a[href^="/"]').forEach((anchor) => {
       const href = anchor.getAttribute("href") || "";
       if (!href || href.startsWith("/assets/") || href.startsWith("/SITER") ||
-          href.startsWith("/ejite/ejite-") || href.startsWith("/feed") ||
-          href.startsWith("/sitemap.xml") || href.startsWith("/robots.txt") ||
-          href.startsWith("/locales/") || href.startsWith("/en/") ||
-          href.startsWith("/ejite/en/")) return;
-      if (scope === "ejite") {
-        if (href === "/") anchor.setAttribute("href", "/en/");
-        else if (href === "/ejite" || href === "/ejite/") anchor.setAttribute("href", "/ejite/en/");
-        else if (href.startsWith("/ejite/")) anchor.setAttribute("href", "/ejite/en/" + href.slice(7).replace(/^\\//, ""));
-        else anchor.setAttribute("href", "/en" + href);
+          href.startsWith("/ejite/assets/") || href.startsWith("/ejite/ejite-logo") ||
+          href.startsWith("/feed") || href.startsWith("/sitemap.xml") ||
+          href.startsWith("/robots.txt") || href.startsWith("/locales/") ||
+          href.startsWith("/en/") || href.startsWith("/ejite/en/")) return;
+      if (href === "/" || href === "/ejite" || href === "/ejite/") {
+        anchor.setAttribute("href", isEjite ? "/ejite/en/" : (href.startsWith("/ejite") ? "/ejite/en/" : "/en/"));
+      } else if (href.startsWith("/ejite/")) {
+        anchor.setAttribute("href", "/ejite/en/" + href.slice(7).replace(/^\/+/, ""));
       } else {
-        if (href === "/ejite" || href === "/ejite/") anchor.setAttribute("href", "/ejite/en/");
-        else if (href.startsWith("/ejite/")) anchor.setAttribute("href", "/ejite/en/" + href.slice(7).replace(/^\\//, ""));
-        else anchor.setAttribute("href", "/en" + href);
+        anchor.setAttribute("href", "/en" + href);
       }
     });
   };
@@ -57,10 +61,10 @@
       const available = (manifest[scope] && manifest[scope][next]) || ["/"];
       const relative = relativePath.endsWith("/") ? relativePath : relativePath + "/";
       const destination = available.includes(relative) ? relative : "/";
-      const url = scope === "ejite"
+      const target = scope === "ejite"
         ? "/ejite/" + next + (destination === "/" ? "/" : destination)
         : "/" + next + (destination === "/" ? "/" : destination);
-      window.location.assign(url.replace(/\\/{2,}/g, "/"));
+      window.location.assign(target.replace(/[/]{2,}/g, "/"));
     });
     wrap.append(label, select);
     nav.appendChild(wrap);
@@ -68,26 +72,37 @@
 
   const applyDocumentLanguage = (manifest) => {
     const language = (manifest.languages || []).find(x => x.code === currentLanguage) || {};
-    document.documentElement.lang = currentLanguage === "no" ? "nb" : currentLanguage;
-    document.documentElement.dir = language.dir || "ltr";
-    try { localStorage.setItem(storageKey, currentLanguage); } catch (_) {}
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = language.dir || (currentLanguage === "ar" ? "rtl" : "ltr");
+    if (prefixedLanguage) {
+      try { localStorage.setItem(storageKey, currentLanguage); } catch (_) {}
+    }
   };
 
   fetch(MANIFEST_URL, { credentials: "same-origin" })
-    .then((r) => { if (!r.ok) throw new Error("Locale manifest unavailable"); return r.json(); })
+    .then((response) => {
+      if (!response.ok) throw new Error("Locale route manifest unavailable");
+      return response.json();
+    })
     .then((manifest) => {
       window.SITER_LOCALE_MANIFEST = manifest;
+      const preferred = readPreferred();
+      if (!prefixedLanguage && preferred && preferred !== "en") {
+        const available = (manifest[scope] && manifest[scope][preferred]) || ["/"];
+        const relative = relativePath.endsWith("/") ? relativePath : relativePath + "/";
+        const destination = available.includes(relative) ? relative : "/";
+        const target = scope === "ejite"
+          ? "/ejite/" + preferred + (destination === "/" ? "/" : destination)
+          : "/" + preferred + (destination === "/" ? "/" : destination);
+        window.location.replace(target.replace(/[/]{2,}/g, "/"));
+        return;
+      }
       applyDocumentLanguage(manifest);
-      rewriteLinks();
+      rewriteEnglishLinks();
       buildSwitcher(manifest);
     })
     .catch(() => {
-      document.documentElement.lang = currentLanguage === "no" ? "nb" : currentLanguage;
+      document.documentElement.lang = currentLanguage;
       document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
     });
-
-  const preferred = (() => { try { return localStorage.getItem(storageKey); } catch (_) { return null; } })();
-  if (!prefixedLanguage && preferred && preferred !== "en" && (path === "/" || path === "/ejite/")) {
-    window.location.replace(isEjite ? "/ejite/" + preferred + "/" : "/" + preferred + "/");
-  }
 })();
