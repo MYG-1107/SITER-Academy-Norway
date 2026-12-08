@@ -1,0 +1,37 @@
+{
+  "code": "zh",
+  "name": "Chinese Simplified",
+  "nativeName": "简体中文",
+  "ogLocale": "zh_CN",
+  "dir": "ltr",
+  "ui": {
+    "home": "首页",
+    "about": "关于我们",
+    "courses": "课程",
+    "journal": "EJITE期刊",
+    "contact": "联系",
+    "programs": "项目",
+    "language": "语言",
+    "select": "选择语言",
+    "readMore": "了解更多",
+    "getInTouch": "联系我们",
+    "fullEnglish": "阅读完整英文版"
+  },
+  "home": {
+    "tagline": "学习 · 研究 · 成长",
+    "h1": "培养适应数字世界变化的技能。",
+    "lead": "了解人工智能、数据工程、软件开发和云技术领域的专业学习，并通过实践、研究和学习支持提升能力。",
+    "about": "关于 SITER Academy",
+    "aboutText": "SITER Academy Norway 将技术学习、实践项目、研究和知识分享结合起来。了解学习方向与支持信息，并直接向学院确认最新课程详情。",
+    "courses": "技术学习方向",
+    "coursesText": "探索人工智能、数据工程、软件开发和云技术领域。课程内容、入学要求、授课形式和开班情况以每期确认为准。",
+    "ai": "人工智能",
+    "aiText": "了解机器学习、生成式人工智能、智能应用和负责任的人工智能实践。",
+    "data": "数据工程",
+    "dataText": "学习数据建模、集成、数据管道、分析和云数据平台。",
+    "software": "软件与云技术",
+    "softwareText": "探索全栈开发、API、数据库、部署和云运维。",
+    "contact": "联系 SITER Academy",
+    "contactText": "告诉我们您的学习兴趣，并咨询课程、开班情况、入学要求和相关条件的最新信息。"
+  }
+}

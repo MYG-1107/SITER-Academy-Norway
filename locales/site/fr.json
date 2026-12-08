@@ -1,0 +1,37 @@
+{
+  "code": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "ogLocale": "fr_FR",
+  "dir": "ltr",
+  "ui": {
+    "home": "Accueil",
+    "about": "À propos",
+    "courses": "Formations",
+    "journal": "Revue EJITE",
+    "contact": "Contact",
+    "programs": "Programmes",
+    "language": "Langue",
+    "select": "Choisir la langue",
+    "readMore": "En savoir plus",
+    "getInTouch": "Nous contacter",
+    "fullEnglish": "Lire la version anglaise complète"
+  },
+  "home": {
+    "tagline": "Apprendre · Rechercher · Grandir",
+    "h1": "Développez vos compétences dans un monde numérique en évolution.",
+    "lead": "Découvrez des formations professionnelles en intelligence artificielle, ingénierie des données, développement logiciel et technologies cloud, avec des travaux pratiques, de la recherche et un accompagnement.",
+    "about": "À propos de SITER Academy",
+    "aboutText": "SITER Academy Norway associe formation technologique, projets pratiques, recherche et partage des connaissances. Découvrez les parcours d’apprentissage et les services d’accompagnement, puis confirmez les informations des programmes directement auprès de l’académie.",
+    "courses": "Parcours de formation technologique",
+    "coursesText": "Explorez les domaines de l’intelligence artificielle, de l’ingénierie des données, du développement logiciel et du cloud. Le contenu, les prérequis, le format et la disponibilité sont confirmés pour chaque session.",
+    "ai": "Intelligence artificielle",
+    "aiText": "Découvrez l’apprentissage automatique, l’IA générative, les applications intelligentes et les pratiques responsables.",
+    "data": "Ingénierie des données",
+    "dataText": "Découvrez la modélisation des données, l’intégration, les pipelines, l’analyse et les plateformes cloud.",
+    "software": "Logiciel et cloud",
+    "softwareText": "Explorez le développement full stack, les API, les bases de données, le déploiement et les opérations cloud.",
+    "contact": "Contacter SITER Academy",
+    "contactText": "Présentez-nous vos intérêts de formation et demandez les informations actuelles sur les programmes, leur disponibilité, les prérequis et les conditions."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "code": "zh",
+  "name": "Chinese Simplified",
+  "nativeName": "简体中文",
+  "ogLocale": "zh_CN",
+  "dir": "ltr",
+  "ui": {
+    "home": "首页",
+    "about": "关于我们",
+    "courses": "课程",
+    "journal": "EJITE期刊",
+    "contact": "联系",
+    "programs": "项目",
+    "language": "语言",
+    "select": "选择语言",
+    "readMore": "了解更多",
+    "getInTouch": "联系我们",
+    "fullEnglish": "阅读完整英文版"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "研究推动思想不断前进。",
+    "strap": "以研究点燃创新",
+    "lead": "EJITE 为工程、计算机科学和应用技术领域的原创研究提供学术平台。欢迎研究人员、学者、工程师和行业专业人士投稿。",
+    "about": "关于期刊",
+    "aboutText": "European Journal of Ingenious Technology and Engineering（EJITE）发表工程、计算机科学和应用技术领域的学术成果。编辑评估关注原创性、相关性、研究质量、学术伦理和表达清晰度。",
+    "topics": "宗旨与范围",
+    "topicsText": "EJITE 接收工程、计算机科学和技术领域的原创研究、综述文章及应用研究。作者准备稿件前应阅读完整的英文宗旨与范围说明。",
+    "authors": "征稿启事",
+    "authorsText": "欢迎研究人员和从业者考虑提交相关原创研究。投稿期限、主题、稿件类型和编辑决定以当前征稿公告为准。",
+    "submit": "投稿指南",
+    "submitText": "作者应准备原创稿件，遵循期刊模板和伦理要求，并完成注册及投稿步骤。完整英文指南为正式适用的投稿说明。",
+    "peer": "同行评审",
+    "peerText": "EJITE 采用编辑评估和同行评审流程，以支持研究质量、公平性和建设性反馈。相关决定依据期刊政策作出。",
+    "contact": "联系编辑部",
+    "contactText": "有关期刊、稿件、评审和出版的问题，请通过下方官方地址联系 EJITE 编辑部。"
+  }
+}

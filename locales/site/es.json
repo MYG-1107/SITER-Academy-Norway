@@ -1,0 +1,37 @@
+{
+  "code": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "ogLocale": "es_ES",
+  "dir": "ltr",
+  "ui": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "courses": "Cursos",
+    "journal": "Revista EJITE",
+    "contact": "Contacto",
+    "programs": "Programas",
+    "language": "Idioma",
+    "select": "Seleccionar idioma",
+    "readMore": "Más información",
+    "getInTouch": "Contactar",
+    "fullEnglish": "Leer la versión completa en inglés"
+  },
+  "home": {
+    "tagline": "Aprender · Investigar · Crecer",
+    "h1": "Desarrolla competencias para un mundo digital en transformación.",
+    "lead": "Explora formación profesional en inteligencia artificial, ingeniería de datos, desarrollo de software y tecnologías cloud, con práctica, investigación y apoyo al aprendizaje.",
+    "about": "Acerca de SITER Academy",
+    "aboutText": "SITER Academy Norway reúne formación tecnológica, proyectos prácticos, investigación e intercambio de conocimientos. Explora las rutas de aprendizaje y los servicios de apoyo, y confirma los detalles actuales de cada programa directamente con la academia.",
+    "courses": "Rutas de aprendizaje tecnológico",
+    "coursesText": "Explora áreas de inteligencia artificial, ingeniería de datos, desarrollo de software y tecnologías cloud. El contenido, los requisitos de acceso, el formato y la disponibilidad se confirman para cada convocatoria.",
+    "ai": "Inteligencia artificial",
+    "aiText": "Explora aprendizaje automático, IA generativa, aplicaciones inteligentes y prácticas responsables de IA.",
+    "data": "Ingeniería de datos",
+    "dataText": "Aprende sobre modelado de datos, integración, canalizaciones, analítica y plataformas de datos en la nube.",
+    "software": "Software y cloud",
+    "softwareText": "Explora desarrollo full stack, API, bases de datos, despliegue y operaciones cloud.",
+    "contact": "Contactar con SITER Academy",
+    "contactText": "Cuéntanos tus intereses de aprendizaje y solicita información actualizada sobre programas, disponibilidad, requisitos y condiciones."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "code": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "ogLocale": "fr_FR",
+  "dir": "ltr",
+  "ui": {
+    "home": "Accueil",
+    "about": "À propos",
+    "courses": "Formations",
+    "journal": "Revue EJITE",
+    "contact": "Contact",
+    "programs": "Programmes",
+    "language": "Langue",
+    "select": "Choisir la langue",
+    "readMore": "En savoir plus",
+    "getInTouch": "Nous contacter",
+    "fullEnglish": "Lire la version anglaise complète"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "La recherche fait avancer les idées.",
+    "strap": "Allumer l’innovation par la recherche",
+    "lead": "EJITE propose une plateforme scientifique pour des travaux originaux en ingénierie, informatique et technologies appliquées. Nous accueillons les chercheurs, universitaires, ingénieurs et professionnels du secteur.",
+    "about": "À propos de la revue",
+    "aboutText": "Le European Journal of Ingenious Technology and Engineering (EJITE) publie des travaux scientifiques en ingénierie, informatique et technologies appliquées. L’évaluation éditoriale porte sur l’originalité, la pertinence, la qualité de la recherche, l’éthique et la clarté de la présentation.",
+    "topics": "Objectifs et champ thématique",
+    "topicsText": "EJITE accueille des recherches originales, des articles de synthèse et des études appliquées en ingénierie, informatique et technologie. Les auteurs doivent consulter la description complète en anglais des objectifs et du champ thématique avant de préparer leur manuscrit.",
+    "authors": "Appel à contributions",
+    "authorsText": "Les chercheurs et praticiens sont invités à envisager la soumission de travaux originaux pertinents. Les dates, thèmes, types de manuscrits et décisions éditoriales sont définis dans l’annonce en vigueur.",
+    "submit": "Consignes de soumission",
+    "submitText": "Les auteurs doivent préparer un manuscrit original, respecter le modèle de la revue et les exigences éthiques, puis suivre les étapes d’inscription et de soumission. Les consignes complètes en anglais font foi.",
+    "peer": "Évaluation par les pairs",
+    "peerText": "EJITE décrit un processus d’évaluation éditoriale et d’examen par les pairs visant la qualité scientifique, l’équité et des retours constructifs. Les décisions suivent les politiques de la revue.",
+    "contact": "Contacter le comité éditorial",
+    "contactText": "Pour toute question concernant la revue, les manuscrits, l’évaluation et la publication, contactez le bureau éditorial d’EJITE à l’adresse officielle ci-dessous."
+  }
+}

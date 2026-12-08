@@ -1,0 +1,38 @@
+{
+  "code": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "ogLocale": "de_DE",
+  "dir": "ltr",
+  "ui": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "courses": "Kurse",
+    "journal": "EJITE-Zeitschrift",
+    "contact": "Kontakt",
+    "programs": "Programme",
+    "language": "Sprache",
+    "select": "Sprache auswählen",
+    "readMore": "Mehr erfahren",
+    "getInTouch": "Kontakt aufnehmen",
+    "fullEnglish": "Vollständige englische Fassung lesen"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Forschung, die Ideen voranbringt.",
+    "strap": "Innovation durch Forschung entfachen",
+    "lead": "EJITE bietet eine wissenschaftliche Plattform für Originalarbeiten in Ingenieurwissenschaften, Informatik und angewandter Technologie. Willkommen sind Forschende, Wissenschaftler, Ingenieure und Fachleute aus der Praxis.",
+    "about": "Über die Zeitschrift",
+    "aboutText": "Das European Journal of Ingenious Technology and Engineering (EJITE) veröffentlicht wissenschaftliche Arbeiten aus Ingenieurwissenschaften, Informatik und angewandter Technologie. Die redaktionelle Bewertung berücksichtigt Originalität, Relevanz, Forschungsqualität, ethische Praxis und klare Darstellung.",
+    "topics": "Ziele und Themenbereich",
+    "topicsText": "EJITE begrüßt Originalarbeiten, Übersichtsartikel und angewandte Studien aus Ingenieurwissenschaften, Informatik und Technologie. Autorinnen und Autoren sollten vor der Manuskripterstellung die vollständige englische Beschreibung der Ziele und des Themenbereichs lesen.",
+    "authors": "Call for Papers",
+    "authorsText": "Forschende und Praktiker sind eingeladen, eine Einreichung thematisch passender Originalarbeiten zu erwägen. Einreichungsfristen, Themen, Manuskriptarten und redaktionelle Entscheidungen richten sich nach der aktuellen Ausschreibung.",
+    "submit": "Einreichungsrichtlinien",
+    "submitText": "Autorinnen und Autoren sollten ein eigenständiges Manuskript erstellen, die Zeitschriftenvorlage und ethischen Anforderungen befolgen und die Registrierungs- und Einreichungsschritte abschließen. Die vollständigen englischen Richtlinien sind maßgeblich.",
+    "peer": "Peer-Review",
+    "peerText": "EJITE beschreibt ein redaktionelles Prüf- und Peer-Review-Verfahren zur Förderung von Forschungsqualität, Fairness und konstruktivem Feedback. Entscheidungen richten sich nach den Zeitschriftenrichtlinien.",
+    "contact": "Kontakt zur Redaktion",
+    "contactText": "Bei Fragen zur Zeitschrift, zu Manuskripten, Begutachtung und Veröffentlichung wenden Sie sich bitte über die unten angegebene offizielle Adresse an die EJITE-Redaktion."
+  }
+}

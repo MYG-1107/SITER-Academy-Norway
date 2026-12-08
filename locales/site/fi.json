@@ -1,0 +1,37 @@
+{
+  "code": "fi",
+  "name": "Finnish",
+  "nativeName": "Suomi",
+  "ogLocale": "fi_FI",
+  "dir": "ltr",
+  "ui": {
+    "home": "Etusivu",
+    "about": "Tietoa",
+    "courses": "Kurssit",
+    "journal": "EJITE-julkaisu",
+    "contact": "Yhteystiedot",
+    "programs": "Ohjelmat",
+    "language": "Kieli",
+    "select": "Valitse kieli",
+    "readMore": "Lue lisää",
+    "getInTouch": "Ota yhteyttä",
+    "fullEnglish": "Lue koko englanninkielinen versio"
+  },
+  "home": {
+    "tagline": "Opi · Tutki · Kasva",
+    "h1": "Rakenna osaamista muuttuvaan digitaaliseen maailmaan.",
+    "lead": "Tutustu tekoälyn, data-alan, ohjelmistokehityksen ja pilviteknologioiden ammatilliseen koulutukseen, jota tukevat käytännön työ, tutkimus ja oppijoiden ohjaus.",
+    "about": "Tietoa SITER Academysta",
+    "aboutText": "SITER Academy Norway yhdistää teknologia-alan oppimisen, käytännön projektit, tutkimuksen ja tiedon jakamisen. Tutustu oppimispolkuihin ja tukitietoihin ja varmista ajantasaiset ohjelmatiedot suoraan akatemialta.",
+    "courses": "Teknologian oppimispolut",
+    "coursesText": "Tutustu tekoälyn, data-alan, ohjelmistokehityksen ja pilviteknologioiden aihealueisiin. Sisältö, pääsyvaatimukset, toteutusmuoto ja saatavuus vahvistetaan jokaiselle hakukierrokselle.",
+    "ai": "Tekoäly",
+    "aiText": "Tutustu koneoppimiseen, generatiiviseen tekoälyyn, älykkäisiin sovelluksiin ja vastuulliseen tekoälyn käyttöön.",
+    "data": "Data-alan tekniikka",
+    "dataText": "Opiskele tietomallinnusta, integraatioita, dataputkia, analytiikkaa ja pilvipohjaisia data-alustoja.",
+    "software": "Ohjelmistot ja pilvi",
+    "softwareText": "Tutustu full stack -kehitykseen, rajapintoihin, tietokantoihin, käyttöönottoon ja pilvioperaatioihin.",
+    "contact": "Ota yhteyttä SITER Academyyn",
+    "contactText": "Kerro oppimistavoitteistasi ja pyydä ajantasaiset tiedot ohjelmista, saatavuudesta, pääsyvaatimuksista ja ehdoista."
+  }
+}

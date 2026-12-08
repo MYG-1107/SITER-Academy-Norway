@@ -1,0 +1,37 @@
+{
+  "code": "en",
+  "name": "English",
+  "nativeName": "English",
+  "ogLocale": "en_GB",
+  "dir": "ltr",
+  "ui": {
+    "home": "Home",
+    "about": "About",
+    "courses": "Courses",
+    "journal": "EJITE Journal",
+    "contact": "Contact",
+    "programs": "Programmes",
+    "language": "Language",
+    "select": "Select language",
+    "readMore": "Read more",
+    "getInTouch": "Get in touch",
+    "fullEnglish": "Read the full English version"
+  },
+  "home": {
+    "tagline": "Learn · Research · Grow",
+    "h1": "Build skills for a changing digital world.",
+    "lead": "Explore professional learning in artificial intelligence, data engineering, software development and cloud technologies, supported by practical work, research and learner support.",
+    "about": "About SITER Academy",
+    "aboutText": "SITER Academy Norway connects professional technology learning, applied projects, research and knowledge sharing. Explore learning pathways and support information, then confirm current programme details directly with the academy.",
+    "courses": "Technology learning pathways",
+    "coursesText": "Explore learning themes across artificial intelligence, data engineering, software development and cloud technology. Programme content, entry requirements, delivery format and availability are confirmed for each intake.",
+    "ai": "Artificial Intelligence",
+    "aiText": "Explore machine learning, generative AI, intelligent applications and responsible AI practice.",
+    "data": "Data Engineering",
+    "dataText": "Learn about data modelling, integration, pipelines, analytics and cloud data platforms.",
+    "software": "Software & Cloud",
+    "softwareText": "Explore full stack development, APIs, databases, deployment and cloud operations.",
+    "contact": "Contact SITER Academy",
+    "contactText": "Tell us about your learning interests and ask for current programme information, availability, entry requirements and terms."
+  }
+}

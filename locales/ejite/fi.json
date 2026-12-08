@@ -1,0 +1,38 @@
+{
+  "code": "fi",
+  "name": "Finnish",
+  "nativeName": "Suomi",
+  "ogLocale": "fi_FI",
+  "dir": "ltr",
+  "ui": {
+    "home": "Etusivu",
+    "about": "Tietoa",
+    "courses": "Kurssit",
+    "journal": "EJITE-julkaisu",
+    "contact": "Yhteystiedot",
+    "programs": "Ohjelmat",
+    "language": "Kieli",
+    "select": "Valitse kieli",
+    "readMore": "Lue lisää",
+    "getInTouch": "Ota yhteyttä",
+    "fullEnglish": "Lue koko englanninkielinen versio"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Tutkimus vie ideat eteenpäin.",
+    "strap": "Sytytä innovaatio tutkimuksen avulla",
+    "lead": "EJITE tarjoaa tieteellisen julkaisualustan alkuperäiselle tutkimukselle tekniikan, tietojenkäsittelytieteen ja soveltavan teknologian aloilla. Toivotamme tervetulleiksi tutkijat, akateemikot, insinöörit ja alan ammattilaiset.",
+    "about": "Tietoa julkaisusta",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) julkaisee tieteellistä työtä tekniikan, tietojenkäsittelytieteen ja soveltavan teknologian aloilta. Toimituksellinen arviointi huomioi omaperäisyyden, merkityksellisyyden, tutkimuksen laadun, etiikan ja selkeän esitystavan.",
+    "topics": "Tavoitteet ja aihealueet",
+    "topicsText": "EJITE ottaa vastaan alkuperäisiä tutkimuksia, katsausartikkeleita ja soveltavia tutkimuksia tekniikan, tietojenkäsittelytieteen ja teknologian aloilta. Kirjoittajien tulee lukea julkaisun täydellinen englanninkielinen tavoite- ja aihealuekuvaus ennen käsikirjoituksen valmistelua.",
+    "authors": "Call for Papers",
+    "authorsText": "Tutkijoita ja ammattilaisia kutsutaan harkitsemaan aiheeseen sopivan alkuperäisen työn lähettämistä. Aikataulut, aiheet, käsikirjoitustyypit ja toimitukselliset päätökset määritellään voimassa olevassa ilmoituksessa.",
+    "submit": "Käsikirjoituksen lähetysohjeet",
+    "submitText": "Kirjoittajien tulee valmistella alkuperäinen käsikirjoitus, noudattaa julkaisun mallia ja eettisiä vaatimuksia sekä suorittaa rekisteröinti- ja lähetysvaiheet. Täydelliset englanninkieliset ohjeet ovat sitovat ohjeet.",
+    "peer": "Vertaisarviointi",
+    "peerText": "EJITE kuvaa toimituksellisen arvioinnin ja vertaisarvioinnin prosessin, jonka tavoitteena on tukea tutkimuksen laatua, oikeudenmukaisuutta ja rakentavaa palautetta. Päätökset noudattavat julkaisun käytäntöjä.",
+    "contact": "Ota yhteyttä toimitukseen",
+    "contactText": "Julkaisua, käsikirjoituksia, arviointia ja julkaisemista koskevissa kysymyksissä voit ottaa yhteyttä EJITEn toimitukseen alla olevan virallisen osoitteen kautta."
+  }
+}

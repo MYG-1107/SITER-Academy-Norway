@@ -1,0 +1,37 @@
+{
+  "code": "no",
+  "name": "Norwegian Bokmål",
+  "nativeName": "Norsk (bokmål)",
+  "ogLocale": "nb_NO",
+  "dir": "ltr",
+  "ui": {
+    "home": "Hjem",
+    "about": "Om oss",
+    "courses": "Kurs",
+    "journal": "EJITE-tidsskriftet",
+    "contact": "Kontakt",
+    "programs": "Programmer",
+    "language": "Språk",
+    "select": "Velg språk",
+    "readMore": "Les mer",
+    "getInTouch": "Ta kontakt",
+    "fullEnglish": "Les hele den engelske versjonen"
+  },
+  "home": {
+    "tagline": "Lær · Forsk · Voks",
+    "h1": "Bygg kompetanse for en digital verden i endring.",
+    "lead": "Utforsk faglig opplæring innen kunstig intelligens, datateknikk, programvareutvikling og skyteknologi, med praktisk arbeid, forskning og lærerstøtte.",
+    "about": "Om SITER Academy",
+    "aboutText": "SITER Academy Norway kobler sammen teknologisk opplæring, praktiske prosjekter, forskning og kunnskapsdeling. Utforsk læringsløp og støtteinformasjon, og bekreft gjeldende programdetaljer direkte med akademiet.",
+    "courses": "Læringsløp innen teknologi",
+    "coursesText": "Utforsk fagområder innen kunstig intelligens, datateknikk, programvareutvikling og skyteknologi. Innhold, opptakskrav, undervisningsform og tilgjengelighet bekreftes for hvert opptak.",
+    "ai": "Kunstig intelligens",
+    "aiText": "Utforsk maskinlæring, generativ KI, intelligente applikasjoner og ansvarlig bruk av KI.",
+    "data": "Datateknikk",
+    "dataText": "Lær om datamodellering, integrasjon, datapipelines, analyse og dataplattformer i skyen.",
+    "software": "Programvare og sky",
+    "softwareText": "Utforsk fullstack-utvikling, API-er, databaser, utrulling og drift av skytjenester.",
+    "contact": "Kontakt SITER Academy",
+    "contactText": "Fortell oss om dine læringsinteresser og be om oppdatert informasjon om programmer, tilgjengelighet, opptakskrav og vilkår."
+  }
+}

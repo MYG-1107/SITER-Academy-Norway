@@ -1,0 +1,37 @@
+{
+  "code": "hu",
+  "name": "Hungarian",
+  "nativeName": "Magyar",
+  "ogLocale": "hu_HU",
+  "dir": "ltr",
+  "ui": {
+    "home": "Kezdőlap",
+    "about": "Rólunk",
+    "courses": "Tanfolyamok",
+    "journal": "EJITE folyóirat",
+    "contact": "Kapcsolat",
+    "programs": "Programok",
+    "language": "Nyelv",
+    "select": "Nyelv kiválasztása",
+    "readMore": "További információ",
+    "getInTouch": "Kapcsolatfelvétel",
+    "fullEnglish": "A teljes angol változat olvasása"
+  },
+  "home": {
+    "tagline": "Tanulj · Kutass · Fejlődj",
+    "h1": "Fejlesszen készségeket a változó digitális világban.",
+    "lead": "Fedezze fel a mesterséges intelligencia, az adatmérnökség, a szoftverfejlesztés és a felhőtechnológiák szakmai képzéseit gyakorlati munkával, kutatással és tanulói támogatással.",
+    "about": "A SITER Academy bemutatása",
+    "aboutText": "A SITER Academy Norway összekapcsolja a technológiai tanulást, a gyakorlati projekteket, a kutatást és a tudásmegosztást. Ismerje meg a tanulási útvonalakat és a támogatási információkat, az aktuális programrészleteket pedig közvetlenül az akadémiával erősítse meg.",
+    "courses": "Technológiai tanulási útvonalak",
+    "coursesText": "Fedezze fel a mesterséges intelligencia, az adatmérnökség, a szoftverfejlesztés és a felhőtechnológiák területeit. A tartalom, a felvételi feltételek, a forma és az elérhetőség minden indulásnál kerül megerősítésre.",
+    "ai": "Mesterséges intelligencia",
+    "aiText": "Ismerje meg a gépi tanulást, a generatív MI-t, az intelligens alkalmazásokat és a felelős MI-használatot.",
+    "data": "Adatmérnökség",
+    "dataText": "Tanuljon az adatmodellezésről, integrációról, adatfolyamatokról, elemzésről és felhőalapú adatplatformokról.",
+    "software": "Szoftver és felhő",
+    "softwareText": "Fedezze fel a full-stack fejlesztést, az API-kat, adatbázisokat, telepítést és felhőüzemeltetést.",
+    "contact": "Kapcsolat a SITER Academyvel",
+    "contactText": "Ossza meg velünk tanulási érdeklődését, és kérjen naprakész információt a programokról, elérhetőségről, követelményekről és feltételekről."
+  }
+}

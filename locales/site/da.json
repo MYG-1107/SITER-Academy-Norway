@@ -1,0 +1,37 @@
+{
+  "code": "da",
+  "name": "Danish",
+  "nativeName": "Dansk",
+  "ogLocale": "da_DK",
+  "dir": "ltr",
+  "ui": {
+    "home": "Hjem",
+    "about": "Om os",
+    "courses": "Kurser",
+    "journal": "EJITE-tidsskriftet",
+    "contact": "Kontakt",
+    "programs": "Programmer",
+    "language": "Sprog",
+    "select": "Vælg sprog",
+    "readMore": "Læs mere",
+    "getInTouch": "Kontakt os",
+    "fullEnglish": "Læs hele den engelske version"
+  },
+  "home": {
+    "tagline": "Lær · Forsk · Voks",
+    "h1": "Opbyg kompetencer til en digital verden i forandring.",
+    "lead": "Udforsk faglig læring inden for kunstig intelligens, datateknik, softwareudvikling og cloudteknologi med praktisk arbejde, forskning og vejledning.",
+    "about": "Om SITER Academy",
+    "aboutText": "SITER Academy Norway samler teknologisk læring, praktiske projekter, forskning og videndeling. Udforsk læringsforløb og støtteinformation, og bekræft aktuelle programoplysninger direkte med akademiet.",
+    "courses": "Læringsforløb inden for teknologi",
+    "coursesText": "Udforsk områder inden for kunstig intelligens, datateknik, softwareudvikling og cloudteknologi. Indhold, adgangskrav, format og tilgængelighed bekræftes for hvert optag.",
+    "ai": "Kunstig intelligens",
+    "aiText": "Udforsk maskinlæring, generativ AI, intelligente applikationer og ansvarlig AI-praksis.",
+    "data": "Datateknik",
+    "dataText": "Lær om datamodellering, integration, datapipelines, analyse og cloudbaserede dataplatforme.",
+    "software": "Software og cloud",
+    "softwareText": "Udforsk full stack-udvikling, API'er, databaser, implementering og cloud-drift.",
+    "contact": "Kontakt SITER Academy",
+    "contactText": "Fortæl os om dine læringsinteresser, og bed om aktuelle oplysninger om programmer, tilgængelighed, adgangskrav og vilkår."
+  }
+}

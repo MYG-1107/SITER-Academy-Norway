@@ -1,0 +1,37 @@
+{
+  "code": "sv",
+  "name": "Swedish",
+  "nativeName": "Svenska",
+  "ogLocale": "sv_SE",
+  "dir": "ltr",
+  "ui": {
+    "home": "Hem",
+    "about": "Om oss",
+    "courses": "Kurser",
+    "journal": "EJITE-tidskriften",
+    "contact": "Kontakt",
+    "programs": "Program",
+    "language": "Språk",
+    "select": "Välj språk",
+    "readMore": "Läs mer",
+    "getInTouch": "Kontakta oss",
+    "fullEnglish": "Läs hela den engelska versionen"
+  },
+  "home": {
+    "tagline": "Lär · Forska · Väx",
+    "h1": "Bygg kompetens för en digital värld i förändring.",
+    "lead": "Utforska professionellt lärande inom artificiell intelligens, datateknik, mjukvaruutveckling och molnteknik, med praktiskt arbete, forskning och stöd.",
+    "about": "Om SITER Academy",
+    "aboutText": "SITER Academy Norway förenar tekniskt lärande, praktiska projekt, forskning och kunskapsutbyte. Utforska utbildningsvägar och stödinformation och bekräfta aktuella programuppgifter direkt med akademin.",
+    "courses": "Utbildningsvägar inom teknik",
+    "coursesText": "Utforska områden inom artificiell intelligens, datateknik, mjukvaruutveckling och molnteknik. Innehåll, behörighetskrav, format och tillgänglighet bekräftas för varje antagning.",
+    "ai": "Artificiell intelligens",
+    "aiText": "Utforska maskininlärning, generativ AI, intelligenta applikationer och ansvarsfull AI-användning.",
+    "data": "Datateknik",
+    "dataText": "Lär dig om datamodellering, integration, datapipelines, analys och molnbaserade dataplattformar.",
+    "software": "Programvara och moln",
+    "softwareText": "Utforska fullstackutveckling, API:er, databaser, driftsättning och molndrift.",
+    "contact": "Kontakta SITER Academy",
+    "contactText": "Berätta om dina lärandeintressen och be om aktuell information om program, tillgänglighet, behörighetskrav och villkor."
+  }
+}

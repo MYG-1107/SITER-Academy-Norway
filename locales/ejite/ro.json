@@ -1,0 +1,38 @@
+{
+  "code": "ro",
+  "name": "Romanian",
+  "nativeName": "Română",
+  "ogLocale": "ro_RO",
+  "dir": "ltr",
+  "ui": {
+    "home": "Acasă",
+    "about": "Despre",
+    "courses": "Cursuri",
+    "journal": "Revista EJITE",
+    "contact": "Contact",
+    "programs": "Programe",
+    "language": "Limbă",
+    "select": "Selectați limba",
+    "readMore": "Află mai multe",
+    "getInTouch": "Contactați-ne",
+    "fullEnglish": "Citiți versiunea integrală în engleză"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Cercetarea duce ideile mai departe.",
+    "strap": "Aprindem inovația prin cercetare",
+    "lead": "EJITE oferă o platformă academică pentru lucrări originale în inginerie, informatică și tehnologie aplicată. Îi primim pe cercetători, cadre universitare, ingineri și profesioniști.",
+    "about": "Despre revistă",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) publică lucrări academice în inginerie, informatică și tehnologie aplicată. Evaluarea editorială ia în considerare originalitatea, relevanța, calitatea cercetării, etica și claritatea prezentării.",
+    "topics": "Scop și domeniu",
+    "topicsText": "EJITE primește cercetări originale, articole de sinteză și studii aplicate în inginerie, informatică și tehnologie. Autorii trebuie să consulte descrierea completă în limba engleză a scopului și domeniului înainte de pregătirea manuscrisului.",
+    "authors": "Apel pentru lucrări",
+    "authorsText": "Cercetătorii și practicienii sunt invitați să ia în considerare trimiterea unor lucrări originale relevante. Termenele, temele, tipurile de manuscrise și deciziile editoriale sunt stabilite de anunțul curent.",
+    "submit": "Instrucțiuni de trimitere",
+    "submitText": "Autorii trebuie să pregătească un manuscris original, să respecte șablonul revistei și cerințele etice și să finalizeze înregistrarea și trimiterea. Instrucțiunile complete în limba engleză sunt cele oficiale.",
+    "peer": "Evaluare inter pares",
+    "peerText": "EJITE descrie un proces de evaluare editorială și evaluare inter pares menit să susțină calitatea cercetării, echitatea și feedbackul constructiv. Deciziile urmează politicile revistei.",
+    "contact": "Contactează redacția",
+    "contactText": "Pentru întrebări despre revistă, manuscrise, evaluare și publicare, contactează redacția EJITE la adresa oficială de mai jos."
+  }
+}

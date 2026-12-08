@@ -1,0 +1,38 @@
+{
+  "code": "hu",
+  "name": "Hungarian",
+  "nativeName": "Magyar",
+  "ogLocale": "hu_HU",
+  "dir": "ltr",
+  "ui": {
+    "home": "Kezdőlap",
+    "about": "Rólunk",
+    "courses": "Tanfolyamok",
+    "journal": "EJITE folyóirat",
+    "contact": "Kapcsolat",
+    "programs": "Programok",
+    "language": "Nyelv",
+    "select": "Nyelv kiválasztása",
+    "readMore": "További információ",
+    "getInTouch": "Kapcsolatfelvétel",
+    "fullEnglish": "A teljes angol változat olvasása"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "A kutatás előreviszi az ötleteket.",
+    "strap": "Az innováció ösztönzése kutatással",
+    "lead": "Az EJITE tudományos platformot kínál eredeti mérnöki, informatikai és alkalmazott technológiai munkák számára. Várjuk kutatók, oktatók, mérnökök és iparági szakemberek munkáit.",
+    "about": "A folyóiratról",
+    "aboutText": "A European Journal of Ingenious Technology and Engineering (EJITE) mérnöki, informatikai és alkalmazott technológiai tudományos munkákat publikál. A szerkesztői értékelés figyelembe veszi az eredetiséget, relevanciát, kutatási minőséget, etikát és az egyértelmű bemutatást.",
+    "topics": "Célok és témakör",
+    "topicsText": "Az EJITE eredeti kutatásokat, áttekintő cikkeket és alkalmazott tanulmányokat fogad mérnöki, informatikai és technológiai témákban. A szerzőknek a kézirat elkészítése előtt el kell olvasniuk a célok és a témakör teljes angol leírását.",
+    "authors": "Felhívás publikációra",
+    "authorsText": "A kutatókat és szakembereket releváns eredeti munkák benyújtásának mérlegelésére hívjuk. A határidőket, témákat, kézirattípusokat és szerkesztői döntéseket az aktuális felhívás határozza meg.",
+    "submit": "Benyújtási útmutató",
+    "submitText": "A szerzők készítsenek eredeti kéziratot, kövessék a folyóirat sablonját és etikai követelményeit, majd végezzék el a regisztrációs és benyújtási lépéseket. A teljes angol útmutató a hivatalos irányadó dokumentum.",
+    "peer": "Szakmai lektorálás",
+    "peerText": "Az EJITE szerkesztői értékelési és szakmai lektorálási folyamatot ismertet, amely a kutatás minőségét, a méltányosságot és az építő visszajelzést támogatja. A döntések a folyóirat szabályzata szerint születnek.",
+    "contact": "Kapcsolat a szerkesztőséggel",
+    "contactText": "A folyóirattal, kéziratokkal, bírálattal és publikálással kapcsolatos kérdésekkel az alábbi hivatalos címen forduljon az EJITE szerkesztőségéhez."
+  }
+}

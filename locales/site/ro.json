@@ -1,0 +1,37 @@
+{
+  "code": "ro",
+  "name": "Romanian",
+  "nativeName": "Română",
+  "ogLocale": "ro_RO",
+  "dir": "ltr",
+  "ui": {
+    "home": "Acasă",
+    "about": "Despre",
+    "courses": "Cursuri",
+    "journal": "Revista EJITE",
+    "contact": "Contact",
+    "programs": "Programe",
+    "language": "Limbă",
+    "select": "Selectați limba",
+    "readMore": "Află mai multe",
+    "getInTouch": "Contactați-ne",
+    "fullEnglish": "Citiți versiunea integrală în engleză"
+  },
+  "home": {
+    "tagline": "Învață · Cercetează · Evoluează",
+    "h1": "Dezvoltă competențe pentru o lume digitală în schimbare.",
+    "lead": "Explorează formarea profesională în inteligență artificială, ingineria datelor, dezvoltare software și tehnologii cloud, susținută de practică, cercetare și sprijin pentru cursanți.",
+    "about": "Despre SITER Academy",
+    "aboutText": "SITER Academy Norway reunește învățarea tehnologică, proiectele practice, cercetarea și schimbul de cunoștințe. Explorează traseele de învățare și informațiile de sprijin, apoi confirmă direct cu academia detaliile actuale ale programelor.",
+    "courses": "Trasee de învățare tehnologică",
+    "coursesText": "Explorează domeniile inteligenței artificiale, ingineriei datelor, dezvoltării software și tehnologiilor cloud. Conținutul, cerințele, formatul și disponibilitatea sunt confirmate pentru fiecare sesiune.",
+    "ai": "Inteligență artificială",
+    "aiText": "Explorează învățarea automată, IA generativă, aplicațiile inteligente și utilizarea responsabilă a IA.",
+    "data": "Ingineria datelor",
+    "dataText": "Învață despre modelarea datelor, integrare, fluxuri de date, analiză și platforme de date cloud.",
+    "software": "Software și cloud",
+    "softwareText": "Explorează dezvoltarea full stack, API-uri, baze de date, implementare și operațiuni cloud.",
+    "contact": "Contactează SITER Academy",
+    "contactText": "Spune-ne ce te interesează să înveți și solicită informații actualizate despre programe, disponibilitate, cerințe și condiții."
+  }
+}

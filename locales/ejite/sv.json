@@ -1,0 +1,38 @@
+{
+  "code": "sv",
+  "name": "Swedish",
+  "nativeName": "Svenska",
+  "ogLocale": "sv_SE",
+  "dir": "ltr",
+  "ui": {
+    "home": "Hem",
+    "about": "Om oss",
+    "courses": "Kurser",
+    "journal": "EJITE-tidskriften",
+    "contact": "Kontakt",
+    "programs": "Program",
+    "language": "Språk",
+    "select": "Välj språk",
+    "readMore": "Läs mer",
+    "getInTouch": "Kontakta oss",
+    "fullEnglish": "Läs hela den engelska versionen"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Forskning som för idéer framåt.",
+    "strap": "Tänd innovation genom forskning",
+    "lead": "EJITE erbjuder en vetenskaplig plattform för originalarbete inom teknik, datavetenskap och tillämpad teknologi. Vi välkomnar forskare, akademiker, ingenjörer och yrkesverksamma.",
+    "about": "Om tidskriften",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) publicerar vetenskapligt arbete inom teknik, datavetenskap och tillämpad teknologi. Den redaktionella bedömningen omfattar originalitet, relevans, forskningskvalitet, etik och tydlig kommunikation.",
+    "topics": "Syfte och ämnesområde",
+    "topicsText": "EJITE välkomnar originalforskning, översiktsartiklar och tillämpade studier inom teknik, datavetenskap och teknologi. Författare bör läsa den fullständiga engelska beskrivningen av tidskriftens syfte och ämnesområde före manusförberedelser.",
+    "authors": "Call for Papers",
+    "authorsText": "Forskare och yrkesverksamma är välkomna att överväga att skicka in relevant originalarbete. Tidsfrister, ämnen, manuskriptformat och redaktionella beslut följer den aktuella utlysningen.",
+    "submit": "Riktlinjer för manusinlämning",
+    "submitText": "Författare bör förbereda ett originalmanuskript, följa tidskriftens mall och etiska krav samt slutföra registrerings- och inlämningsstegen. De fullständiga engelska riktlinjerna är de auktoritativa instruktionerna.",
+    "peer": "Referentgranskning",
+    "peerText": "EJITE beskriver en redaktionell bedömning och referentgranskningsprocess som ska stödja forskningskvalitet, rättvisa och konstruktiv återkoppling. Beslut följer tidskriftens policyer.",
+    "contact": "Kontakta redaktionen",
+    "contactText": "För frågor om tidskriften, manuskript, granskning och publicering kontaktar du EJITE:s redaktion via den officiella adressen nedan."
+  }
+}

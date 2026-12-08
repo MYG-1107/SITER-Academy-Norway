@@ -1,0 +1,38 @@
+{
+  "code": "pt",
+  "name": "Portuguese",
+  "nativeName": "Português",
+  "ogLocale": "pt_PT",
+  "dir": "ltr",
+  "ui": {
+    "home": "Início",
+    "about": "Sobre",
+    "courses": "Cursos",
+    "journal": "Revista EJITE",
+    "contact": "Contacto",
+    "programs": "Programas",
+    "language": "Idioma",
+    "select": "Selecionar idioma",
+    "readMore": "Saber mais",
+    "getInTouch": "Fale connosco",
+    "fullEnglish": "Ler a versão integral em inglês"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "A investigação faz avançar as ideias.",
+    "strap": "Inspirar inovação através da investigação",
+    "lead": "A EJITE oferece uma plataforma académica para trabalhos originais em engenharia, informática e tecnologia aplicada. Recebemos contributos de investigadores, académicos, engenheiros e profissionais.",
+    "about": "Sobre a revista",
+    "aboutText": "A European Journal of Ingenious Technology and Engineering (EJITE) publica trabalhos académicos em engenharia, informática e tecnologia aplicada. A avaliação editorial considera originalidade, relevância, qualidade da investigação, ética e clareza.",
+    "topics": "Objetivos e âmbito",
+    "topicsText": "A EJITE recebe investigação original, artigos de revisão e estudos aplicados em engenharia, informática e tecnologia. Os autores devem consultar a descrição integral em inglês dos objetivos e do âmbito antes de preparar o manuscrito.",
+    "authors": "Chamada de trabalhos",
+    "authorsText": "Investigadores e profissionais são convidados a considerar a submissão de trabalhos originais relevantes. Prazos, temas, tipos de manuscrito e decisões editoriais são definidos pelo anúncio em vigor.",
+    "submit": "Diretrizes de submissão",
+    "submitText": "Os autores devem preparar um manuscrito original, seguir o modelo da revista e os requisitos éticos e concluir o registo e os passos de submissão. As diretrizes integrais em inglês são as instruções oficiais.",
+    "peer": "Revisão por pares",
+    "peerText": "A EJITE descreve um processo de avaliação editorial e revisão por pares destinado a apoiar a qualidade científica, a imparcialidade e o feedback construtivo. As decisões seguem as políticas da revista.",
+    "contact": "Contactar a redação",
+    "contactText": "Para questões sobre a revista, manuscritos, revisão e publicação, contacte a redação da EJITE através do endereço oficial indicado abaixo."
+  }
+}

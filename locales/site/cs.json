@@ -1,0 +1,37 @@
+{
+  "code": "cs",
+  "name": "Czech",
+  "nativeName": "Čeština",
+  "ogLocale": "cs_CZ",
+  "dir": "ltr",
+  "ui": {
+    "home": "Domů",
+    "about": "O nás",
+    "courses": "Kurzy",
+    "journal": "Časopis EJITE",
+    "contact": "Kontakt",
+    "programs": "Programy",
+    "language": "Jazyk",
+    "select": "Vybrat jazyk",
+    "readMore": "Více informací",
+    "getInTouch": "Kontaktujte nás",
+    "fullEnglish": "Přečíst úplnou anglickou verzi"
+  },
+  "home": {
+    "tagline": "Uč se · Zkoumej · Rozvíjej se",
+    "h1": "Rozvíjejte dovednosti pro měnící se digitální svět.",
+    "lead": "Objevte profesní vzdělávání v oblasti umělé inteligence, datového inženýrství, vývoje softwaru a cloudových technologií, podpořené praxí, výzkumem a podporou studentů.",
+    "about": "O SITER Academy",
+    "aboutText": "SITER Academy Norway propojuje technologické vzdělávání, praktické projekty, výzkum a sdílení znalostí. Prohlédněte si vzdělávací cesty a informace o podpoře a aktuální podrobnosti programů si ověřte přímo u akademie.",
+    "courses": "Vzdělávací cesty v technologiích",
+    "coursesText": "Prozkoumejte oblasti umělé inteligence, datového inženýrství, vývoje softwaru a cloudových technologií. Obsah, vstupní požadavky, forma a dostupnost se potvrzují pro každý běh.",
+    "ai": "Umělá inteligence",
+    "aiText": "Prozkoumejte strojové učení, generativní AI, inteligentní aplikace a odpovědné využívání AI.",
+    "data": "Datové inženýrství",
+    "dataText": "Seznamte se s modelováním dat, integrací, datovými toky, analytikou a cloudovými datovými platformami.",
+    "software": "Software a cloud",
+    "softwareText": "Prozkoumejte full-stack vývoj, API, databáze, nasazení a cloudový provoz.",
+    "contact": "Kontaktovat SITER Academy",
+    "contactText": "Sdělte nám své vzdělávací zájmy a požádejte o aktuální informace o programech, dostupnosti, požadavcích a podmínkách."
+  }
+}

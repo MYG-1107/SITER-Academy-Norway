@@ -1,0 +1,37 @@
+{
+  "code": "nl",
+  "name": "Dutch",
+  "nativeName": "Nederlands",
+  "ogLocale": "nl_NL",
+  "dir": "ltr",
+  "ui": {
+    "home": "Home",
+    "about": "Over ons",
+    "courses": "Cursussen",
+    "journal": "EJITE-tijdschrift",
+    "contact": "Contact",
+    "programs": "Programma's",
+    "language": "Taal",
+    "select": "Taal kiezen",
+    "readMore": "Meer informatie",
+    "getInTouch": "Contact opnemen",
+    "fullEnglish": "Lees de volledige Engelse versie"
+  },
+  "home": {
+    "tagline": "Leren · Onderzoeken · Groeien",
+    "h1": "Ontwikkel vaardigheden voor een veranderende digitale wereld.",
+    "lead": "Ontdek professionele scholing in kunstmatige intelligentie, data-engineering, softwareontwikkeling en cloudtechnologie, ondersteund door praktijk, onderzoek en begeleiding.",
+    "about": "Over SITER Academy",
+    "aboutText": "SITER Academy Norway brengt technologisch leren, praktijkprojecten, onderzoek en kennisdeling samen. Bekijk leertrajecten en ondersteuningsinformatie en bevestig actuele programma-informatie rechtstreeks bij de academie.",
+    "courses": "Technologische leertrajecten",
+    "coursesText": "Ontdek onderwerpen op het gebied van kunstmatige intelligentie, data-engineering, softwareontwikkeling en cloudtechnologie. Inhoud, toelatingseisen, vorm en beschikbaarheid worden per startmoment bevestigd.",
+    "ai": "Kunstmatige intelligentie",
+    "aiText": "Ontdek machine learning, generatieve AI, intelligente toepassingen en verantwoord AI-gebruik.",
+    "data": "Data-engineering",
+    "dataText": "Leer over datamodellering, integratie, datapijplijnen, analyse en cloudgegevensplatforms.",
+    "software": "Software en cloud",
+    "softwareText": "Ontdek full-stackontwikkeling, API's, databases, implementatie en cloudbeheer.",
+    "contact": "Contact met SITER Academy",
+    "contactText": "Vertel ons over uw leerinteresses en vraag actuele informatie aan over programma's, beschikbaarheid, toelatingseisen en voorwaarden."
+  }
+}

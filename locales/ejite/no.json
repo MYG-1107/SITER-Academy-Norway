@@ -1,0 +1,38 @@
+{
+  "code": "no",
+  "name": "Norwegian Bokmål",
+  "nativeName": "Norsk (bokmål)",
+  "ogLocale": "nb_NO",
+  "dir": "ltr",
+  "ui": {
+    "home": "Hjem",
+    "about": "Om oss",
+    "courses": "Kurs",
+    "journal": "EJITE-tidsskriftet",
+    "contact": "Kontakt",
+    "programs": "Programmer",
+    "language": "Språk",
+    "select": "Velg språk",
+    "readMore": "Les mer",
+    "getInTouch": "Ta kontakt",
+    "fullEnglish": "Les hele den engelske versjonen"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Forskning som bringer ideer videre.",
+    "strap": "Tenn innovasjon gjennom forskning",
+    "lead": "EJITE er en vitenskapelig publiseringsplattform for originalt arbeid innen ingeniørfag, informatikk og anvendt teknologi. Vi ønsker bidrag fra forskere, akademikere, ingeniører og fagfolk.",
+    "about": "Om tidsskriftet",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) publiserer vitenskapelig arbeid innen ingeniørfag, informatikk og anvendt teknologi. Den redaksjonelle vurderingen legger vekt på originalitet, relevans, forskningskvalitet, etisk praksis og tydelig formidling.",
+    "topics": "Formål og fagområde",
+    "topicsText": "EJITE tar imot original forskning, oversiktsartikler og anvendte studier innen ingeniørfag, informatikk og teknologi. Forfattere bør lese den fullstendige engelske beskrivelsen av tidsskriftets formål og fagområde før de utarbeider et manuskript.",
+    "authors": "Call for Papers",
+    "authorsText": "Forskere og fagpersoner inviteres til å vurdere innsending av relevant originalt arbeid. Innsendingsperioder, emner, manuskripttyper og redaksjonelle beslutninger følger den gjeldende kunngjøringen.",
+    "submit": "Retningslinjer for innsending",
+    "submitText": "Forfattere bør utarbeide et originalt manuskript, følge tidsskriftets mal og etiske krav og fullføre registrerings- og innsendingsstegene. De fullstendige engelske retningslinjene er de autoritative instruksjonene.",
+    "peer": "Fagfellevurdering",
+    "peerText": "EJITE beskriver en redaksjonell vurderings- og fagfellevurderingsprosess som skal støtte forskningskvalitet, rettferdighet og konstruktive tilbakemeldinger. Vurderinger følger tidsskriftets retningslinjer.",
+    "contact": "Kontakt redaksjonen",
+    "contactText": "For spørsmål om tidsskriftet, manuskripter, fagfellevurdering og publisering kan du kontakte EJITE-redaksjonen på den offisielle adressen nedenfor."
+  }
+}

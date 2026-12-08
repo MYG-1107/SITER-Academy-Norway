@@ -1,0 +1,38 @@
+{
+  "code": "pl",
+  "name": "Polish",
+  "nativeName": "Polski",
+  "ogLocale": "pl_PL",
+  "dir": "ltr",
+  "ui": {
+    "home": "Strona główna",
+    "about": "O nas",
+    "courses": "Kursy",
+    "journal": "Czasopismo EJITE",
+    "contact": "Kontakt",
+    "programs": "Programy",
+    "language": "Język",
+    "select": "Wybierz język",
+    "readMore": "Czytaj więcej",
+    "getInTouch": "Skontaktuj się",
+    "fullEnglish": "Przeczytaj pełną wersję angielską"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Badania rozwijają idee.",
+    "strap": "Rozpalanie innowacji poprzez badania",
+    "lead": "EJITE zapewnia platformę naukową dla oryginalnych prac z inżynierii, informatyki i technologii stosowanej. Zapraszamy badaczy, naukowców, inżynierów i praktyków.",
+    "about": "O czasopiśmie",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) publikuje prace naukowe z inżynierii, informatyki i technologii stosowanej. Ocena redakcyjna uwzględnia oryginalność, znaczenie, jakość badań, etykę i przejrzystość prezentacji.",
+    "topics": "Cele i zakres",
+    "topicsText": "EJITE przyjmuje oryginalne badania, artykuły przeglądowe i studia zastosowań z inżynierii, informatyki i technologii. Przed przygotowaniem manuskryptu autorzy powinni zapoznać się z pełnym angielskim opisem celów i zakresu.",
+    "authors": "Call for Papers",
+    "authorsText": "Badacze i praktycy są zaproszeni do rozważenia zgłoszenia odpowiednich oryginalnych prac. Terminy, tematy, typy manuskryptów i decyzje redakcyjne określa aktualne ogłoszenie.",
+    "submit": "Wytyczne dotyczące zgłoszeń",
+    "submitText": "Autorzy powinni przygotować oryginalny manuskrypt, stosować szablon czasopisma i wymogi etyczne oraz przejść rejestrację i procedurę zgłoszenia. Pełne wytyczne w języku angielskim są wiążące.",
+    "peer": "Recenzja naukowa",
+    "peerText": "EJITE opisuje redakcyjną ocenę i proces recenzji naukowej wspierający jakość badań, bezstronność i konstruktywną informację zwrotną. Decyzje są zgodne z politykami czasopisma.",
+    "contact": "Kontakt z redakcją",
+    "contactText": "W sprawach dotyczących czasopisma, manuskryptów, recenzji i publikacji skontaktuj się z redakcją EJITE za pomocą oficjalnego adresu poniżej."
+  }
+}

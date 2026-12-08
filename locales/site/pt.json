@@ -1,0 +1,37 @@
+{
+  "code": "pt",
+  "name": "Portuguese",
+  "nativeName": "Português",
+  "ogLocale": "pt_PT",
+  "dir": "ltr",
+  "ui": {
+    "home": "Início",
+    "about": "Sobre",
+    "courses": "Cursos",
+    "journal": "Revista EJITE",
+    "contact": "Contacto",
+    "programs": "Programas",
+    "language": "Idioma",
+    "select": "Selecionar idioma",
+    "readMore": "Saber mais",
+    "getInTouch": "Fale connosco",
+    "fullEnglish": "Ler a versão integral em inglês"
+  },
+  "home": {
+    "tagline": "Aprender · Investigar · Crescer",
+    "h1": "Desenvolva competências para um mundo digital em mudança.",
+    "lead": "Explore formação profissional em inteligência artificial, engenharia de dados, desenvolvimento de software e tecnologias cloud, com prática, investigação e apoio à aprendizagem.",
+    "about": "Sobre a SITER Academy",
+    "aboutText": "A SITER Academy Norway reúne formação tecnológica, projetos práticos, investigação e partilha de conhecimento. Explore percursos de aprendizagem e apoio, e confirme diretamente com a academia os detalhes atuais dos programas.",
+    "courses": "Percursos de aprendizagem tecnológica",
+    "coursesText": "Explore áreas de inteligência artificial, engenharia de dados, desenvolvimento de software e tecnologias cloud. Os conteúdos, requisitos de acesso, formato e disponibilidade são confirmados para cada edição.",
+    "ai": "Inteligência artificial",
+    "aiText": "Explore aprendizagem automática, IA generativa, aplicações inteligentes e práticas responsáveis de IA.",
+    "data": "Engenharia de dados",
+    "dataText": "Aprenda sobre modelação de dados, integração, pipelines, análise e plataformas de dados na cloud.",
+    "software": "Software e cloud",
+    "softwareText": "Explore desenvolvimento full stack, APIs, bases de dados, implementação e operações cloud.",
+    "contact": "Contactar a SITER Academy",
+    "contactText": "Partilhe os seus interesses de aprendizagem e solicite informações atualizadas sobre programas, disponibilidade, requisitos e condições."
+  }
+}

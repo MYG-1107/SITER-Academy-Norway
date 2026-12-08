@@ -1,0 +1,38 @@
+{
+  "code": "cs",
+  "name": "Czech",
+  "nativeName": "Čeština",
+  "ogLocale": "cs_CZ",
+  "dir": "ltr",
+  "ui": {
+    "home": "Domů",
+    "about": "O nás",
+    "courses": "Kurzy",
+    "journal": "Časopis EJITE",
+    "contact": "Kontakt",
+    "programs": "Programy",
+    "language": "Jazyk",
+    "select": "Vybrat jazyk",
+    "readMore": "Více informací",
+    "getInTouch": "Kontaktujte nás",
+    "fullEnglish": "Přečíst úplnou anglickou verzi"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Výzkum posouvá myšlenky vpřed.",
+    "strap": "Podněcování inovací prostřednictvím výzkumu",
+    "lead": "EJITE nabízí vědeckou platformu pro původní práce v oblasti inženýrství, informatiky a aplikovaných technologií. Vítáme výzkumníky, akademiky, inženýry a odborníky z praxe.",
+    "about": "O časopisu",
+    "aboutText": "European Journal of Ingenious Technology and Engineering (EJITE) publikuje vědecké práce v oblasti inženýrství, informatiky a aplikovaných technologií. Redakční hodnocení zohledňuje originalitu, relevanci, kvalitu výzkumu, etiku a jasnost prezentace.",
+    "topics": "Cíle a tematický rozsah",
+    "topicsText": "EJITE přijímá původní výzkum, přehledové články a aplikované studie z oblasti inženýrství, informatiky a technologií. Autoři by si před přípravou rukopisu měli prostudovat úplný anglický popis cílů a rozsahu.",
+    "authors": "Výzva k zasílání příspěvků",
+    "authorsText": "Výzkumníci a odborníci jsou zváni, aby zvážili zaslání relevantní původní práce. Termíny, témata, typy rukopisů a redakční rozhodnutí určuje aktuální oznámení.",
+    "submit": "Pokyny pro zasílání",
+    "submitText": "Autoři by měli připravit původní rukopis, dodržet šablonu časopisu a etické požadavky a dokončit registraci a odeslání. Úplné anglické pokyny jsou závaznými instrukcemi.",
+    "peer": "Recenzní řízení",
+    "peerText": "EJITE popisuje redakční hodnocení a recenzní řízení zaměřené na kvalitu výzkumu, spravedlnost a konstruktivní zpětnou vazbu. Rozhodnutí se řídí zásadami časopisu.",
+    "contact": "Kontaktovat redakci",
+    "contactText": "S dotazy ohledně časopisu, rukopisů, recenzí a publikování kontaktujte redakci EJITE na oficiální adrese níže."
+  }
+}

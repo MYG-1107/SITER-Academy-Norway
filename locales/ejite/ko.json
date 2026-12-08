@@ -1,0 +1,38 @@
+{
+  "code": "ko",
+  "name": "Korean",
+  "nativeName": "한국어",
+  "ogLocale": "ko_KR",
+  "dir": "ltr",
+  "ui": {
+    "home": "홈",
+    "about": "소개",
+    "courses": "과정",
+    "journal": "EJITE 학술지",
+    "contact": "문의",
+    "programs": "프로그램",
+    "language": "언어",
+    "select": "언어 선택",
+    "readMore": "자세히 보기",
+    "getInTouch": "문의하기",
+    "fullEnglish": "전체 영어 버전 읽기"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "연구가 아이디어를 발전시킵니다.",
+    "strap": "연구를 통한 혁신 촉진",
+    "lead": "EJITE는 공학, 컴퓨터 과학 및 응용 기술 분야의 독창적인 연구를 위한 학술 플랫폼입니다. 연구자, 학계, 엔지니어 및 산업 전문가를 환영합니다.",
+    "about": "학술지 소개",
+    "aboutText": "European Journal of Ingenious Technology and Engineering(EJITE)은 공학, 컴퓨터 과학 및 응용 기술 분야의 학술 연구를 게재합니다. 편집 평가는 독창성, 관련성, 연구 품질, 윤리 및 명확한 표현을 고려합니다.",
+    "topics": "목표 및 범위",
+    "topicsText": "EJITE는 공학, 컴퓨터 과학 및 기술 분야의 독창적인 연구, 리뷰 논문 및 응용 연구를 접수합니다. 원고를 준비하기 전에 목표와 범위에 관한 전체 영어 설명을 확인해야 합니다.",
+    "authors": "논문 모집",
+    "authorsText": "연구자와 실무자는 관련된 독창적 연구의 제출을 검토할 수 있습니다. 마감일, 주제, 원고 유형 및 편집 결정은 현재 공지에 따릅니다.",
+    "submit": "투고 지침",
+    "submitText": "저자는 독창적인 원고를 준비하고 학술지 서식과 윤리 요건을 준수하며 등록 및 제출 절차를 완료해야 합니다. 전체 영어 지침이 공식 지침입니다.",
+    "peer": "동료 심사",
+    "peerText": "EJITE는 연구 품질, 공정성 및 건설적인 피드백을 지원하기 위한 편집 평가와 동료 심사 절차를 설명합니다. 결정은 학술지 정책에 따릅니다.",
+    "contact": "편집부 문의",
+    "contactText": "학술지, 원고, 심사 및 출판 관련 문의는 아래 공식 주소를 통해 EJITE 편집부로 연락해 주세요."
+  }
+}

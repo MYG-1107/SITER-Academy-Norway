@@ -1,0 +1,37 @@
+{
+  "code": "it",
+  "name": "Italian",
+  "nativeName": "Italiano",
+  "ogLocale": "it_IT",
+  "dir": "ltr",
+  "ui": {
+    "home": "Home",
+    "about": "Chi siamo",
+    "courses": "Corsi",
+    "journal": "Rivista EJITE",
+    "contact": "Contatti",
+    "programs": "Programmi",
+    "language": "Lingua",
+    "select": "Seleziona la lingua",
+    "readMore": "Scopri di più",
+    "getInTouch": "Contattaci",
+    "fullEnglish": "Leggi la versione completa in inglese"
+  },
+  "home": {
+    "tagline": "Impara · Ricerca · Cresci",
+    "h1": "Sviluppa competenze per un mondo digitale in evoluzione.",
+    "lead": "Scopri la formazione professionale in intelligenza artificiale, ingegneria dei dati, sviluppo software e tecnologie cloud, con attività pratiche, ricerca e supporto all’apprendimento.",
+    "about": "Informazioni su SITER Academy",
+    "aboutText": "SITER Academy Norway riunisce formazione tecnologica, progetti pratici, ricerca e condivisione delle conoscenze. Esplora i percorsi di apprendimento e i servizi di supporto, quindi conferma direttamente con l’accademia i dettagli aggiornati dei programmi.",
+    "courses": "Percorsi di apprendimento tecnologico",
+    "coursesText": "Esplora i settori dell’intelligenza artificiale, dell’ingegneria dei dati, dello sviluppo software e delle tecnologie cloud. Contenuti, requisiti di accesso, formato e disponibilità sono confermati per ogni edizione.",
+    "ai": "Intelligenza artificiale",
+    "aiText": "Esplora machine learning, IA generativa, applicazioni intelligenti e uso responsabile dell’IA.",
+    "data": "Ingegneria dei dati",
+    "dataText": "Scopri modellazione dei dati, integrazione, pipeline, analisi e piattaforme dati cloud.",
+    "software": "Software e cloud",
+    "softwareText": "Esplora sviluppo full stack, API, database, distribuzione e operazioni cloud.",
+    "contact": "Contatta SITER Academy",
+    "contactText": "Raccontaci i tuoi interessi formativi e richiedi informazioni aggiornate su programmi, disponibilità, requisiti e condizioni."
+  }
+}

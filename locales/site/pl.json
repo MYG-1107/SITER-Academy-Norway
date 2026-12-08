@@ -1,0 +1,37 @@
+{
+  "code": "pl",
+  "name": "Polish",
+  "nativeName": "Polski",
+  "ogLocale": "pl_PL",
+  "dir": "ltr",
+  "ui": {
+    "home": "Strona główna",
+    "about": "O nas",
+    "courses": "Kursy",
+    "journal": "Czasopismo EJITE",
+    "contact": "Kontakt",
+    "programs": "Programy",
+    "language": "Język",
+    "select": "Wybierz język",
+    "readMore": "Czytaj więcej",
+    "getInTouch": "Skontaktuj się",
+    "fullEnglish": "Przeczytaj pełną wersję angielską"
+  },
+  "home": {
+    "tagline": "Ucz się · Badaj · Rozwijaj się",
+    "h1": "Rozwijaj kompetencje w zmieniającym się cyfrowym świecie.",
+    "lead": "Poznaj kształcenie zawodowe w zakresie sztucznej inteligencji, inżynierii danych, tworzenia oprogramowania i technologii chmurowych, wspierane praktyką, badaniami i opieką nad uczestnikami.",
+    "about": "O SITER Academy",
+    "aboutText": "SITER Academy Norway łączy naukę technologii, projekty praktyczne, badania i wymianę wiedzy. Poznaj ścieżki edukacyjne i informacje o wsparciu, a aktualne szczegóły programów potwierdź bezpośrednio w akademii.",
+    "courses": "Ścieżki edukacji technologicznej",
+    "coursesText": "Poznaj obszary sztucznej inteligencji, inżynierii danych, tworzenia oprogramowania i technologii chmurowych. Treści, wymagania wstępne, format i dostępność są potwierdzane dla każdego naboru.",
+    "ai": "Sztuczna inteligencja",
+    "aiText": "Poznaj uczenie maszynowe, generatywną AI, inteligentne aplikacje i odpowiedzialne wykorzystanie AI.",
+    "data": "Inżynieria danych",
+    "dataText": "Ucz się modelowania danych, integracji, potoków danych, analityki i chmurowych platform danych.",
+    "software": "Oprogramowanie i chmura",
+    "softwareText": "Poznaj programowanie full stack, API, bazy danych, wdrażanie i operacje chmurowe.",
+    "contact": "Kontakt z SITER Academy",
+    "contactText": "Opowiedz nam o swoich zainteresowaniach edukacyjnych i poproś o aktualne informacje o programach, dostępności, wymaganiach i warunkach."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "code": "nl",
+  "name": "Dutch",
+  "nativeName": "Nederlands",
+  "ogLocale": "nl_NL",
+  "dir": "ltr",
+  "ui": {
+    "home": "Home",
+    "about": "Over ons",
+    "courses": "Cursussen",
+    "journal": "EJITE-tijdschrift",
+    "contact": "Contact",
+    "programs": "Programma's",
+    "language": "Taal",
+    "select": "Taal kiezen",
+    "readMore": "Meer informatie",
+    "getInTouch": "Contact opnemen",
+    "fullEnglish": "Lees de volledige Engelse versie"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Onderzoek brengt ideeën verder.",
+    "strap": "Innovatie aanwakkeren door onderzoek",
+    "lead": "EJITE biedt een wetenschappelijk platform voor origineel werk in engineering, informatica en toegepaste technologie. Onderzoekers, academici, ingenieurs en professionals zijn welkom.",
+    "about": "Over het tijdschrift",
+    "aboutText": "Het European Journal of Ingenious Technology and Engineering (EJITE) publiceert wetenschappelijk werk op het gebied van engineering, informatica en toegepaste technologie. De redactionele beoordeling kijkt naar originaliteit, relevantie, onderzoekskwaliteit, ethiek en heldere presentatie.",
+    "topics": "Doelstellingen en reikwijdte",
+    "topicsText": "EJITE verwelkomt origineel onderzoek, overzichtsartikelen en toegepaste studies binnen engineering, informatica en technologie. Auteurs dienen vóór het schrijven de volledige Engelse beschrijving van de doelstellingen en reikwijdte te raadplegen.",
+    "authors": "Oproep voor artikelen",
+    "authorsText": "Onderzoekers en vakmensen worden uitgenodigd om het indienen van relevant oorspronkelijk werk te overwegen. Termijnen, onderwerpen, manuscripttypen en redactionele besluiten volgen de actuele oproep.",
+    "submit": "Indieningsrichtlijnen",
+    "submitText": "Auteurs dienen een origineel manuscript voor te bereiden, de tijdschrifttemplate en ethische vereisten te volgen en de registratie- en indieningsstappen af te ronden. De volledige Engelse richtlijnen zijn leidend.",
+    "peer": "Peerreview",
+    "peerText": "EJITE beschrijft een redactionele beoordeling en peerreviewproces om onderzoekskwaliteit, eerlijkheid en constructieve feedback te ondersteunen. Besluiten volgen het tijdschriftbeleid.",
+    "contact": "Contact met de redactie",
+    "contactText": "Neem voor vragen over het tijdschrift, manuscripten, beoordeling en publicatie contact op met de EJITE-redactie via het officiële adres hieronder."
+  }
+}

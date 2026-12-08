@@ -1,0 +1,37 @@
+{
+  "code": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "ogLocale": "de_DE",
+  "dir": "ltr",
+  "ui": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "courses": "Kurse",
+    "journal": "EJITE-Zeitschrift",
+    "contact": "Kontakt",
+    "programs": "Programme",
+    "language": "Sprache",
+    "select": "Sprache auswählen",
+    "readMore": "Mehr erfahren",
+    "getInTouch": "Kontakt aufnehmen",
+    "fullEnglish": "Vollständige englische Fassung lesen"
+  },
+  "home": {
+    "tagline": "Lernen · Forschen · Wachsen",
+    "h1": "Kompetenzen für eine digitale Welt im Wandel aufbauen.",
+    "lead": "Entdecken Sie berufliche Weiterbildung in künstlicher Intelligenz, Data Engineering, Softwareentwicklung und Cloud-Technologien – ergänzt durch Praxis, Forschung und Lernbegleitung.",
+    "about": "Über die SITER Academy",
+    "aboutText": "Die SITER Academy Norway verbindet technologische Weiterbildung, praxisorientierte Projekte, Forschung und Wissensaustausch. Informieren Sie sich über Lernwege und Unterstützungsangebote und bestätigen Sie aktuelle Programmdetails direkt bei der Akademie.",
+    "courses": "Lernwege in der Technologie",
+    "coursesText": "Entdecken Sie Themen aus den Bereichen künstliche Intelligenz, Data Engineering, Softwareentwicklung und Cloud-Technologien. Inhalte, Zugangsvoraussetzungen, Format und Verfügbarkeit werden für jeden Kursdurchgang bestätigt.",
+    "ai": "Künstliche Intelligenz",
+    "aiText": "Entdecken Sie maschinelles Lernen, generative KI, intelligente Anwendungen und den verantwortungsvollen KI-Einsatz.",
+    "data": "Data Engineering",
+    "dataText": "Lernen Sie Datenmodellierung, Integration, Datenpipelines, Analytik und Cloud-Datenplattformen kennen.",
+    "software": "Software und Cloud",
+    "softwareText": "Entdecken Sie Full-Stack-Entwicklung, APIs, Datenbanken, Bereitstellung und Cloud-Betrieb.",
+    "contact": "SITER Academy kontaktieren",
+    "contactText": "Teilen Sie uns Ihre Lerninteressen mit und fragen Sie nach aktuellen Informationen zu Programmen, Verfügbarkeit, Voraussetzungen und Bedingungen."
+  }
+}

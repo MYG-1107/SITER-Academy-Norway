@@ -1,0 +1,38 @@
+{
+  "code": "en",
+  "name": "English",
+  "nativeName": "English",
+  "ogLocale": "en_GB",
+  "dir": "ltr",
+  "ui": {
+    "home": "Home",
+    "about": "About",
+    "courses": "Courses",
+    "journal": "EJITE Journal",
+    "contact": "Contact",
+    "programs": "Programmes",
+    "language": "Language",
+    "select": "Select language",
+    "readMore": "Read more",
+    "getInTouch": "Get in touch",
+    "fullEnglish": "Read the full English version"
+  },
+  "home": {
+    "kicker": "European Journal of Ingenious Technology and Engineering",
+    "h1": "Research that moves ideas forward.",
+    "strap": "Igniting Innovation Through Research",
+    "lead": "EJITE provides a scholarly platform for original work in engineering, computer science and applied technology. We welcome researchers, academics, engineers and industry professionals.",
+    "about": "About the Journal",
+    "aboutText": "The European Journal of Ingenious Technology and Engineering (EJITE) publishes scholarly work in engineering, computer science and applied technology. Editorial assessment considers originality, relevance, research quality, ethical practice and clear communication.",
+    "topics": "Aims and Scope",
+    "topicsText": "EJITE welcomes original research, review articles and applied studies across engineering, computer science and technology. Authors should review the full English aims and scope before preparing a manuscript.",
+    "authors": "Call for Papers",
+    "authorsText": "Researchers and practitioners are invited to consider submitting relevant original work. Submission windows, topics, manuscript types and editorial decisions are subject to the current journal announcement.",
+    "submit": "Submission Guidelines",
+    "submitText": "Authors should prepare an original manuscript, follow the journal template and ethical requirements, and complete the journal registration and submission steps. The full English guidelines remain the authoritative instructions.",
+    "peer": "Peer Review",
+    "peerText": "EJITE describes an editorial assessment and peer-review process intended to support research quality, fairness and constructive feedback. Reviewer and editor decisions follow the journal policies.",
+    "contact": "Contact the Editorial Office",
+    "contactText": "For journal, manuscript, reviewer and publication enquiries, contact the EJITE editorial office using the official address below."
+  }
+}
