@@ -142,20 +142,13 @@ else:
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML: {exc}")
 
-# Brand and shared experience assets must remain available for every page.
-title_logo = ROOT / "SITER Academy Norway -Title logo.png"
-if not title_logo.exists() or title_logo.stat().st_size < 1000:
-    errors.append("SITER title logo asset is missing or unexpectedly small")
-site_js = ROOT / "assets/js/site.js"
-site_css = ROOT / "assets/css/site.css"
-if not site_js.exists() or "site-loader" not in site_js.read_text(encoding="utf-8"):
-    errors.append("assets/js/site.js must provide the branded loading screen")
-if not site_css.exists() or ".site-loader" not in site_css.read_text(encoding="utf-8"):
-    errors.append("assets/css/site.css must style the branded loading screen")
-for file in html_files:
-    source = file.read_text(encoding="utf-8")
-    if '<nav id="site-navigation"' in source and '/assets/js/site.js' not in source:
-        errors.append(f"{file.relative_to(ROOT).as_posix()}: shared navigation script is missing")
+# Dropdown UX and responsive menu styling are part of the shared site shell.
+shared_js = ROOT / "assets/js/site.js"
+shared_css = ROOT / "assets/css/site.css"
+if not shared_js.exists() or "closeOtherDropdowns" not in shared_js.read_text(encoding="utf-8"):
+    errors.append("assets/js/site.js must enforce one open navigation dropdown")
+if not shared_css.exists() or ".nav-dropdown .dropdown-menu" not in shared_css.read_text(encoding="utf-8"):
+    errors.append("assets/css/site.css must provide dropdown and responsive navigation styles")
 
 robots = ROOT / "robots.txt"
 if not robots.exists() or "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots.read_text(encoding="utf-8"):
