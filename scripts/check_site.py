@@ -121,7 +121,7 @@ html_files = sorted(
     if not re.fullmatch(r"google[a-f0-9]+[.]html", file.name, re.IGNORECASE)
 )
 
-# Google Search Console ownership files are plain-text verification assets, not content pages.
+# Google Search Console ownership files are plain-text verification assets, not site content pages.
 for verification_file in ROOT.glob("google*.html"):
     if re.fullmatch(r"google[a-f0-9]+[.]html", verification_file.name, re.IGNORECASE):
         expected_token = f"google-site-verification: {verification_file.name}"
@@ -295,11 +295,26 @@ for scope in ("site", "ejite"):
             except (ValueError, OSError) as exc:
                 errors.append(f"locale dictionary invalid: {dictionary.relative_to(ROOT)}: {exc}")
 
+# Sitemap and public crawling configuration.
+html_sitemap_page = ROOT / "sitemap" / "index.html"
+if html_sitemap_page.exists():
+    html_sitemap_source = html_sitemap_page.read_text(encoding="utf-8")
+    if 'href="/sitemap.xml"' not in html_sitemap_source:
+        errors.append("HTML sitemap page must link visitors and crawlers to /sitemap.xml")
+    if "HTML Sitemap" not in html_sitemap_source:
+        errors.append("The /sitemap/ route must be clearly identified as the human-facing HTML directory")
+
 # Validate sitemap URL coverage and hreflang targets.
+# /sitemap/ is the human-facing HTML directory; search engines must use /sitemap.xml.
 if not SITEMAP.exists():
     errors.append("sitemap.xml is missing")
 else:
     try:
+        sitemap_source = SITEMAP.read_text(encoding="utf-8")
+        if not sitemap_source.startswith('<?xml version="1.0" encoding="UTF-8"?>'):
+            errors.append("sitemap.xml must begin with the UTF-8 XML declaration")
+        if "<!doctype html" in sitemap_source[:512].lower():
+            errors.append("sitemap.xml must be XML, not an HTML fallback document")
         sitemap_tree = ET.parse(SITEMAP)
         ns = {
             "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -367,10 +382,16 @@ if not ejite_css.exists() or ".locale-switcher" not in ejite_css.read_text(encod
     errors.append("assets/ejite/ejite.css must style the EJITE language selector")
 
 robots = ROOT / "robots.txt"
-if not robots.exists() or "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots.read_text(encoding="utf-8"):
-    errors.append("robots.txt must declare the absolute XML sitemap URL")
-elif "Disallow: /" in robots.read_text(encoding="utf-8"):
-    errors.append("robots.txt must not block the entire site")
+if not robots.exists():
+    errors.append("robots.txt is missing")
+else:
+    robots_content = robots.read_text(encoding="utf-8")
+    if "User-agent: *" not in robots_content or "Allow: /" not in robots_content:
+        errors.append("robots.txt must allow crawling of public pages")
+    if "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots_content:
+        errors.append("robots.txt must declare the absolute XML sitemap URL")
+    if "Disallow: /" in robots_content:
+        errors.append("robots.txt must not block the entire site")
 
 if errors:
     print("Multilingual static-site validation failed:")
