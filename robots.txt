@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Redirect aliases and archived notices are excluded from the XML sitemap.
 Sitemap: https://siteracademynorge.no/sitemap.xml
