@@ -382,12 +382,20 @@ def build_sitemap(manifest: dict) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ]
     lastmod = date.today().isoformat()
 
-    def add(url: str, alternates: list[tuple[str, str]]) -> None:
+    def add(url: str, alternates: list[tuple[str, str]], image: tuple[str, str] | None = None) -> None:
         lines.extend(["  <url>", f"    <loc>{DOMAIN}{url}</loc>", f"    <lastmod>{lastmod}</lastmod>"])
+        if image:
+            lines.extend([
+                "    <image:image>",
+                f"      <image:loc>{image[0]}</image:loc>",
+                f"      <image:title>{image[1]}</image:title>",
+                "    </image:image>",
+            ])
         for language, href in alternates:
             lines.append(
                 f'    <xhtml:link rel="alternate" hreflang="{language}" href="{DOMAIN}{href}" />'
@@ -401,7 +409,17 @@ def build_sitemap(manifest: dict) -> str:
     for route in manifest["site"]["en"]:
         if route != "/":
             path = "/en" + route
-            add(path, [("en", path), ("x-default", path)])
+            if route == "/blogs/what-is-nipah-virus/":
+                add(
+                    path,
+                    [("en", path), ("x-default", path)],
+                    image=(
+                        "https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80",
+                        "Fruit bat, a natural host of Nipah virus",
+                    ),
+                )
+            else:
+                add(path, [("en", path), ("x-default", path)])
 
     ejite_root_alts = [(lang, f"/ejite/{lang}/") for lang in LANGUAGES]
     ejite_root_alts.append(("x-default", "/ejite/en/"))
