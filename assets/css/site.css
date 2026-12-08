@@ -1034,3 +1034,39 @@ input:focus, select:focus, textarea:focus {
 .page-hero::after {
   border-color: rgba(255, 183, 47, .2);
 }
+
+
+/* Final UI polish from visual review:
+   - keep only the horizontal wordmark in every footer
+   - remove the slide caption that collided with the controls
+   - move the image controls lower and use unnumbered pagination dots
+*/
+.site-footer .footer-brand > span { display: none !important; }
+.hero-slide .hero-actions { margin-top: 20px; }
+.hero-slider-ui { bottom: 10px; }
+.hero-slider-dots { gap: 10px; }
+.hero-slider-dots button {
+  width: 9px;
+  min-width: 9px;
+  height: 9px;
+  min-height: 9px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 183, 47, .72);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  transition: width .2s ease, background .2s ease, border-color .2s ease;
+}
+.hero-slider-dots button[aria-pressed="true"] {
+  width: 24px;
+  border-color: var(--gold);
+  border-radius: 99px;
+  background: var(--gold);
+}
+@media (max-width: 680px) {
+  .hero-slider-ui { bottom: 10px; }
+  .hero-slider-dots { gap: 9px; }
+}
