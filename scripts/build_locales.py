@@ -189,6 +189,7 @@ def prepare_english_copy(source: str, section: str, page: str, manifest: dict) -
     canonical = DOMAIN + route
     source = set_html_language(source, "en", "ltr")
     source = set_canonical(source, canonical)
+    source = set_meta(source, "name", "robots", "index,follow,max-image-preview:large")
     source = set_meta(source, "property", "og:url", canonical)
     source = set_meta(source, "property", "og:locale", "en_GB")
     source = set_meta(source, "name", "twitter:card", "summary_large_image")
@@ -196,6 +197,7 @@ def prepare_english_copy(source: str, section: str, page: str, manifest: dict) -
         if line not in source:
             source = source.replace("</head>", line + "\n</head>", 1)
     source = rewrite_internal_links(source, section, manifest)
+    source = ensure_json_ld(source, section, canonical, "en", "")
     source = ensure_language_script(source)
     if section == "ejite" and page.endswith("/proceedings/iciteb-2024/"):
         article = {
