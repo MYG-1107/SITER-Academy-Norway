@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
 SITEMAP = ROOT / "sitemap.xml"
+HTML_SITEMAP_ALIAS = ROOT / "sitemap" / "index.html"
 LANGUAGES = ["en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl", "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh"]
 
 
@@ -286,10 +287,18 @@ for scope in ("site", "ejite"):
                 errors.append(f"locale dictionary invalid: {dictionary.relative_to(ROOT)}: {exc}")
 
 # Validate sitemap URL coverage and hreflang targets.
+# The extensionless /sitemap/ route must not serve an HTML page as a search sitemap.
+if HTML_SITEMAP_ALIAS.exists():
+    errors.append("sitemap/: remove the root HTML alias; use /en/sitemap/ for the visitor directory and /sitemap.xml for search engines")
 if not SITEMAP.exists():
     errors.append("sitemap.xml is missing")
 else:
     try:
+        sitemap_source = SITEMAP.read_text(encoding="utf-8")
+        if not sitemap_source.startswith('<?xml version="1.0" encoding="UTF-8"?>'):
+            errors.append("sitemap.xml must begin with the UTF-8 XML declaration")
+        if "<!doctype html" in sitemap_source[:512].lower():
+            errors.append("sitemap.xml must be XML, not an HTML fallback document")
         sitemap_tree = ET.parse(SITEMAP)
         ns = {
             "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -357,10 +366,16 @@ if not ejite_css.exists() or ".locale-switcher" not in ejite_css.read_text(encod
     errors.append("assets/ejite/ejite.css must style the EJITE language selector")
 
 robots = ROOT / "robots.txt"
-if not robots.exists() or "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots.read_text(encoding="utf-8"):
-    errors.append("robots.txt must declare the absolute XML sitemap URL")
-elif "Disallow: /" in robots.read_text(encoding="utf-8"):
-    errors.append("robots.txt must not block the entire site")
+if not robots.exists():
+    errors.append("robots.txt is missing")
+else:
+    robots_content = robots.read_text(encoding="utf-8")
+    if "User-agent: *" not in robots_content or "Allow: /" not in robots_content:
+        errors.append("robots.txt must allow crawling of public pages")
+    if "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots_content:
+        errors.append("robots.txt must declare the absolute XML sitemap URL")
+    if "Disallow: /" in robots_content:
+        errors.append("robots.txt must not block the entire site")
 
 if errors:
     print("Multilingual static-site validation failed:")
