@@ -95,9 +95,12 @@
 
     nav.innerHTML = groups.map((group) => {
       if (group.type === "link") return linkMarkup(group.label, group.href);
-      const expanded = group.links.some(([, href]) => isCurrent(href));
-      return '<details class="nav-dropdown"' + (expanded ? ' open' : '') + '>' +
-        '<summary>' + group.label + '</summary>' +
+      const currentPageInGroup = group.links.some(([, href]) => isCurrent(href));
+      const currentAttribute = currentPageInGroup ? ' aria-current="page"' : "";
+      // Never auto-expand a submenu just because its destination page is active.
+      // The active top-level label is still highlighted for orientation.
+      return '<details class="nav-dropdown">' +
+        '<summary' + currentAttribute + '>' + group.label + '</summary>' +
         '<div class="dropdown-menu">' +
         group.links.map(([label, href]) => linkMarkup(label, href)).join("") +
         '</div></details>';
@@ -120,24 +123,32 @@
         item.open = shouldOpen;
       });
 
-      item.addEventListener("pointerenter", () => {
-        if (window.innerWidth > 900 &&
-            window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          closeOtherDropdowns(item);
-          item.open = true;
-        }
-      });
+      // Click/tap and keyboard users can open the menu through its summary.
+      // Desktop hover is handled by real pointer movement on the nav below.
+    });
 
-      // Do not close while the pointer moves from the label to its own
-      // absolutely positioned menu. Close only after leaving the full item.
-      item.addEventListener("pointerleave", (event) => {
-        const movingInside = event.relatedTarget instanceof Node && item.contains(event.relatedTarget);
-        if (!movingInside &&
-            window.innerWidth > 900 &&
-            window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          item.open = false;
-        }
-      });
+    const supportsDesktopHover = () =>
+      window.innerWidth > 900 &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // pointerenter can fire as soon as a new page is painted under a stationary
+    // cursor. Opening on pointermove instead prevents a dropdown from covering
+    // the destination page after a link navigation.
+    nav.addEventListener("pointermove", (event) => {
+      if (!supportsDesktopHover() || event.pointerType !== "mouse") return;
+      const target = event.target instanceof Element ? event.target : null;
+      const hoveredDropdown = target ? target.closest(".nav-dropdown") : null;
+
+      if (hoveredDropdown && nav.contains(hoveredDropdown)) {
+        closeOtherDropdowns(hoveredDropdown);
+        hoveredDropdown.open = true;
+      } else {
+        closeAllDropdowns();
+      }
+    });
+
+    nav.addEventListener("pointerleave", () => {
+      if (supportsDesktopHover()) closeAllDropdowns();
     });
 
     nav.querySelectorAll("a").forEach((link) => {

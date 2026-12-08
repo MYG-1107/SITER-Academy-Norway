@@ -1070,3 +1070,9 @@ input:focus, select:focus, textarea:focus {
   .hero-slider-ui { bottom: 10px; }
   .hero-slider-dots { gap: 9px; }
 }
+
+
+/* Highlight the active destination group without opening its submenu. */
+.site-nav > .nav-dropdown > summary[aria-current="page"] {
+  color: var(--gold);
+}
