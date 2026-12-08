@@ -19,6 +19,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Playwright mobile-browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test mobile navigation at phone and tablet widths
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/siter-site-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python tests/test_mobile_navigation.py
       - name: Validate JavaScript syntax
         run: |
           node --check assets/js/site.js

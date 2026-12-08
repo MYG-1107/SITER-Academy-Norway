@@ -110,6 +110,7 @@
     menu.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopPropagation();
         closeMenu(true);
       }
     });
