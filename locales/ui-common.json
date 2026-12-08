@@ -1,0 +1,156 @@
+{
+  "en": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "allRights": "All rights reserved.",
+    "translationNote": "This translated overview is provided for convenience. Please consult the complete English page for the full current instructions and policies.",
+    "languageLabel": "Language"
+  },
+  "no": {
+    "skip": "Hopp til hovedinnhold",
+    "menu": "Meny",
+    "allRights": "Alle rettigheter forbeholdes.",
+    "translationNote": "Denne oversatte oversikten er kun ment som hjelp. Se den fullstendige engelske siden for gjeldende instruksjoner og retningslinjer.",
+    "languageLabel": "Språk"
+  },
+  "sv": {
+    "skip": "Hoppa till huvudinnehållet",
+    "menu": "Meny",
+    "allRights": "Alla rättigheter förbehållna.",
+    "translationNote": "Denna översatta översikt är endast avsedd som hjälp. Läs den fullständiga engelska sidan för aktuella instruktioner och policyer.",
+    "languageLabel": "Språk"
+  },
+  "da": {
+    "skip": "Gå til hovedindhold",
+    "menu": "Menu",
+    "allRights": "Alle rettigheder forbeholdes.",
+    "translationNote": "Denne oversatte oversigt er kun vejledende. Se den fulde engelske side for aktuelle instruktioner og politikker.",
+    "languageLabel": "Sprog"
+  },
+  "fi": {
+    "skip": "Siirry pääsisältöön",
+    "menu": "Valikko",
+    "allRights": "Kaikki oikeudet pidätetään.",
+    "translationNote": "Tämä käännetty yhteenveto on tarkoitettu avuksi. Katso täydelliset ajantasaiset ohjeet ja käytännöt englanninkieliseltä sivulta.",
+    "languageLabel": "Kieli"
+  },
+  "de": {
+    "skip": "Zum Hauptinhalt springen",
+    "menu": "Menü",
+    "allRights": "Alle Rechte vorbehalten.",
+    "translationNote": "Diese übersetzte Übersicht dient nur zur Orientierung. Die vollständigen aktuellen Anweisungen und Richtlinien finden Sie auf der englischen Seite.",
+    "languageLabel": "Sprache"
+  },
+  "fr": {
+    "skip": "Aller au contenu principal",
+    "menu": "Menu",
+    "allRights": "Tous droits réservés.",
+    "translationNote": "Ce résumé traduit est fourni à titre indicatif. Consultez la page anglaise complète pour connaître les instructions et politiques en vigueur.",
+    "languageLabel": "Langue"
+  },
+  "es": {
+    "skip": "Saltar al contenido principal",
+    "menu": "Menú",
+    "allRights": "Todos los derechos reservados.",
+    "translationNote": "Este resumen traducido se ofrece como orientación. Consulta la página completa en inglés para conocer las instrucciones y políticas vigentes.",
+    "languageLabel": "Idioma"
+  },
+  "it": {
+    "skip": "Vai al contenuto principale",
+    "menu": "Menu",
+    "allRights": "Tutti i diritti riservati.",
+    "translationNote": "Questa sintesi tradotta è fornita a titolo informativo. Consulta la pagina completa in inglese per le istruzioni e le politiche aggiornate.",
+    "languageLabel": "Lingua"
+  },
+  "pt": {
+    "skip": "Ir para o conteúdo principal",
+    "menu": "Menu",
+    "allRights": "Todos os direitos reservados.",
+    "translationNote": "Este resumo traduzido é fornecido para conveniência. Consulte a página completa em inglês para obter as instruções e políticas atuais.",
+    "languageLabel": "Idioma"
+  },
+  "nl": {
+    "skip": "Ga naar de hoofdinhoud",
+    "menu": "Menu",
+    "allRights": "Alle rechten voorbehouden.",
+    "translationNote": "Dit vertaalde overzicht is bedoeld ter informatie. Raadpleeg de volledige Engelse pagina voor de actuele instructies en beleidsregels.",
+    "languageLabel": "Taal"
+  },
+  "pl": {
+    "skip": "Przejdź do głównej treści",
+    "menu": "Menu",
+    "allRights": "Wszelkie prawa zastrzeżone.",
+    "translationNote": "To przetłumaczone podsumowanie ma charakter pomocniczy. Pełne aktualne instrukcje i zasady znajdują się na stronie angielskiej.",
+    "languageLabel": "Język"
+  },
+  "uk": {
+    "skip": "Перейти до основного вмісту",
+    "menu": "Меню",
+    "allRights": "Усі права захищено.",
+    "translationNote": "Цей перекладений огляд надано для зручності. Повні актуальні інструкції та правила дивіться на англомовній сторінці.",
+    "languageLabel": "Мова"
+  },
+  "el": {
+    "skip": "Μετάβαση στο κύριο περιεχόμενο",
+    "menu": "Μενού",
+    "allRights": "Με την επιφύλαξη παντός δικαιώματος.",
+    "translationNote": "Αυτή η μεταφρασμένη περίληψη παρέχεται για διευκόλυνση. Για τις πλήρεις ισχύουσες οδηγίες και πολιτικές, συμβουλευτείτε την αγγλική σελίδα.",
+    "languageLabel": "Γλώσσα"
+  },
+  "cs": {
+    "skip": "Přejít na hlavní obsah",
+    "menu": "Nabídka",
+    "allRights": "Všechna práva vyhrazena.",
+    "translationNote": "Tento přeložený přehled slouží pouze pro orientaci. Úplné aktuální pokyny a zásady naleznete na anglické stránce.",
+    "languageLabel": "Jazyk"
+  },
+  "ro": {
+    "skip": "Salt la conținutul principal",
+    "menu": "Meniu",
+    "allRights": "Toate drepturile rezervate.",
+    "translationNote": "Acest rezumat tradus este oferit pentru informare. Consultați pagina completă în engleză pentru instrucțiunile și politicile actuale.",
+    "languageLabel": "Limbă"
+  },
+  "hu": {
+    "skip": "Ugrás a fő tartalomra",
+    "menu": "Menü",
+    "allRights": "Minden jog fenntartva.",
+    "translationNote": "Ez a lefordított összefoglaló tájékoztató jellegű. A teljes és aktuális útmutatásokért és szabályzatokért olvassa el az angol oldalt.",
+    "languageLabel": "Nyelv"
+  },
+  "ar": {
+    "skip": "انتقل إلى المحتوى الرئيسي",
+    "menu": "القائمة",
+    "allRights": "جميع الحقوق محفوظة.",
+    "translationNote": "يُقدَّم هذا الملخص المترجم للتسهيل فقط. يُرجى الرجوع إلى الصفحة الإنجليزية الكاملة للاطلاع على التعليمات والسياسات الحالية.",
+    "languageLabel": "اللغة"
+  },
+  "hi": {
+    "skip": "मुख्य सामग्री पर जाएँ",
+    "menu": "मेन्यू",
+    "allRights": "सर्वाधिकार सुरक्षित।",
+    "translationNote": "यह अनूदित सारांश केवल सुविधा के लिए है। पूर्ण और वर्तमान निर्देशों तथा नीतियों के लिए अंग्रेज़ी पृष्ठ देखें।",
+    "languageLabel": "भाषा"
+  },
+  "ja": {
+    "skip": "メインコンテンツへ移動",
+    "menu": "メニュー",
+    "allRights": "無断転載を禁じます。",
+    "translationNote": "この翻訳概要は参考情報です。最新の正式な手順と方針については、英語版の全文をご確認ください。",
+    "languageLabel": "言語"
+  },
+  "ko": {
+    "skip": "본문으로 건너뛰기",
+    "menu": "메뉴",
+    "allRights": "모든 권리 보유.",
+    "translationNote": "이 번역 요약은 편의를 위한 참고 자료입니다. 최신 전체 지침과 정책은 영어 페이지를 확인하세요.",
+    "languageLabel": "언어"
+  },
+  "zh": {
+    "skip": "跳转到主要内容",
+    "menu": "菜单",
+    "allRights": "版权所有。",
+    "translationNote": "此翻译摘要仅供参考。完整且最新的说明和政策请参阅英文页面。",
+    "languageLabel": "语言"
+  }
+}
