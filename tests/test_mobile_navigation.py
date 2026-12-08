@@ -44,7 +44,7 @@ async def test_siter(browser) -> None:
     for viewport in VIEWPORTS:
         page = await browser.new_page(viewport=viewport)
         await page.route("https://**/*", lambda route: route.abort())
-        await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
+        await page.goto(f"{BASE_URL}/en/", wait_until="load")
         toggle = page.locator(".menu-toggle")
         nav = page.locator(".site-nav")
         header = page.locator(".site-header")
@@ -99,7 +99,7 @@ async def test_ejite(browser) -> None:
     for viewport in VIEWPORTS:
         page = await browser.new_page(viewport=viewport)
         await page.route("https://**/*", lambda route: route.abort())
-        await page.goto(f"{BASE_URL}/ejite/", wait_until="domcontentloaded")
+        await page.goto(f"{BASE_URL}/ejite/en/", wait_until="load")
         toggle = page.locator(".ejite-menu-toggle")
         nav = page.locator(".ejite-nav")
         header = page.locator(".ejite-header")
