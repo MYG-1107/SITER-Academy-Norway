@@ -118,12 +118,12 @@ def is_prefixed_canonical_page(relative: str) -> bool:
 errors: list[str] = []
 html_files = sorted(
     file for file in ROOT.rglob("*.html")
-    if not re.fullmatch(r"google[a-f0-9]+\\.html", file.name, re.IGNORECASE)
+    if not re.fullmatch(r"google[a-f0-9]+[.]html", file.name, re.IGNORECASE)
 )
 
 # Google Search Console ownership files are plain-text verification assets, not content pages.
 for verification_file in ROOT.glob("google*.html"):
-    if re.fullmatch(r"google[a-f0-9]+\\.html", verification_file.name, re.IGNORECASE):
+    if re.fullmatch(r"google[a-f0-9]+[.]html", verification_file.name, re.IGNORECASE):
         expected_token = f"google-site-verification: {verification_file.name}"
         if verification_file.read_text(encoding="utf-8").strip() != expected_token:
             errors.append(f"{verification_file.name}: Google site verification token does not match its filename")
