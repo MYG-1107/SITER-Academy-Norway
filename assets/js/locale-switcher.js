@@ -12,7 +12,7 @@
   const relativePath = match
     ? (match[2] ? "/" + match[2].replace(/\/$/, "") + "/" : "/")
     : (isEjite ? (path.slice("/ejite".length) || "/") : path);
-  const storageKey = isEjite ? "siteracademynorge.ejite.language" : "siteracademynorge.language";
+  const storageKey = "siteracademynorge.language";
   const readPreferred = () => {
     try { return localStorage.getItem(storageKey); } catch (_) { return null; }
   };
