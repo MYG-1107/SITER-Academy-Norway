@@ -1,0 +1,37 @@
+# SITER multilingual routes
+
+The repository supports 22 language codes for both the main SITER Academy website and EJITE:
+
+`en, no, sv, da, fi, de, fr, es, it, pt, nl, pl, uk, el, cs, ro, hu, ar, hi, ja, ko, zh`.
+
+## Route model
+
+- Main-site home routes: `/{lang}/`
+- Main-site English detail pages: `/en/{page}/`
+- EJITE home routes: `/ejite/{lang}/`
+- EJITE English detail pages: `/ejite/en/{page}/`
+
+The English page trees preserve the existing full programme, support, journal, policy and submission copy. The non-English dictionaries currently localize the home/section landing experience, metadata, navigation and calls to action. Detailed course, policy, submission and review pages without a reviewed translation deliberately fall back to the selected language's landing page in the language selector. They are not presented as translated content.
+
+## Translation files
+
+- `locales/site/{lang}.json`: main-site copy and metadata.
+- `locales/ejite/{lang}.json`: EJITE copy and metadata.
+- `locales/route-manifest.json`: available routes by language and scope.
+
+Use the English dictionary as the key reference. Preserve the same key names when adding translations. Keep the journal name, legal entity names, programme names and policy details accurate; do not translate a credential or organization name into a different credential or organization.
+
+## Build and validation
+
+Run from the repository root:
+
+```bash
+python scripts/build_locales.py
+python scripts/build_locales.py --check
+python scripts/check_site.py
+node --check assets/js/locale-switcher.js
+```
+
+The generator renders the non-English landing pages, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
+
+Arabic uses `dir="rtl"`; the other supported locales use `dir="ltr"`. The language preference is stored in `localStorage` and shared between the main site and EJITE.
