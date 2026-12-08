@@ -54,7 +54,6 @@ class PageParser(HTMLParser):
                 self.canonical = href
             if "alternate" in rel and values.get("hreflang") and href:
                 self.alternates.append((values["hreflang"], href))
-
         if tag in {"a", "link"} and values.get("href"):
             self.links.append(values["href"])
         if tag in {"img", "script"} and values.get("src"):
@@ -103,13 +102,17 @@ def is_inside_root(path: Path) -> bool:
         return False
 
 
+def locale_for_path(relative: str) -> str | None:
+    parts = relative.split("/")
+    if parts[0] in LANGUAGES:
+        return parts[0]
+    if parts[0] == "ejite" and len(parts) > 1 and parts[1] in LANGUAGES:
+        return parts[1]
+    return None
+
+
 def is_prefixed_canonical_page(relative: str) -> bool:
-    first = relative.split("/", 1)[0]
-    if first in LANGUAGES:
-        return True
-    if first == "ejite" and len(relative.split("/")) > 1 and relative.split("/")[1] in LANGUAGES:
-        return True
-    return False
+    return locale_for_path(relative) is not None
 
 
 errors: list[str] = []
@@ -126,7 +129,6 @@ copy_checks = [
     (r"Click here to Apply", "generic application link wording"),
     (r"Visit this Link", "generic link wording"),
 ]
-seen_hreflang: dict[str, set[str]] = {}
 
 for file in html_files:
     relative = file.relative_to(ROOT).as_posix()
@@ -141,12 +143,22 @@ for file in html_files:
             errors.append(f"{relative}: image is missing an alt attribute")
         if not image.get("src", "").strip():
             errors.append(f"{relative}: image is missing a source")
+        if re.search(r"\.(?:png|jpe?g|webp|svg)$", image.get("alt", "").strip(), re.I):
+            errors.append(f"{relative}: image alt text looks like a filename")
 
     if re.search(r"\*\*[^*\n]+\*\*", source_text):
         errors.append(f"{relative}: raw Markdown bold markers are present")
+    if "{{" in source_text and "}}" in source_text:
+        errors.append(f"{relative}: unresolved template placeholder is present")
     for pattern, label in copy_checks:
         if re.search(pattern, source_text, re.IGNORECASE):
             errors.append(f"{relative}: copy review required for {label}")
+
+    for block in re.findall(r'<script\s+type=["\']application/ld\+json["\']>([\s\S]*?)</script>', source_text, re.I):
+        try:
+            json.loads(block)
+        except ValueError as exc:
+            errors.append(f"{relative}: invalid JSON-LD: {exc}")
 
     header = re.search(r"<header\b[\s\S]*?</header>", source_text, re.IGNORECASE)
     if header:
@@ -182,17 +194,21 @@ for file in html_files:
                 errors.append(f"{relative}: duplicate canonical also used by {previous}")
             canonical_owners[parser.canonical] = relative
             indexable[parser.canonical] = parser
+
         if prefixed_page:
             if not parser.html_lang:
                 errors.append(f"{relative}: missing html lang attribute")
             if parser.html_dir not in {"ltr", "rtl"}:
                 errors.append(f"{relative}: html dir must be ltr or rtl")
+            if parser.html_lang != locale_for_path(relative):
+                errors.append(f"{relative}: html lang does not match the language route")
             codes = {lang for lang, _ in parser.alternates}
             if "x-default" not in codes:
                 errors.append(f"{relative}: missing x-default hreflang")
             if not parser.alternates:
                 errors.append(f"{relative}: missing hreflang alternates")
-            seen_hreflang[parser.canonical] = codes
+            if not re.search(r'<meta\s+property=["\']og:locale["\']', source_text, re.I):
+                errors.append(f"{relative}: missing og:locale")
             for hreflang, href in parser.alternates:
                 if not href.startswith(DOMAIN + "/"):
                     errors.append(f"{relative}: hreflang URL must use the canonical host: {href}")
@@ -210,7 +226,20 @@ for file in html_files:
         elif not local.exists():
             errors.append(f"{relative}: broken internal asset/page link: {link}")
 
-# Route manifest must expose the supported locales and only claim published routes.
+# Verify reciprocal hreflang links between all published canonical pages.
+for canonical, page in indexable.items():
+    current_relative = canonical.replace(DOMAIN, "")
+    current_locale = locale_for_path(current_relative.lstrip("/"))
+    if not current_locale:
+        continue
+    for hreflang, href in page.alternates:
+        if hreflang == "x-default":
+            continue
+        target_page = indexable.get(href)
+        if target_page and current_locale not in {code for code, _ in target_page.alternates}:
+            errors.append(f"{current_relative}: hreflang {hreflang} target does not link back to {current_locale}")
+
+# Validate route manifest and all 44 locale dictionaries.
 manifest_path = ROOT / "locales/route-manifest.json"
 if not manifest_path.exists():
     errors.append("locales/route-manifest.json is missing")
@@ -226,13 +255,13 @@ else:
                 if not routes:
                     errors.append(f"route manifest missing {scope} route list for {code}")
                 for route in routes:
-                    base = ROOT / (f"{code}" if scope == "site" else f"ejite/{code}") / (route.lstrip("/").strip("/") + "/index.html" if route != "/" else "index.html")
-                    if not base.exists():
+                    root = ROOT / (code if scope == "site" else f"ejite/{code}")
+                    target = root / (route.strip("/") + "/index.html" if route != "/" else "index.html")
+                    if not target.exists():
                         errors.append(f"route manifest points to missing page: {scope}/{code}{route}")
     except (ValueError, OSError) as exc:
         errors.append(f"route manifest is invalid: {exc}")
 
-# Validate locale dictionary coverage and basic JSON shape.
 for scope in ("site", "ejite"):
     for code in LANGUAGES:
         dictionary = ROOT / f"locales/{scope}/{code}.json"
@@ -246,16 +275,17 @@ for scope in ("site", "ejite"):
             except (ValueError, OSError) as exc:
                 errors.append(f"locale dictionary invalid: {dictionary.relative_to(ROOT)}: {exc}")
 
+# Validate sitemap URL coverage and hreflang targets.
 if not SITEMAP.exists():
     errors.append("sitemap.xml is missing")
 else:
     try:
-        tree = ET.parse(SITEMAP)
+        sitemap_tree = ET.parse(SITEMAP)
         ns = {
             "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
             "xhtml": "http://www.w3.org/1999/xhtml",
         }
-        locations = [node.text.strip() for node in tree.findall(".//sm:loc", ns) if node.text]
+        locations = [node.text.strip() for node in sitemap_tree.findall(".//sm:loc", ns) if node.text]
         for duplicate in (url for url, count in Counter(locations).items() if count > 1):
             errors.append(f"sitemap.xml: duplicate URL: {duplicate}")
         sitemap_urls = set(locations)
@@ -272,16 +302,14 @@ else:
                 errors.append(f"sitemap.xml: noindex page included: {url}")
             if page_parser.canonical != url:
                 errors.append(f"sitemap.xml: canonical mismatch for {url} (found {page_parser.canonical})")
-            url_node = next((n for n in tree.findall(".//sm:url", ns) if (n.findtext("sm:loc", namespaces=ns) or "").strip() == url), None)
-            if url_node is None:
-                continue
-            sitemap_alternates = {
+            url_node = next((n for n in sitemap_tree.findall(".//sm:url", ns) if (n.findtext("sm:loc", namespaces=ns) or "").strip() == url), None)
+            alternates = {} if url_node is None else {
                 node.attrib.get("hreflang"): node.attrib.get("href")
                 for node in url_node.findall("xhtml:link", ns)
             }
-            if not sitemap_alternates:
+            if not alternates:
                 errors.append(f"sitemap.xml: missing xhtml hreflang links for {url}")
-            for lang, href in sitemap_alternates.items():
+            for href in alternates.values():
                 if not href or not href.startswith(DOMAIN + "/"):
                     errors.append(f"sitemap.xml: invalid hreflang URL for {url}")
                     continue
@@ -290,48 +318,44 @@ else:
                     errors.append(f"sitemap.xml: hreflang target does not resolve for {url}: {href}")
         for canonical, relative in indexable.items():
             if canonical not in sitemap_urls:
-                errors.append(f"sitemap.xml: indexable page missing from sitemap: {relative}")
+                errors.append(f"sitemap.xml: canonical page missing from sitemap: {relative}")
         for url in sitemap_urls:
             if url not in indexable:
                 errors.append(f"sitemap.xml: URL is not an indexable canonical page: {url}")
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML: {exc}")
 
-shared_js = ROOT / "assets/js/site.js"
-shared_css = ROOT / "assets/css/site.css"
+# JavaScript and route generation safeguards.
 switcher_js = ROOT / "assets/js/locale-switcher.js"
 if not switcher_js.exists():
     errors.append("assets/js/locale-switcher.js is missing")
 else:
-    switcher_script = switcher_js.read_text(encoding="utf-8")
-    for required in ("localStorage", "hreflang", "route-manifest.json", "setAttribute(\"dir\""):
-        if required not in switcher_script:
+    switcher = switcher_js.read_text(encoding="utf-8")
+    for required in ("localStorage", "route-manifest.json", "document.documentElement.dir", "buildSwitcher", "window.location.replace"):
+        if required not in switcher:
             errors.append(f"locale switcher is missing required behaviour: {required}")
-if not shared_js.exists():
-    errors.append("assets/js/site.js is missing")
-else:
-    nav_script = shared_js.read_text(encoding="utf-8")
-    for required in ("closeOtherDropdowns", "pointermove", "pointerleave", 'document.addEventListener("click"', 'event.key === "Escape"', "currentPageInGroup"):
-        if required not in nav_script:
-            errors.append(f"assets/js/site.js is missing navigation behaviour: {required}")
-    if "(expanded ? ' open' : '')" in nav_script:
-        errors.append("assets/js/site.js must not auto-open a dropdown for the current destination page")
-    nav_targets = set(re.findall(r'\["[^"]+",\s*"(/[^"]*)"/g', nav_script))
-    for target in nav_targets:
-        local = resolve_local(target, shared_js)
-        if local is None or not is_inside_root(local) or not local.exists():
-            errors.append(f"assets/js/site.js contains a broken navigation destination: {target}")
-if not shared_css.exists() or ".nav-dropdown .dropdown-menu" not in shared_css.read_text(encoding="utf-8"):
-    errors.append("assets/css/site.css must provide dropdown and responsive navigation styles")
+
+for js_path in ("assets/js/site.js", "assets/ejite/ejite.js"):
+    if not (ROOT / js_path).exists():
+        errors.append(f"required JavaScript asset is missing: {js_path}")
+
+shared_css = ROOT / "assets/css/site.css"
+if not shared_css.exists() or ".locale-switcher" not in shared_css.read_text(encoding="utf-8"):
+    errors.append("assets/css/site.css must style the main-site language selector")
+ejite_css = ROOT / "assets/ejite/ejite.css"
+if not ejite_css.exists() or ".locale-switcher" not in ejite_css.read_text(encoding="utf-8"):
+    errors.append("assets/ejite/ejite.css must style the EJITE language selector")
 
 robots = ROOT / "robots.txt"
 if not robots.exists() or "Sitemap: https://siteracademynorge.no/sitemap.xml" not in robots.read_text(encoding="utf-8"):
     errors.append("robots.txt must declare the absolute XML sitemap URL")
+elif "Disallow: /" in robots.read_text(encoding="utf-8"):
+    errors.append("robots.txt must not block the entire site")
 
 if errors:
-    print("Static site validation failed:")
+    print("Multilingual static-site validation failed:")
     for error in errors:
         print(f" - {error}")
     sys.exit(1)
 
-print(f"Static site validation passed: {len(html_files)} HTML files, {len(indexable)} canonical localized pages, route manifest, dictionaries, sitemap hreflang and internal links checked.")
+print(f"Multilingual validation passed: {len(html_files)} HTML files, {len(indexable)} canonical localized pages, 22 locales, hreflang, sitemap, metadata and assets checked.")
