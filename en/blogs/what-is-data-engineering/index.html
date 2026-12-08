@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Data Engineering? ETL, ELT &amp; Data Pipelines | SITER</title>
+  <meta name="description" content="Learn what data engineering is, how data pipelines work, ETL vs ELT, batch and streaming, data lakes, warehouses, quality and governance.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#10243a">
+  <link rel="canonical" href="https://siteracademynorge.no/en/blogs/what-is-data-engineering/">
+  <link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-data-engineering/">
+  <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-data-engineering/">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SITER Academy Norway">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="What Is Data Engineering? A Practical Guide to ETL, ELT, Pipelines and Data Platforms">
+  <meta property="og:description" content="Learn what data engineering is, how data pipelines work, ETL vs ELT, batch and streaming, data lakes, warehouses, quality and governance.">
+  <meta property="og:url" content="https://siteracademynorge.no/en/blogs/what-is-data-engineering/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:image:alt" content="Data analytics dashboard with charts displayed on a computer screen">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:section" content="Data · Engineering">
+  <meta property="article:tag" content="what is data engineering">
+  <meta property="article:tag" content="data engineering explained">
+  <meta property="article:tag" content="ETL vs ELT">
+  <meta property="article:tag" content="data pipelines">
+  <meta property="article:tag" content="data warehouse vs data lake">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is Data Engineering? A Practical Guide to ETL, ELT, Pipelines and Data Platforms">
+  <meta name="twitter:description" content="Learn what data engineering is, how data pipelines work, ETL vs ELT, batch and streaming, data lakes, warehouses, quality and governance.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82">
+  <meta name="twitter:image:alt" content="Data analytics dashboard with charts displayed on a computer screen">
+  <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://siteracademynorge.no/en/blogs/what-is-data-engineering/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://siteracademynorge.no/en/blogs/what-is-data-engineering/"},"headline":"What Is Data Engineering? A Practical Guide to ETL, ELT, Pipelines and Data Platforms","description":"Learn what data engineering is, how data pipelines work, ETL vs ELT, batch and streaming, data lakes, warehouses, quality and governance.","image":["https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82"],"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"SITER Academy Norway Editorial Team","url":"https://siteracademynorge.no/en/"},"publisher":{"@type":"Organization","name":"SITER Academy Norway","url":"https://siteracademynorge.no/en/","logo":{"@type":"ImageObject","url":"https://siteracademynorge.no/SITER%20Academy%20Norway.png"}},"articleSection":"Data · Engineering","keywords":["what is data engineering","data engineering explained","ETL vs ELT","data pipelines","data warehouse vs data lake"],"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://siteracademynorge.no/en/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://siteracademynorge.no/en/blogs/"},{"@type":"ListItem","position":3,"name":"What Is Data Engineering? A Practical Guide to ETL, ELT, Pipelines and Data Platforms","item":"https://siteracademynorge.no/en/blogs/what-is-data-engineering/"}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/en/" aria-label="SITER Academy Norway home">
+      <img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo">
+      <span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span>
+    </a>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="/en/about/">About</a><a href="/en/courses/">Courses</a><a href="/en/research/">Research</a><a href="/en/insights/">Insights</a><a href="/en/blogs/" aria-current="page">Blogs</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="/en/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="container blog-hero-inner">
+      <div class="blog-hero-copy">
+        <div class="breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/blogs/">Blogs</a> <span aria-hidden="true">/</span> Data · Engineering</div>
+        <span class="blog-meta-chip">Data · Engineering</span>
+        <h1>What Is Data Engineering? A Practical Guide to ETL, ELT, Pipelines and Data Platforms</h1>
+        <p class="blog-deck">Dashboards, analytics and machine-learning models depend on data that arrives in the right format, at the right time and with known quality. Data engineering builds the systems that make this possible.</p>
+        <div class="blog-byline"><span>By SITER Academy Norway Editorial Team</span><span>Updated 8 December 2026</span><span>8–10 minute read</span></div>
+      </div>
+      <figure class="blog-hero-image">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82" alt="Data analytics dashboard with charts displayed on a computer screen" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative technology photograph served through the Unsplash image CDN.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container blog-article-layout">
+    <aside class="blog-toc" aria-label="Article contents"><h2>In this article</h2><ol><li><a href="#definition">What is data engineering?</a></li>
+<li><a href="#pipeline">What is a data pipeline?</a></li>
+<li><a href="#etl-elt">ETL vs ELT: what is the difference?</a></li>
+<li><a href="#storage">Data lake, data warehouse and lakehouse</a></li>
+<li><a href="#batch-stream">Batch processing vs streaming data</a></li>
+<li><a href="#quality">Data quality, security and governance</a></li>
+<li><a href="#skills">Skills and tools for data engineers</a></li></ol></aside>
+    <article class="blog-content">
+      <p>Dashboards, analytics and machine-learning models depend on data that arrives in the right format, at the right time and with known quality. Data engineering builds the systems that make this possible.</p>
+      <h2 id="definition">1. What is data engineering?</h2>
+<p><strong>Data engineering</strong> is the discipline of designing, building and maintaining systems that collect, store, transform and deliver data for analytics, reporting, applications and machine learning. A data engineer works with data sources, pipelines, storage platforms, access controls, quality checks and operational monitoring.</p><p>The goal is not simply to move files. It is to make data dependable and usable. A sales dashboard is only as trustworthy as the data definitions, transformations and refresh process behind it.</p>
+<h2 id="pipeline">2. What is a data pipeline?</h2>
+<p>A <strong>data pipeline</strong> is a sequence of steps that moves data from one or more sources to a destination. Sources may include application databases, APIs, transaction systems, event streams, spreadsheets, sensors and external providers.</p><ol><li><strong>Ingest:</strong> connect to sources and collect new or changed records.</li><li><strong>Store:</strong> retain raw or staged data in an appropriate location.</li><li><strong>Transform:</strong> validate, clean, standardise, join and calculate useful fields.</li><li><strong>Publish:</strong> make curated data available to dashboards, analysts, applications and models.</li><li><strong>Observe:</strong> monitor freshness, failures, volume, quality and cost.</li></ol>
+<h2 id="etl-elt">3. ETL vs ELT: what is the difference?</h2>
+<div class="blog-table-wrap"><table class="blog-table"><thead><tr><th>Approach</th><th>Order</th><th>Typical design</th></tr></thead><tbody><tr><td>ETL</td><td>Extract → Transform → Load</td><td>Clean or reshape data before writing it to the target system.</td></tr><tr><td>ELT</td><td>Extract → Load → Transform</td><td>Load source data into the destination first, then transform it using the target platform.</td></tr></tbody></table></div><p>ETL can be useful where data must be transformed or sensitive fields removed before landing in a target environment. ELT can suit cloud platforms that provide scalable processing close to the stored data. Neither is always best; decisions depend on security, latency, cost, governance and system capabilities.</p>
+<h2 id="storage">4. Data lake, data warehouse and lakehouse</h2>
+<p>A <strong>data warehouse</strong> is designed to provide structured, organised data for analytics and reporting. A <strong>data lake</strong> stores data in a range of formats and can retain raw information before its final use is known. A <strong>lakehouse</strong> is an architectural approach that aims to combine aspects of data lakes and warehouses, such as flexible storage with table management and analytical processing.</p><p>These terms describe common patterns, not guarantees about a product. Evaluate data formats, governance, performance, transactions, access control and portability before choosing a platform.</p>
+<h2 id="batch-stream">5. Batch processing vs streaming data</h2>
+<p><strong>Batch processing</strong> handles data in scheduled groups, such as importing sales records each night. It can be efficient where a delay of minutes or hours is acceptable. <strong>Streaming</strong> processes events continuously or in small intervals, which can support alerting, operational dashboards and fraud detection that require lower latency.</p><p>Streaming is not automatically better. Continuous systems can be harder to operate and may cost more. First define how fresh the information must be and what should happen when a source is delayed or unavailable.</p>
+<h2 id="quality">6. Data quality, security and governance</h2>
+<p>Reliable pipelines need checks for completeness, validity, uniqueness, consistency and freshness. They should handle late or duplicated events, failed jobs, schema changes and source outages. Logging and alerting help teams identify failures before downstream users rely on incomplete information.</p><p>Security should be designed into the pipeline: protect data in transit and at rest, restrict permissions, manage secrets safely, classify sensitive fields, retain only what is needed and maintain audit records. Document the meaning, owner, lineage and permitted use of important datasets.</p>
+<h2 id="skills">7. Skills and tools for data engineers</h2>
+<p>Foundational skills include SQL, Python or another programming language, data modelling, databases, file formats, APIs, Linux basics, version control and cloud concepts. More advanced work may include distributed processing, orchestration, streaming, infrastructure as code, data observability and platform security.</p><p>A useful portfolio project might ingest public data, validate it, transform it into analytics-ready tables and publish a dashboard. Include a clear architecture diagram, reproducible setup, tests, documentation and an explanation of data limitations.</p>
+      <h2 id="faqs">Frequently asked questions</h2>
+      <div class="blog-faq"><details open><summary>Is data engineering the same as data analysis?</summary><p>No. Data engineering focuses on building and operating data systems and pipelines. Data analysis focuses on investigating data and communicating findings. The roles collaborate closely.</p></details>
+<details><summary>What is ETL in simple terms?</summary><p>ETL means Extract, Transform, Load: collect data, prepare it into a useful format, and load it into a target system.</p></details>
+<details><summary>What is the difference between ETL and ELT?</summary><p>ETL transforms data before loading it to the destination. ELT loads it first and transforms it inside the destination platform.</p></details>
+<details><summary>Do data engineers need to know SQL?</summary><p>SQL is one of the most useful foundational skills because many data platforms use it to query, transform and validate structured data.</p></details>
+<details><summary>Do all data pipelines need real-time streaming?</summary><p>No. Batch processing is appropriate for many reporting and business workflows. Use streaming when the business need justifies lower latency and added operational complexity.</p></details></div>
+      <section class="blog-sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Further reading and references</h2>
+        <p>Use these primary and technical resources to explore the subject in more depth. Product capabilities and professional requirements can change, so check current documentation when applying the material.</p>
+        <ul><li><a href="https://learn.microsoft.com/en-us/training/career-paths/data-engineer" target="_blank" rel="noopener noreferrer">Microsoft Learn: Training for Data Engineers</a></li>
+<li><a href="https://aws.amazon.com/what-is/etl-pipeline/" target="_blank" rel="noopener noreferrer">AWS: What is an ETL Pipeline?</a></li>
+<li><a href="https://aws.amazon.com/what-is/etl/" target="_blank" rel="noopener noreferrer">AWS: What is ETL?</a></li>
+<li><a href="https://www.databricks.com/blog/what-is-data-engineering" target="_blank" rel="noopener noreferrer">Databricks: What is Data Engineering?</a></li></ul>
+      </section>
+      <p class="blog-disclaimer"><strong>Editorial note:</strong> This article is an educational overview, not professional, legal, security or financial advice. Technical choices should be evaluated against your own requirements, risks and operating environment.</p>
+      <div class="blog-related"><h2>Related reading</h2><p><a href="/en/blogs/data-analytics-vs-data-science-vs-data-engineering/">Data Analytics vs Data Science vs Data Engineering: Roles, Skills and Differences</a> · <a href="/en/blogs/what-is-machine-learning/">What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples</a></p><p>Browse all articles in the <a href="/en/blogs/">SITER Academy Blogs directory</a>.</p></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand footer-brand" href="/en/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy <span>Norway</span></span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a><p class="footer-about">Professional technology learning, applied projects, learner support, research and academic collaboration.</p></div>
+      <div><h2 class="footer-title">Programmes</h2><div class="footer-links"><a href="/en/courses/">All programmes</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a><a href="/en/full-stack-development/">Full Stack Development</a></div></div>
+      <div><h2 class="footer-title">Learning support</h2><div class="footer-links"><a href="/en/training-labs/">Training Labs</a><a href="/en/career-guidance/">Career Guidance</a><a href="/en/admissions/">Admissions</a></div></div>
+      <div><h2 class="footer-title">Community & research</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/en/conferences/">Conferences & Events</a><a href="/ejite/en/">EJITE Journal</a></div></div>
+      <div><h2 class="footer-title">Information</h2><div class="footer-links"><a href="/en/insights/">Insights & Resources</a><a href="/en/blogs/">Blogs</a><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/sitemap/">HTML Sitemap</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> SITER Academy Norway. All rights reserved.</span><span>Educational content is for general learning and awareness.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

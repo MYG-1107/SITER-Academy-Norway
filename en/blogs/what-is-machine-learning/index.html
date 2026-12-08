@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Machine Learning? Types, Workflow &amp; Examples | SITER</title>
+  <meta name="description" content="Understand machine learning, supervised, unsupervised and reinforcement learning, model training, evaluation, overfitting and practical applications.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#10243a">
+  <link rel="canonical" href="https://siteracademynorge.no/en/blogs/what-is-machine-learning/">
+  <link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-machine-learning/">
+  <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-machine-learning/">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SITER Academy Norway">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples">
+  <meta property="og:description" content="Understand machine learning, supervised, unsupervised and reinforcement learning, model training, evaluation, overfitting and practical applications.">
+  <meta property="og:url" content="https://siteracademynorge.no/en/blogs/what-is-machine-learning/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:image:alt" content="Software developer writing code on a laptop screen">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:section" content="Artificial Intelligence · Machine learning">
+  <meta property="article:tag" content="what is machine learning">
+  <meta property="article:tag" content="machine learning types">
+  <meta property="article:tag" content="supervised and unsupervised learning">
+  <meta property="article:tag" content="machine learning workflow">
+  <meta property="article:tag" content="machine learning examples">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples">
+  <meta name="twitter:description" content="Understand machine learning, supervised, unsupervised and reinforcement learning, model training, evaluation, overfitting and practical applications.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82">
+  <meta name="twitter:image:alt" content="Software developer writing code on a laptop screen">
+  <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://siteracademynorge.no/en/blogs/what-is-machine-learning/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://siteracademynorge.no/en/blogs/what-is-machine-learning/"},"headline":"What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples","description":"Understand machine learning, supervised, unsupervised and reinforcement learning, model training, evaluation, overfitting and practical applications.","image":["https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82"],"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"SITER Academy Norway Editorial Team","url":"https://siteracademynorge.no/en/"},"publisher":{"@type":"Organization","name":"SITER Academy Norway","url":"https://siteracademynorge.no/en/","logo":{"@type":"ImageObject","url":"https://siteracademynorge.no/SITER%20Academy%20Norway.png"}},"articleSection":"Artificial Intelligence · Machine learning","keywords":["what is machine learning","machine learning types","supervised and unsupervised learning","machine learning workflow","machine learning examples"],"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://siteracademynorge.no/en/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://siteracademynorge.no/en/blogs/"},{"@type":"ListItem","position":3,"name":"What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples","item":"https://siteracademynorge.no/en/blogs/what-is-machine-learning/"}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/en/" aria-label="SITER Academy Norway home">
+      <img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo">
+      <span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span>
+    </a>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="/en/about/">About</a><a href="/en/courses/">Courses</a><a href="/en/research/">Research</a><a href="/en/insights/">Insights</a><a href="/en/blogs/" aria-current="page">Blogs</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="/en/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="container blog-hero-inner">
+      <div class="blog-hero-copy">
+        <div class="breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/blogs/">Blogs</a> <span aria-hidden="true">/</span> Artificial Intelligence · Machine learning</div>
+        <span class="blog-meta-chip">Artificial Intelligence · Machine learning</span>
+        <h1>What Is Machine Learning? A Beginner’s Guide to Types, Training and Real-World Examples</h1>
+        <p class="blog-deck">Machine learning helps software identify patterns in data and use them to make predictions or generate outputs. It is a central part of modern AI, but a useful model is not created simply by choosing an algorithm: data quality, evaluation and monitoring matter just as much.</p>
+        <div class="blog-byline"><span>By SITER Academy Norway Editorial Team</span><span>Updated 8 December 2026</span><span>8–10 minute read</span></div>
+      </div>
+      <figure class="blog-hero-image">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82" alt="Software developer writing code on a laptop screen" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative technology photograph served through the Unsplash image CDN.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container blog-article-layout">
+    <aside class="blog-toc" aria-label="Article contents"><h2>In this article</h2><ol><li><a href="#definition">What is machine learning?</a></li>
+<li><a href="#types">What are the main types of machine learning?</a></li>
+<li><a href="#workflow">How does a machine-learning project work?</a></li>
+<li><a href="#evaluation">How do you evaluate a machine-learning model?</a></li>
+<li><a href="#overfitting">What are overfitting, underfitting and data leakage?</a></li>
+<li><a href="#examples">Where is machine learning used?</a></li></ol></aside>
+    <article class="blog-content">
+      <p>Machine learning helps software identify patterns in data and use them to make predictions or generate outputs. It is a central part of modern AI, but a useful model is not created simply by choosing an algorithm: data quality, evaluation and monitoring matter just as much.</p>
+      <h2 id="definition">1. What is machine learning?</h2>
+<p><strong>Machine learning (ML)</strong> is a way to train software models to learn patterns from data and use those patterns to make predictions, decisions or generated outputs. Instead of writing a separate rule for every possible example, developers define a learning process and provide data from which the model estimates useful relationships.</p><p>For example, an email filter can learn patterns associated with spam. A forecasting model can estimate future demand from historical sales. A vision model can classify images based on labelled training examples.</p>
+<h2 id="types">2. What are the main types of machine learning?</h2>
+<h3>Supervised learning</h3><p>Supervised learning uses examples that include a target label or value. <strong>Classification</strong> predicts a category, such as whether a transaction is potentially fraudulent. <strong>Regression</strong> predicts a numerical value, such as delivery time or energy consumption.</p><h3>Unsupervised learning</h3><p>Unsupervised learning looks for structure in data without a supplied target label. Clustering can group similar customer records; dimensionality-reduction methods can represent complex data with fewer variables. Results still require interpretation and validation.</p><h3>Reinforcement learning</h3><p>Reinforcement learning trains an agent to choose actions within an environment using feedback, often represented as rewards or penalties. It is used in areas such as control, simulation and sequential decision-making.</p><h3>Generative machine learning</h3><p>Generative models learn data patterns so they can produce new content. Modern text, image and audio generation commonly rely on deep-learning architectures. Generative AI is often discussed alongside ML learning types, but it describes a capability and family of applications rather than a one-to-one replacement for the classic supervised/unsupervised/reinforcement categories.</p>
+<h2 id="workflow">3. How does a machine-learning project work?</h2>
+<ol><li><strong>Define the task:</strong> specify the prediction or output, how it will be used and what success means.</li><li><strong>Collect and understand data:</strong> inspect where records came from, their permissions, coverage, quality and representativeness.</li><li><strong>Prepare data:</strong> handle missing values, encode categories, scale features where appropriate and prevent leakage.</li><li><strong>Split the dataset:</strong> create training, validation and test data using a method suited to the problem and time structure.</li><li><strong>Train a baseline:</strong> start with a simple model before trying more complex methods.</li><li><strong>Evaluate:</strong> select metrics that reflect the real costs of errors.</li><li><strong>Deploy and monitor:</strong> track quality, latency, data changes, fairness and operational behaviour.</li></ol>
+<h2 id="evaluation">4. How do you evaluate a machine-learning model?</h2>
+<p>For classification, useful measures include accuracy, precision, recall, F1 score and area under the ROC curve. Accuracy can be misleading when one class is rare. Precision asks how many predicted positives were correct; recall asks how many actual positives were found. The right balance depends on the consequences of false positives and false negatives.</p><p>For regression, common metrics include mean absolute error (MAE), mean squared error (MSE) and root mean squared error (RMSE). Compare model performance with a simple baseline and inspect results across meaningful subgroups, not only one overall score.</p>
+<h2 id="overfitting">5. What are overfitting, underfitting and data leakage?</h2>
+<p><strong>Overfitting</strong> happens when a model learns details or noise in the training data that do not generalise. It may perform well on training examples but poorly on new data. <strong>Underfitting</strong> occurs when the model is too limited or insufficiently trained to capture the useful relationships.</p><p><strong>Data leakage</strong> occurs when training or evaluation uses information that would not legitimately be available at prediction time. Leakage can produce unrealistically strong test results. Keep preprocessing and feature selection within the training process, respect time order where needed, and ensure the test set remains independent.</p>
+<h2 id="examples">6. Where is machine learning used?</h2>
+<ul><li>Fraud and anomaly detection in payments and networks.</li><li>Product and content recommendations.</li><li>Demand forecasting and inventory planning.</li><li>Predictive maintenance for equipment.</li><li>Speech recognition and language translation.</li><li>Image classification and object detection.</li><li>Risk scoring and document classification.</li></ul><p>These are examples, not proof that every use case should use ML. A clear rule, database query or conventional statistical method can be simpler, cheaper and easier to explain when it solves the problem well.</p>
+      <h2 id="faqs">Frequently asked questions</h2>
+      <div class="blog-faq"><details open><summary>Do I need Python to learn machine learning?</summary><p>Python is widely used and useful, but the core concepts can be learned with diagrams, spreadsheets and interactive lessons. Programming becomes important when building and evaluating real models.</p></details>
+<details><summary>What is the difference between AI and machine learning?</summary><p>AI is the broader field. Machine learning is a family of methods within AI that learn patterns from data.</p></details>
+<details><summary>Is deep learning the same as machine learning?</summary><p>Deep learning is a subset of machine learning based on multi-layer neural networks.</p></details>
+<details><summary>How much data is needed for machine learning?</summary><p>There is no universal number. The amount and quality depend on the task, data variation, model complexity and acceptable error. Some problems can be solved with modest datasets; others need very large and diverse data.</p></details>
+<details><summary>Can a model be accurate but still unfair?</summary><p>Yes. A strong overall score can hide poor performance for particular groups or contexts. Evaluate subgroup outcomes, data coverage and the impact of errors.</p></details></div>
+      <section class="blog-sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Further reading and references</h2>
+        <p>Use these primary and technical resources to explore the subject in more depth. Product capabilities and professional requirements can change, so check current documentation when applying the material.</p>
+        <ul><li><a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml" target="_blank" rel="noopener noreferrer">Google for Developers: What is Machine Learning?</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/" target="_blank" rel="noopener noreferrer">Google: Machine Learning Crash Course</a></li>
+<li><a href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener noreferrer">IBM: What is Machine Learning?</a></li></ul>
+      </section>
+      <p class="blog-disclaimer"><strong>Editorial note:</strong> This article is an educational overview, not professional, legal, security or financial advice. Technical choices should be evaluated against your own requirements, risks and operating environment.</p>
+      <div class="blog-related"><h2>Related reading</h2><p><a href="/en/blogs/what-is-artificial-intelligence/">What Is Artificial Intelligence (AI)? Types, Real-World Uses, Benefits and Risks</a> · <a href="/en/blogs/what-is-deep-learning/">What Is Deep Learning? Neural Networks, CNNs, RNNs and Transformers Explained</a></p><p>Browse all articles in the <a href="/en/blogs/">SITER Academy Blogs directory</a>.</p></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand footer-brand" href="/en/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy <span>Norway</span></span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a><p class="footer-about">Professional technology learning, applied projects, learner support, research and academic collaboration.</p></div>
+      <div><h2 class="footer-title">Programmes</h2><div class="footer-links"><a href="/en/courses/">All programmes</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a><a href="/en/full-stack-development/">Full Stack Development</a></div></div>
+      <div><h2 class="footer-title">Learning support</h2><div class="footer-links"><a href="/en/training-labs/">Training Labs</a><a href="/en/career-guidance/">Career Guidance</a><a href="/en/admissions/">Admissions</a></div></div>
+      <div><h2 class="footer-title">Community & research</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/en/conferences/">Conferences & Events</a><a href="/ejite/en/">EJITE Journal</a></div></div>
+      <div><h2 class="footer-title">Information</h2><div class="footer-links"><a href="/en/insights/">Insights & Resources</a><a href="/en/blogs/">Blogs</a><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/sitemap/">HTML Sitemap</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> SITER Academy Norway. All rights reserved.</span><span>Educational content is for general learning and awareness.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

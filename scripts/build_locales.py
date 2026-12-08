@@ -406,20 +406,57 @@ def build_sitemap(manifest: dict) -> str:
     site_root_alts.append(("x-default", "/en/"))
     for lang in LANGUAGES:
         add(f"/{lang}/", site_root_alts)
+    blog_images = {
+        "/blogs/what-is-nipah-virus/": (
+            "https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80",
+            "Fruit bat, a natural host of Nipah virus",
+        ),
+        "/blogs/how-computers-work/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer circuit board and electronic components",
+        ),
+        "/blogs/it-vs-computer-science-vs-software-engineering/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Person working at a laptop in a technology workspace",
+        ),
+        "/blogs/cybersecurity-for-beginners/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital security concept with a glowing lock",
+        ),
+        "/blogs/what-is-artificial-intelligence/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence digital network",
+        ),
+        "/blogs/what-is-machine-learning/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Software developer writing code on a laptop",
+        ),
+        "/blogs/what-is-deep-learning/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/blogs/what-is-natural-language-processing/": (
+            "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Notebook and laptop used for writing and language work",
+        ),
+        "/blogs/what-is-data-engineering/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/blogs/data-analytics-vs-data-science-vs-data-engineering/": (
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer screen showing an analytics dashboard",
+        ),
+        "/blogs/generative-ai-and-large-language-models/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence and digital technology illustration",
+        ),
+    }
     for route in manifest["site"]["en"]:
         if route != "/":
             path = "/en" + route
-            if route == "/blogs/what-is-nipah-virus/":
-                add(
-                    path,
-                    [("en", path), ("x-default", path)],
-                    image=(
-                        "https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80",
-                        "Fruit bat, a natural host of Nipah virus",
-                    ),
-                )
-            else:
-                add(path, [("en", path), ("x-default", path)])
+            image = blog_images.get(route)
+            add(path, [("en", path), ("x-default", path)], image=image)
 
     ejite_root_alts = [(lang, f"/ejite/{lang}/") for lang in LANGUAGES]
     ejite_root_alts.append(("x-default", "/ejite/en/"))

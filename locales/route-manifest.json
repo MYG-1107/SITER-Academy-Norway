@@ -238,7 +238,17 @@
       "/accessibility/",
       "/sitemap/",
       "/blogs/",
-      "/blogs/what-is-nipah-virus/"
+      "/blogs/what-is-nipah-virus/",
+      "/blogs/how-computers-work/",
+      "/blogs/it-vs-computer-science-vs-software-engineering/",
+      "/blogs/cybersecurity-for-beginners/",
+      "/blogs/what-is-artificial-intelligence/",
+      "/blogs/what-is-machine-learning/",
+      "/blogs/what-is-deep-learning/",
+      "/blogs/what-is-natural-language-processing/",
+      "/blogs/what-is-data-engineering/",
+      "/blogs/data-analytics-vs-data-science-vs-data-engineering/",
+      "/blogs/generative-ai-and-large-language-models/"
     ],
     "no": [
       "/"

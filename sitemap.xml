@@ -1721,4 +1721,104 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-nipah-virus/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-nipah-virus/" />
   </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/how-computers-work/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>How Does a Computer Work? CPU, RAM, Storage and Operating Systems</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/how-computers-work/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/how-computers-work/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/it-vs-computer-science-vs-software-engineering/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>IT vs Computer Science vs Software Engineering</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/it-vs-computer-science-vs-software-engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/it-vs-computer-science-vs-software-engineering/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/cybersecurity-for-beginners/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>Cybersecurity for Beginners: Threats, Skills and Safety</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cybersecurity-for-beginners/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cybersecurity-for-beginners/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-artificial-intelligence/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>What Is Artificial Intelligence? Types, Uses and Risks</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-artificial-intelligence/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-artificial-intelligence/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-machine-learning/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>What Is Machine Learning? Types and Training</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-machine-learning/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-deep-learning/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>What Is Deep Learning? Neural Networks and Architectures</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-deep-learning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-deep-learning/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-natural-language-processing/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>What Is Natural Language Processing? NLP Explained</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-natural-language-processing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-natural-language-processing/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/what-is-data-engineering/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>What Is Data Engineering? ETL and Data Pipelines</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/what-is-data-engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/what-is-data-engineering/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/data-analytics-vs-data-science-vs-data-engineering/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>Data Analytics vs Data Science vs Data Engineering</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/data-analytics-vs-data-science-vs-data-engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/data-analytics-vs-data-science-vs-data-engineering/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82</image:loc>
+      <image:title>Generative AI and Large Language Models Explained</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/" />
+  </url>
 </urlset>
