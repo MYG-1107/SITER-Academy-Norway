@@ -1,6 +1,25 @@
 (() => {
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".site-nav");
+  const titleIcon = "/SITER%20Academy%20Norway%20-Title%20logo.png";
+
+  // The square title mark is the browser/tab icon. The horizontal
+  // SITER wordmark remains the logo used inside the site header/footer.
+  const installTitleIcon = () => {
+    document.querySelectorAll(
+      'link[rel~="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]'
+    ).forEach((link) => link.remove());
+
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/png";
+    favicon.href = titleIcon;
+    document.head.appendChild(favicon);
+
+    const touchIcon = document.createElement("link");
+    touchIcon.rel = "apple-touch-icon";
+    touchIcon.href = titleIcon;
+    document.head.appendChild(touchIcon);
+  };
+  installTitleIcon();
 
   const currentPath = window.location.pathname
     .replace(/index\.html$/, "")
@@ -10,8 +29,11 @@
     ? currentPath === "/"
     : currentPath === href || currentPath.startsWith(href);
 
-  // Navigation labels follow the new SITER Academy structure while all
-  // existing programme, service, event and article URLs remain unchanged.
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-nav");
+
+  // Existing destinations are retained; these labels match the refreshed
+  // site navigation requested for SITER Academy Norway.
   const groups = [
     { type: "link", label: "Home", href: "/" },
     { type: "menu", label: "Programs", links: [
@@ -105,8 +127,13 @@
           item.open = true;
         }
       });
-      item.addEventListener("pointerleave", () => {
-        if (window.innerWidth > 900 &&
+
+      // Do not close while the pointer moves from the label to its own
+      // absolutely positioned menu. Close only after leaving the full item.
+      item.addEventListener("pointerleave", (event) => {
+        const movingInside = event.relatedTarget instanceof Node && item.contains(event.relatedTarget);
+        if (!movingInside &&
+            window.innerWidth > 900 &&
             window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
           item.open = false;
         }
@@ -159,6 +186,109 @@
     window.addEventListener("resize", () => {
       if (window.innerWidth > 900) closeMenu();
     });
+  }
+
+  // Free Unsplash CDN photographs are matched to the subject of each page.
+  // Backgrounds are decorative; page headings and copy remain the source of
+  // meaning, so the images do not introduce factual claims.
+  const unsplash = (photoId, width = 2200) =>
+    'url("https://images.unsplash.com/' + photoId +
+    '?auto=format&fit=crop&w=' + width + '&q=85")';
+
+  const pageHero = document.querySelector(".page-hero");
+  if (pageHero) {
+    const pageImageGroups = [
+      [/cyber|security|network|cisco|linux|azure-security/i, "photo-1550751827-4bd374c3f58b"],
+      [/artificial-intelligence|ai-engineer|ai-tools/i, "photo-1677442135703-1787eea5ce01"],
+      [/data|analytics|business-intelligence/i, "photo-1551288049-bebda4e38f71"],
+      [/full-stack|software|web-development/i, "photo-1547658719-da2b51169166"],
+      [/cloud|azure/i, "photo-1451187580459-43490279c0fa"],
+      [/research|journal|ejite|conference|faculty/i, "photo-1553877522-43269d4ea984"],
+      [/career|admission|talent|job|training|learning|language|course|program|certification/i, "photo-1541339907198-e08756dedf3f"]
+    ];
+    const match = pageImageGroups.find(([pattern]) => pattern.test(currentPath));
+    const selectedPhoto = match ? match[1] : "photo-1522071820081-009f0129c71c";
+    pageHero.style.setProperty("--page-hero-image", unsplash(selectedPhoto));
+  }
+
+  // Homepage rotating hero. The pause control, previous/next buttons and
+  // slide selectors keep the carousel usable without relying on autoplay.
+  const slider = document.querySelector("[data-hero-slider]");
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll("[data-hero-slide]"));
+    const dots = Array.from(slider.querySelectorAll("[data-hero-dot]"));
+    const previous = slider.querySelector("[data-hero-prev]");
+    const next = slider.querySelector("[data-hero-next]");
+    const pause = slider.querySelector("[data-hero-pause]");
+    const pauseLabel = pause && pause.querySelector("[data-hero-pause-label]");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-active")));
+    let paused = reduceMotion;
+    let timer = null;
+
+    slides.forEach((slide) => {
+      const photoId = slide.getAttribute("data-photo");
+      if (photoId) slide.style.setProperty("--slide-image", unsplash(photoId, 2400));
+    });
+
+    const renderSlide = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach((dot, i) => {
+        dot.setAttribute("aria-pressed", String(i === activeIndex));
+      });
+    };
+
+    const stopAutoplay = () => {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+    };
+    const startAutoplay = () => {
+      stopAutoplay();
+      if (!paused && slides.length > 1) {
+        timer = window.setInterval(() => renderSlide(activeIndex + 1), 6500);
+      }
+    };
+    const updatePauseControl = () => {
+      if (!pause) return;
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      if (pauseLabel) pauseLabel.textContent = paused ? "Play" : "Pause";
+    };
+
+    renderSlide(activeIndex);
+    updatePauseControl();
+    startAutoplay();
+
+    if (previous) previous.addEventListener("click", () => {
+      renderSlide(activeIndex - 1);
+      startAutoplay();
+    });
+    if (next) next.addEventListener("click", () => {
+      renderSlide(activeIndex + 1);
+      startAutoplay();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const index = Number(dot.getAttribute("data-hero-dot"));
+        if (Number.isInteger(index)) renderSlide(index);
+        startAutoplay();
+      });
+    });
+    if (pause) pause.addEventListener("click", () => {
+      paused = !paused;
+      updatePauseControl();
+      startAutoplay();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+    window.addEventListener("pagehide", stopAutoplay);
   }
 
   document.querySelectorAll("[data-year]").forEach((node) => {
