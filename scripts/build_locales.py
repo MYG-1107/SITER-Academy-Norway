@@ -17,6 +17,14 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
+GTM_SNIPPET = """<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->"""
 SITEMAP = ROOT / "sitemap.xml"
 LANGUAGES = [
     "en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl",
@@ -200,7 +208,7 @@ def render_site_home(data: dict) -> str:
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{site_course_graph(data)}</script>
 <title>{title}</title>
-</head>
+{GTM_SNIPPET}</head>
 <body>
 <a class="skip-link" href="#main">{escape(data["skip"])}</a>
 <header class="site-header"><div class="container nav-wrap">
@@ -293,7 +301,7 @@ def render_ejite_home(data: dict) -> str:
 {hreflang_links("ejite", lang)}
 <link rel="icon" type="image/png" href="/ejite/ejite-logo%20title.png">
 <link rel="stylesheet" href="/assets/ejite/ejite.css">
-<script type="application/ld+json">{ejite_jsonld(data, base)}</script><title>{title}</title></head>
+<script type="application/ld+json">{ejite_jsonld(data, base)}</script><title>{title}</title>{GTM_SNIPPET}</head>
 <body><a class="ejite-skip" href="#main">Skip to main content</a>
 <header class="ejite-header"><div class="ejite-wrap ejite-header-inner">
 <a class="ejite-brand" href="/ejite/{lang}/" aria-label="EJITE home"><img src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>
