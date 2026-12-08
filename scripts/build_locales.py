@@ -389,7 +389,18 @@ def check_existing(manifest: dict) -> None:
         raise ValueError("\n".join(failures))
 
 
+def normalize_legacy_ejite_urls() -> None:
+    malformed_url = f"{DOMAIN}/en/ejite/en/"
+    canonical_url = f"{DOMAIN}/ejite/en/"
+    for path in ROOT.rglob("*.html"):
+        content = path.read_text(encoding="utf-8")
+        normalized = content.replace(malformed_url, canonical_url)
+        if normalized != content:
+            path.write_text(normalized, encoding="utf-8")
+
+
 def build() -> None:
+    normalize_legacy_ejite_urls()
     for lang in LANGUAGES:
         if lang == "en":
             continue  # The full English page trees are copied from the original site.

@@ -32,6 +32,6 @@ python scripts/check_site.py
 node --check assets/js/locale-switcher.js
 ```
 
-The generator renders the non-English landing pages, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
+The generator renders the non-English landing pages, normalizes legacy EJITE structured-data URLs, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
 
 Arabic uses `dir="rtl"`; the other supported locales use `dir="ltr"`. The language preference is stored in `localStorage` and shared between the main site and EJITE.
