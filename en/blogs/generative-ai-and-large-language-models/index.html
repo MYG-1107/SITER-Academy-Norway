@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative AI &amp; LLMs Explained: How They Work and Their Limits | SITER</title>
+  <meta name="description" content="Learn how generative AI and large language models work, including tokens, Transformers, training, RAG, hallucinations, privacy and safe use.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#10243a">
+  <link rel="canonical" href="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/">
+  <link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/">
+  <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SITER Academy Norway">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Generative AI and Large Language Models: How They Work, Uses and Limitations">
+  <meta property="og:description" content="Learn how generative AI and large language models work, including tokens, Transformers, training, RAG, hallucinations, privacy and safe use.">
+  <meta property="og:url" content="https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:image:alt" content="Abstract artificial intelligence and digital technology illustration">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:section" content="Artificial Intelligence · Generative AI">
+  <meta property="article:tag" content="what is generative AI">
+  <meta property="article:tag" content="what are large language models">
+  <meta property="article:tag" content="how LLMs work">
+  <meta property="article:tag" content="generative AI risks">
+  <meta property="article:tag" content="RAG vs fine tuning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generative AI and Large Language Models: How They Work, Uses and Limitations">
+  <meta name="twitter:description" content="Learn how generative AI and large language models work, including tokens, Transformers, training, RAG, hallucinations, privacy and safe use.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1600&q=82">
+  <meta name="twitter:image:alt" content="Abstract artificial intelligence and digital technology illustration">
+  <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/"},"headline":"Generative AI and Large Language Models: How They Work, Uses and Limitations","description":"Learn how generative AI and large language models work, including tokens, Transformers, training, RAG, hallucinations, privacy and safe use.","image":["https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1600&q=82"],"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"SITER Academy Norway Editorial Team","url":"https://siteracademynorge.no/en/"},"publisher":{"@type":"Organization","name":"SITER Academy Norway","url":"https://siteracademynorge.no/en/","logo":{"@type":"ImageObject","url":"https://siteracademynorge.no/SITER%20Academy%20Norway.png"}},"articleSection":"Artificial Intelligence · Generative AI","keywords":["what is generative AI","what are large language models","how LLMs work","generative AI risks","RAG vs fine tuning"],"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://siteracademynorge.no/en/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://siteracademynorge.no/en/blogs/"},{"@type":"ListItem","position":3,"name":"Generative AI and Large Language Models: How They Work, Uses and Limitations","item":"https://siteracademynorge.no/en/blogs/generative-ai-and-large-language-models/"}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/en/" aria-label="SITER Academy Norway home">
+      <img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo">
+      <span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span>
+    </a>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="/en/about/">About</a><a href="/en/courses/">Courses</a><a href="/en/research/">Research</a><a href="/en/insights/">Insights</a><a href="/en/blogs/" aria-current="page">Blogs</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="/en/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="container blog-hero-inner">
+      <div class="blog-hero-copy">
+        <div class="breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/blogs/">Blogs</a> <span aria-hidden="true">/</span> Artificial Intelligence · Generative AI</div>
+        <span class="blog-meta-chip">Artificial Intelligence · Generative AI</span>
+        <h1>Generative AI and Large Language Models: How They Work, Uses and Limitations</h1>
+        <p class="blog-deck">Generative AI tools can draft text, summarise documents, write code and work with images or audio. Behind many language tools are large language models (LLMs). This guide explains the basic mechanism, common application patterns and risks worth understanding before relying on generated content.</p>
+        <div class="blog-byline"><span>By SITER Academy Norway Editorial Team</span><span>Updated 8 December 2026</span><span>8–10 minute read</span></div>
+      </div>
+      <figure class="blog-hero-image">
+        <img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1600&q=82" alt="Abstract artificial intelligence and digital technology illustration" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative technology photograph served through the Unsplash image CDN.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container blog-article-layout">
+    <aside class="blog-toc" aria-label="Article contents"><h2>In this article</h2><ol><li><a href="#generative">What is generative AI?</a></li>
+<li><a href="#llm">How do large language models work?</a></li>
+<li><a href="#training">Pre-training, fine-tuning and retrieval-augmented generation</a></li>
+<li><a href="#uses">What can generative AI be used for?</a></li>
+<li><a href="#risks">What are hallucinations and other LLM risks?</a></li>
+<li><a href="#responsible-use">How can organisations use generative AI responsibly?</a></li></ol></aside>
+    <article class="blog-content">
+      <p>Generative AI tools can draft text, summarise documents, write code and work with images or audio. Behind many language tools are large language models (LLMs). This guide explains the basic mechanism, common application patterns and risks worth understanding before relying on generated content.</p>
+      <h2 id="generative">1. What is generative AI?</h2>
+<p><strong>Generative AI</strong> refers to AI systems that create content such as text, images, audio, video or code. These systems learn statistical patterns from training data and use those learned representations to generate new outputs in response to an input or prompt.</p><p>A <strong>large language model (LLM)</strong> is a model trained on large amounts of language data to process and generate text. Many modern LLMs use Transformer architectures. Other generative systems may use diffusion models or different architectures for images, audio and video.</p>
+<h2 id="llm">2. How do large language models work?</h2>
+<p>Text is divided into <strong>tokens</strong>, which may be words, word pieces or other text units. A model converts tokens into numerical representations and processes their relationships. Transformer attention mechanisms help the model use context from other tokens when computing its next output.</p><p>During language-model pre-training, a model commonly learns to predict tokens from context across large datasets. Training adjusts millions or billions of parameters so the model captures patterns useful for prediction. Additional stages may adapt a model to instructions, preferences or specialist tasks. The exact process varies by model provider.</p><p>When a user sends a prompt, the model processes the input and generates a continuation token by token. The result can be useful and fluent, but it is not a guaranteed database lookup or proof that every statement is true.</p>
+<h2 id="training">3. Pre-training, fine-tuning and retrieval-augmented generation</h2>
+<h3>Pre-training</h3><p>Pre-training teaches a model broad patterns from a large dataset. It is resource-intensive and is usually performed by the model developer.</p><h3>Fine-tuning</h3><p>Fine-tuning updates a model using a more focused dataset or training objective. It can help adapt behaviour to a domain or task, but it does not automatically guarantee factual accuracy or safe behaviour.</p><h3>Retrieval-augmented generation (RAG)</h3><p>RAG retrieves relevant information from an external knowledge source and provides it to the model as context for a response. This can make answers more grounded in an organisation's current documents, but retrieval quality, permissions, document freshness and citations still need to be checked.</p><div class="blog-table-wrap"><table class="blog-table"><thead><tr><th>Approach</th><th>What changes?</th><th>Useful when</th></tr></thead><tbody><tr><td>Prompting</td><td>Instructions and context supplied at request time</td><td>Task framing, formatting and one-off guidance</td></tr><tr><td>Fine-tuning</td><td>Model parameters are adapted</td><td>Consistent task behaviour or specialised patterns</td></tr><tr><td>RAG</td><td>Relevant external content is retrieved at runtime</td><td>Answers need to refer to changing or private knowledge bases</td></tr></tbody></table></div>
+<h2 id="uses">4. What can generative AI be used for?</h2>
+<ul><li>Drafting and editing documents, emails and product descriptions.</li><li>Summarising long reports and extracting structured information.</li><li>Generating or explaining code and creating test ideas.</li><li>Searching internal knowledge bases using natural-language questions.</li><li>Supporting translation, tutoring and accessibility workflows.</li><li>Creating images, audio, video and design concepts.</li><li>Helping teams prototype ideas and explore alternatives.</li></ul><p>Good use cases have a clear objective, appropriate data, a way to review output and a meaningful measure of quality. Automation should be limited when the cost of an incorrect answer is high.</p>
+<h2 id="risks">5. What are hallucinations and other LLM risks?</h2>
+<p>A <strong>hallucination</strong> is an output that presents inaccurate or fabricated information as if it were true. A model can invent citations, dates, names, calculations or technical details. It may also misunderstand an instruction, omit an exception or produce different results for similar inputs.</p><p>Other risks include bias, privacy leakage, insecure handling of secrets, prompt injection, unsafe tool use, copyright concerns and overreliance. When an LLM is connected to external tools or sensitive data, the surrounding application needs robust access controls, input validation, logging and human approval for important actions.</p>
+<h2 id="responsible-use">6. How can organisations use generative AI responsibly?</h2>
+<ol><li>Choose a bounded use case and identify who is accountable for the outcome.</li><li>Classify data before sending it to a model; do not submit confidential or personal information to tools unless authorised.</li><li>Evaluate outputs using representative examples and task-specific criteria.</li><li>Ground factual answers in trusted material and retain source references where possible.</li><li>Test prompt injection, data leakage, harmful outputs and unintended tool actions.</li><li>Keep humans involved in high-impact decisions and create an escalation process.</li><li>Monitor model, data and user behaviour after deployment.</li></ol><p>NIST's Generative AI Profile and OWASP's LLM application guidance are useful starting points for identifying and managing risks. They complement, rather than replace, legal review and organisation-specific security controls.</p>
+      <h2 id="faqs">Frequently asked questions</h2>
+      <div class="blog-faq"><details open><summary>Is ChatGPT a large language model?</summary><p>ChatGPT is an application that uses large language models as a core capability. The product can include additional tools, safeguards and system components.</p></details>
+<details><summary>Do LLMs search the internet for every answer?</summary><p>Not necessarily. A model may answer from learned parameters, supplied context or connected retrieval tools, depending on how the application is configured.</p></details>
+<details><summary>What is the difference between RAG and fine-tuning?</summary><p>RAG retrieves external information and supplies it as context at request time. Fine-tuning changes model parameters through additional training.</p></details>
+<details><summary>Can generative AI be trusted for research?</summary><p>It can assist with discovery and drafting, but verify claims against primary sources. Generated citations and quotations may be inaccurate or invented.</p></details>
+<details><summary>How can I reduce hallucinations?</summary><p>Use clear prompts, provide trustworthy source material, request citations tied to that material, use retrieval where appropriate and independently verify consequential claims.</p></details>
+<details><summary>Is it safe to paste company data into an AI chatbot?</summary><p>Only when your organisation has approved the tool and data handling arrangement. Check access controls, retention, provider terms and applicable privacy obligations before sharing sensitive information.</p></details></div>
+      <section class="blog-sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Further reading and references</h2>
+        <p>Use these primary and technical resources to explore the subject in more depth. Product capabilities and professional requirements can change, so check current documentation when applying the material.</p>
+        <ul><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Profile</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST: AI Risk Management Framework</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener noreferrer">Google: Introduction to Large Language Models</a></li>
+<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP: Top 10 for Large Language Model Applications</a></li></ul>
+      </section>
+      <p class="blog-disclaimer"><strong>Editorial note:</strong> This article is an educational overview, not professional, legal, security or financial advice. Technical choices should be evaluated against your own requirements, risks and operating environment.</p>
+      <div class="blog-related"><h2>Related reading</h2><p><a href="/en/blogs/what-is-artificial-intelligence/">What Is Artificial Intelligence (AI)? Types, Real-World Uses, Benefits and Risks</a> · <a href="/en/blogs/what-is-natural-language-processing/">What Is Natural Language Processing (NLP)? How It Works, Uses and Examples</a></p><p>Browse all articles in the <a href="/en/blogs/">SITER Academy Blogs directory</a>.</p></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand footer-brand" href="/en/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy <span>Norway</span></span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a><p class="footer-about">Professional technology learning, applied projects, learner support, research and academic collaboration.</p></div>
+      <div><h2 class="footer-title">Programmes</h2><div class="footer-links"><a href="/en/courses/">All programmes</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a><a href="/en/full-stack-development/">Full Stack Development</a></div></div>
+      <div><h2 class="footer-title">Learning support</h2><div class="footer-links"><a href="/en/training-labs/">Training Labs</a><a href="/en/career-guidance/">Career Guidance</a><a href="/en/admissions/">Admissions</a></div></div>
+      <div><h2 class="footer-title">Community & research</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/en/conferences/">Conferences & Events</a><a href="/ejite/en/">EJITE Journal</a></div></div>
+      <div><h2 class="footer-title">Information</h2><div class="footer-links"><a href="/en/insights/">Insights & Resources</a><a href="/en/blogs/">Blogs</a><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/sitemap/">HTML Sitemap</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> SITER Academy Norway. All rights reserved.</span><span>Educational content is for general learning and awareness.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
