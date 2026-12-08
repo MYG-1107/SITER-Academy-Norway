@@ -79,6 +79,9 @@ async def test_scroll_direction_all_devices(browser) -> None:
             await page.wait_for_function(
                 f"() => !document.querySelector('{selector}').classList.contains('is-scroll-hidden')"
             )
+            await page.wait_for_function(
+                f"() => Math.abs(document.querySelector('{selector}').getBoundingClientRect().top) <= 1"
+            )
             box_up = await header.bounding_box()
             assert box_up is not None and -1 <= box_up["y"] <= 2, (
                 f"{selector} should return to the top edge after scrolling up at {viewport}: {box_up}"
