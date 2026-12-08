@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real Chromium smoke tests for the SITER and EJITE mobile navigation drawers."""
+"""Real Chromium tests for responsive SITER/EJITE headers and mobile navigation."""
 from __future__ import annotations
 
 import asyncio
@@ -12,6 +12,16 @@ VIEWPORTS = [
     {"width": 375, "height": 812},
     {"width": 768, "height": 1024},
     {"width": 980, "height": 900},
+]
+SCROLL_VIEWPORTS = [
+    {"width": 320, "height": 640},
+    {"width": 375, "height": 812},
+    {"width": 768, "height": 1024},
+    {"width": 980, "height": 900},
+    {"width": 1024, "height": 768},
+    {"width": 1280, "height": 800},
+    {"width": 1440, "height": 900},
+    {"width": 1920, "height": 1080},
 ]
 
 
@@ -40,6 +50,49 @@ async def assert_drawer_fits(page, selector: str, width: int, height: int) -> No
     )
 
 
+
+async def test_scroll_direction_all_devices(browser) -> None:
+    """Verify hide-down / reveal-up behaviour on phone, tablet, laptop and desktop."""
+    for viewport in SCROLL_VIEWPORTS:
+        for path, selector in [
+            ("/en/", ".site-header"),
+            ("/ejite/en/", ".ejite-header"),
+        ]:
+            page = await browser.new_page(viewport=viewport)
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(f"{BASE_URL}{path}", wait_until="load")
+            header = page.locator(selector)
+            await expect(header).to_be_visible()
+
+            await page.evaluate("window.scrollTo(0, 420)")
+            await page.wait_for_function("window.scrollY >= 400")
+            await page.wait_for_function(
+                f"() => document.querySelector('{selector}').classList.contains('is-scroll-hidden')"
+            )
+            box_down = await header.bounding_box()
+            assert box_down is None or box_down["y"] + box_down["height"] <= 0, (
+                f"{selector} should be hidden after scrolling down at {viewport}: {box_down}"
+            )
+
+            await page.evaluate("window.scrollTo(0, 300)")
+            await page.wait_for_function("window.scrollY <= 305")
+            await page.wait_for_function(
+                f"() => !document.querySelector('{selector}').classList.contains('is-scroll-hidden')"
+            )
+            await page.wait_for_function(
+                f"() => Math.abs(document.querySelector('{selector}').getBoundingClientRect().top) <= 1"
+            )
+            box_up = await header.bounding_box()
+            assert box_up is not None and -1 <= box_up["y"] <= 2, (
+                f"{selector} should return to the top edge after scrolling up at {viewport}: {box_up}"
+            )
+
+            await page.evaluate("window.scrollTo(0, 0)")
+            await page.wait_for_function("window.scrollY === 0")
+            await expect(header).to_be_visible()
+            await page.close()
+
+
 async def test_siter(browser) -> None:
     for viewport in VIEWPORTS:
         page = await browser.new_page(viewport=viewport)
@@ -50,14 +103,6 @@ async def test_siter(browser) -> None:
         header = page.locator(".site-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
-
-        # Hide on downward scroll and reveal on upward scroll.
-        await page.evaluate("window.scrollTo(0, 420)")
-        await page.wait_for_function("() => document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
-        await page.evaluate("window.scrollTo(0, 300)")
-        await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
-        await page.evaluate("window.scrollTo(0, 0)")
-        await page.wait_for_function("() => !document.querySelector('.site-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
@@ -105,14 +150,6 @@ async def test_ejite(browser) -> None:
         header = page.locator(".ejite-header")
         await expect(toggle).to_be_visible()
         await expect(nav).to_be_hidden()
-
-        # Hide on downward scroll and reveal on upward scroll.
-        await page.evaluate("window.scrollTo(0, 420)")
-        await page.wait_for_function("() => document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
-        await page.evaluate("window.scrollTo(0, 300)")
-        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
-        await page.evaluate("window.scrollTo(0, 0)")
-        await page.wait_for_function("() => !document.querySelector('.ejite-header').classList.contains('is-scroll-hidden')")
 
         toggle_box = await toggle.bounding_box()
         assert toggle_box and toggle_box["width"] >= 44 and toggle_box["height"] >= 44, (
@@ -164,11 +201,12 @@ async def main() -> None:
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True)
         try:
+            await test_scroll_direction_all_devices(browser)
             await test_siter(browser)
             await test_ejite(browser)
         finally:
             await browser.close()
-    print("Mobile navigation tests passed for SITER and EJITE at 320, 375, 768 and 980 CSS pixels.")
+    print("Scroll-direction headers passed on 8 phone/tablet/laptop/desktop sizes; mobile navigation passed on 4 phone/tablet sizes.")
 
 
 if __name__ == "__main__":
