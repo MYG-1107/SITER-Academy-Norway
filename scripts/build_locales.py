@@ -212,6 +212,7 @@ def prepare_english_copy(source: str, section: str, page: str, manifest: dict) -
 def main_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
     home = lang["home"]
     ui = lang["ui"]
+    ui_common = load_json(LANG_DIR / "ui-common.json")[code]
     direction = lang["dir"]
     base = f"/{code}"
     if page == "/":
@@ -268,8 +269,8 @@ def main_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(",",":"))}</script>
 <title>{escape(title)}</title></head>
-<body><a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="{base}/" aria-label="SITER Academy Norway home"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">{escape(home['tagline'])}</span></span></a><nav id="site-navigation" class="site-nav" aria-label="Main navigation">{nav}</nav><div class="nav-actions"><a class="btn" href="{base}/contact/">{escape(ui['getInTouch'])}</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button></div></div></header>
+<body><a class="skip-link" href="#main">{escape(ui_common['skip'])}</a>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="{base}/" aria-label="SITER Academy Norway home"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">{escape(home['tagline'])}</span></span></a><nav id="site-navigation" class="site-nav" aria-label="Main navigation">{nav}</nav><div class="nav-actions"><a class="btn" href="{base}/contact/">{escape(ui['getInTouch'])}</a><button class="menu-toggle" type="button" aria-label="{escape(ui_common['menu'],quote=True)}" aria-expanded="false" aria-controls="site-navigation">☰</button></div></div></header>
 <main id="main"><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="{base}/">{escape(ui['home'])}</a></div><span class="eyebrow">{escape(eyebrow)}</span><h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></section>{content}</main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand footer-brand" href="{base}/"><img class="brand-mark" src="{MAIN_LOGO}" alt="SITER Academy Norway logo"><span><span class="brand-name" style="color:#fff">SITER Academy Norway</span><span class="brand-sub" style="color:#aebdca">{escape(home['tagline'])}</span></span></a><p class="footer-about">{escape(home['aboutText'])}</p></div><div><h2 class="footer-title">{escape(ui['programs'])}</h2><div class="footer-links"><a href="{base}/courses/">{escape(ui['courses'])}</a><a href="{base}/about/">{escape(ui['about'])}</a><a href="/ejite/{code}/">{escape(ui['journal'])}</a></div></div><div><h2 class="footer-title">{escape(ui['contact'])}</h2><div class="footer-links"><a href="{base}/contact/">{escape(ui['getInTouch'])}</a><a href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div></div></div><div class="footer-bottom"><span>© {date.today().year} SITER Academy Norway</span></div></div></footer>
 <script src="/assets/js/site.js" defer></script><script src="{SWITCHER}" defer></script></body></html>"""
@@ -277,6 +278,7 @@ def main_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
 def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str:
     home = lang["home"]
     ui = lang["ui"]
+    ui_common = load_json(LANG_DIR / "ui-common.json")[code]
     base = f"/ejite/{code}"
     canonical = DOMAIN + localized_route("ejite", code, page)
     if page == "/":
@@ -297,7 +299,7 @@ def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str
         title = f"EJITE | {heading}"
         eyebrow = home["kicker"]
         english_target = "/ejite/en" + page
-        content = f'<section class="ejite-section ejite-section-white"><div class="ejite-wrap"><div class="ejite-content"><p class="ejite-lead">{escape(intro)}</p><p>{escape(home["lead"])}</p><div class="ejite-notice">{escape(ui["fullEnglish"])}: <a href="{english_target}">{escape(heading)} — English</a></div></div></div></section>'
+        content = f'<section class="ejite-section ejite-section-white"><div class="ejite-wrap"><div class="ejite-content"><p class="ejite-lead">{escape(intro)}</p><p>{escape(home["lead"])}</p><div class="ejite-notice">{escape(ui_common['translationNote'])} {escape(ui["fullEnglish"])}: <a href="{english_target}">{escape(heading)} — English</a></div></div></div></section>'
     schema = {
         "@context":"https://schema.org",
         "@graph":[
@@ -314,7 +316,7 @@ def ejite_page_template(code: str, lang: dict, page: str, manifest: dict) -> str
 <meta property="og:image" content="{DOMAIN+EJITE_ICON}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN+EJITE_ICON}">
 <link rel="canonical" href="{canonical}">{alternate}<link rel="icon" type="image/png" href="{EJITE_ICON}"><link rel="apple-touch-icon" href="{EJITE_ICON}">
 <link rel="stylesheet" href="/assets/ejite/ejite.css"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(",",":"))}</script><title>{escape(title)}</title></head>
-<body><a class="ejite-skip" href="#main">Skip to main content</a><header class="ejite-header"><div class="ejite-wrap ejite-header-inner"><a class="ejite-brand" href="{base}/" aria-label="EJITE journal home"><img src="{EJITE_LOGO}" alt="EJITE journal logo"></a><button class="ejite-menu-toggle" type="button" aria-expanded="false" aria-controls="ejite-navigation">Menu</button><nav id="ejite-navigation" class="ejite-nav" aria-label="EJITE journal navigation">{nav}</nav></div></header>
+<body><a class="ejite-skip" href="#main">{escape(ui_common['skip'])}</a><header class="ejite-header"><div class="ejite-wrap ejite-header-inner"><a class="ejite-brand" href="{base}/" aria-label="EJITE journal home"><img src="{EJITE_LOGO}" alt="EJITE journal logo"></a><button class="ejite-menu-toggle" type="button" aria-expanded="false" aria-controls="ejite-navigation">{escape(ui_common['menu'])}</button><nav id="ejite-navigation" class="ejite-nav" aria-label="EJITE journal navigation">{nav}</nav></div></header>
 <section class="ejite-page-hero"><div class="ejite-wrap"><div class="ejite-breadcrumb"><a href="{base}/">{escape(ui['home'])}</a></div><span class="ejite-eyebrow">{escape(eyebrow)}</span><h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></section><main id="main">{content}</main>
 <footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid"><div><a class="ejite-footer-logo-link" href="{base}/"><img class="ejite-footer-logo" src="{EJITE_LOGO}" alt="EJITE journal logo"></a><p>{escape(home['lead'])}</p><a class="ejite-footer-contact" href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div><div><h2>{escape(ui['journal'])}</h2><div class="ejite-footer-links"><a href="{base}/about/">{escape(ui['about'])}</a><a href="{base}/aims-scope/">{escape(home['topics'])}</a><a href="{base}/contact/">{escape(ui['contact'])}</a></div></div><div><h2>{escape(home['authors'])}</h2><div class="ejite-footer-links"><a href="{base}/call-for-papers/">{escape(home['authors'])}</a><a href="{base}/submission-guidelines/">{escape(home['submit'])}</a><a href="{base}/peer-review/">{escape(home['peer'])}</a></div></div></div><div class="ejite-footer-bottom"><span>© {date.today().year} EJITE</span><span>Journal management support by SITER Academy Norway</span></div></div></footer>
 <script src="/assets/ejite/ejite.js" defer></script><script src="{SWITCHER}" defer></script></body></html>"""
