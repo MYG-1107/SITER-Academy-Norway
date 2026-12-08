@@ -88,8 +88,8 @@
     })
     .then((manifest) => {
       window.SITER_LOCALE_MANIFEST = manifest;
-      const preferred = readPreferred();
-      if (!prefixedLanguage && preferred && preferred !== "en") {
+      const preferred = readPreferred() || "en";
+      if (!prefixedLanguage) {
         const available = (manifest[scope] && manifest[scope][preferred]) || ["/"];
         const relative = relativePath.endsWith("/") ? relativePath : relativePath + "/";
         const destination = available.includes(relative) ? relative : "/";
