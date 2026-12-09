@@ -219,7 +219,7 @@ for file in html_files:
             errors.append(f"{relative}: missing or non-HTTPS Open Graph image")
         if parser.heading_levels and parser.heading_levels[0] != 1:
             errors.append(f"{relative}: the first content heading must be H1")
-        elif is_indexable_canonical_page(relative):
+        if is_indexable_canonical_page(relative) and parser.canonical.startswith(DOMAIN + "/"):
             previous = canonical_owners.get(parser.canonical)
             if previous:
                 errors.append(f"{relative}: duplicate canonical also used by {previous}")
