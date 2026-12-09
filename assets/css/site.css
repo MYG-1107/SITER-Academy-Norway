@@ -1197,3 +1197,12 @@ html[dir="rtl"] .locale-menu{text-align:right}
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition-duration: .01ms; }
 }
+
+
+/* Core Web Vitals: defer rendering of below-the-fold content until it approaches the viewport. */
+@supports (content-visibility: auto) {
+  main > .section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+}
