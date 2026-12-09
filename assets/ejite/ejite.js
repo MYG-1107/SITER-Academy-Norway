@@ -5,6 +5,35 @@ document.querySelectorAll(".ejite-topbar,.ejite-photo-credit,.ejite-image-captio
 document.querySelectorAll(".ejite-photo-card figcaption small").forEach(node=>node.remove());
 document.querySelectorAll(".ejite-translate").forEach(node=>node.remove());
 
+// Establish CDN connections and reduce offscreen image work. The first visible hero
+// image remains eager/high priority; decorative and below-the-fold images are deferred.
+[
+  ["https://fonts.googleapis.com", false],
+  ["https://fonts.gstatic.com", true],
+  ["https://images.unsplash.com", false],
+  ["https://images.pexels.com", false],
+  ["https://cdn.pixabay.com", false]
+].forEach(([url, crossOrigin]) => {
+  if (document.querySelector('link[rel="preconnect"][href="' + url + '"]')) return;
+  const link = document.createElement("link");
+  link.rel = "preconnect";
+  link.href = url;
+  if (crossOrigin) link.crossOrigin = "anonymous";
+  document.head.appendChild(link);
+});
+document.querySelectorAll("img").forEach((img) => {
+  if (!img.hasAttribute("decoding")) img.decoding = "async";
+  if (!img.hasAttribute("loading") && !img.hasAttribute("fetchpriority")) {
+    const bounds = img.getBoundingClientRect();
+    if (bounds.top > window.innerHeight * 1.25) img.loading = "lazy";
+  }
+});
+const journalHeroImage = document.querySelector(".ejite-home-hero .ejite-hero-image img");
+if (journalHeroImage) {
+  journalHeroImage.loading = "eager";
+  journalHeroImage.fetchPriority = "high";
+}
+
 // Use free Unsplash image-CDN photography matched to each journal page topic.
 const rawJournalPath = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
 const journalPath = rawJournalPath.replace(/^\/ejite\/[a-z]{2}(?=\/|$)/, "/ejite");
