@@ -461,6 +461,66 @@ def build_sitemap(manifest: dict) -> str:
             "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
             "Abstract artificial intelligence and digital technology illustration",
         ),
+        "/blogs/computer-networking-explained/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer network hardware and electronic circuit components",
+        ),
+        "/blogs/cloud-computing-for-beginners/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a modern cloud data centre",
+        ),
+        "/blogs/build-an-it-portfolio-that-gets-interviews/": (
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Laptop displaying a code editor on a developer desk",
+        ),
+        "/blogs/how-to-get-an-it-job-in-the-united-states/": (
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Technology colleagues collaborating around a laptop",
+        ),
+        "/blogs/how-to-get-an-it-job-in-canada/": (
+            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Software and IT colleagues working together",
+        ),
+        "/blogs/how-to-get-an-it-job-in-australia/": (
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Modern technology office prepared for a team meeting",
+        ),
+        "/blogs/how-to-get-an-it-job-in-norway/": (
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Modern office architecture in a Nordic city",
+        ),
+        "/blogs/how-to-get-an-it-job-in-germany/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working on a laptop in a technology office",
+        ),
+        "/blogs/how-to-get-an-it-job-in-the-united-kingdom/": (
+            "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Technology professionals discussing a project",
+        ),
+        "/blogs/how-to-get-an-it-job-in-ireland/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital network concept showing connected technology services",
+        ),
+        "/blogs/how-to-get-an-it-job-in-the-netherlands/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data and technology dashboard used by a software team",
+        ),
+        "/blogs/how-to-get-an-it-job-in-new-zealand/": (
+            "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Colleagues collaborating at a technology company",
+        ),
+        "/blogs/how-to-get-an-it-job-in-singapore/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital network and cybersecurity technology concept",
+        ),
+        "/blogs/how-to-get-an-it-job-in-the-uae/": (
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Modern professional office space with collaborative workstations",
+        ),
+        "/blogs/how-to-get-an-it-job-in-sweden/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital network visual representing connected technology services",
+        ),
     }
     for route in manifest["site"]["en"]:
         if route != "/":
