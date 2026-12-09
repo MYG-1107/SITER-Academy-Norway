@@ -21,6 +21,28 @@
   };
   installTitleIcon();
 
+  // Establish connections early for the remotely hosted page and hero imagery.
+  const addPreconnect = (url, crossOrigin = false) => {
+    if (document.querySelector('link[rel="preconnect"][href="' + url + '"]')) return;
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = url;
+    if (crossOrigin) link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+  };
+  addPreconnect("https://fonts.googleapis.com");
+  addPreconnect("https://fonts.gstatic.com", true);
+  addPreconnect("https://images.unsplash.com");
+
+  // Keep visible images eager; defer offscreen images and decode asynchronously.
+  document.querySelectorAll("img").forEach((img) => {
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
+    if (!img.hasAttribute("loading") && !img.hasAttribute("fetchpriority")) {
+      const bounds = img.getBoundingClientRect();
+      if (bounds.top > window.innerHeight * 1.25) img.loading = "lazy";
+    }
+  });
+
   const currentPath = window.location.pathname
     .replace(/index\.html$/, "")
     .replace(/\/{2,}/g, "/") || "/";
@@ -293,6 +315,17 @@
     let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-active")));
     let paused = reduceMotion;
     let timer = null;
+
+    // Preload the active slide's background image so it can become the LCP asset sooner.
+    const firstPhotoId = slides[activeIndex] && slides[activeIndex].getAttribute("data-photo");
+    if (firstPhotoId) {
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.href = "https://images.unsplash.com/" + firstPhotoId + "?auto=format&fit=crop&w=2400&q=85";
+      preload.fetchPriority = "high";
+      document.head.appendChild(preload);
+    }
 
     slides.forEach((slide) => {
       const photoId = slide.getAttribute("data-photo");
