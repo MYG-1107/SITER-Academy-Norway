@@ -31,6 +31,8 @@ class PageParser(HTMLParser):
         self.links: list[str] = []
         self.images: list[dict[str, str]] = []
         self.alternates: list[tuple[str, str]] = []
+        self.og_image = ""
+        self.heading_levels: list[int] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
@@ -39,14 +41,19 @@ class PageParser(HTMLParser):
             self.html_dir = values.get("dir", "")
         elif tag == "title":
             self.in_title = True
-        elif tag == "h1":
-            self.h1_count += 1
+        elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.heading_levels.append(int(tag[1]))
+            if tag == "h1":
+                self.h1_count += 1
         elif tag == "meta":
             name = (values.get("name") or "").lower()
             if name == "description":
                 self.description = values.get("content", "").strip()
             elif name == "robots":
                 self.robots = values.get("content", "").lower()
+            property_name = (values.get("property") or "").lower()
+            if property_name == "og:image":
+                self.og_image = values.get("content", "").strip()
         elif tag == "link":
             rel = (values.get("rel") or "").lower().split()
             href = values.get("href", "").strip()
@@ -208,6 +215,10 @@ for file in html_files:
             errors.append(f"{relative}: expected exactly one H1, found {parser.h1_count}")
         if not parser.canonical.startswith(DOMAIN + "/"):
             errors.append(f"{relative}: missing or invalid absolute canonical URL")
+        if not parser.og_image.startswith("https://"):
+            errors.append(f"{relative}: missing or non-HTTPS Open Graph image")
+        if parser.heading_levels and parser.heading_levels[0] != 1:
+            errors.append(f"{relative}: the first content heading must be H1")
         elif is_indexable_canonical_page(relative):
             previous = canonical_owners.get(parser.canonical)
             if previous:
@@ -242,6 +253,11 @@ for file in html_files:
                     errors.append(f"{relative}: hreflang target does not resolve: {href}")
 
     for link in parser.links:
+        link_parts = urlsplit(link)
+        if link_parts.scheme == "http" and link_parts.netloc.lower() in {
+            "siteracademynorge.no", "www.siteracademynorge.no"
+        }:
+            errors.append(f"{relative}: first-party HTTP link must use HTTPS: {link}")
         local = resolve_local(link, file)
         if local is None:
             continue
