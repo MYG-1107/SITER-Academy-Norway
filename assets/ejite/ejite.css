@@ -413,3 +413,12 @@ html[dir="rtl"] .locale-menu{text-align:right}
 @media (prefers-reduced-motion: reduce) {
   .ejite-header { transition-duration: .01ms; }
 }
+
+
+/* Core Web Vitals: reduce initial rendering work for EJITE sections below the fold. */
+@supports (content-visibility: auto) {
+  main > .ejite-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 680px;
+  }
+}

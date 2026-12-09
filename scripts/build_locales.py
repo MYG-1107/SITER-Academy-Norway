@@ -199,12 +199,16 @@ def render_site_home(data: dict) -> str:
 <meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
 <meta property="og:url" content="{base}">
 <meta property="og:image" content="{DOMAIN}/SITER%20Academy%20Norway.png">
+<meta property="og:image:alt" content="SITER Academy Norway logo">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{DOMAIN}/SITER%20Academy%20Norway.png">
 <link rel="canonical" href="{base}">
 {hreflang_links("site", lang)}
 <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{site_course_graph(data)}</script>
 <title>{title}</title>
@@ -295,11 +299,17 @@ def render_ejite_home(data: dict) -> str:
 <meta property="og:locale" content="{escape(data["ogLocale"])}"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}"><meta property="og:url" content="{base}">
 <meta property="og:image" content="{DOMAIN}/ejite/ejite-logo.png">
+<meta property="og:image:alt" content="EJITE journal logo">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}"><meta name="twitter:image" content="{DOMAIN}/ejite/ejite-logo.png">
 <link rel="canonical" href="{base}">
 {hreflang_links("ejite", lang)}
 <link rel="icon" type="image/png" href="/ejite/ejite-logo%20title.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://cdn.pixabay.com">
 <link rel="stylesheet" href="/assets/ejite/ejite.css">
 <script type="application/ld+json">{ejite_jsonld(data, base)}</script><title>{title}</title>{GTM_SNIPPET}</head>
 <body><a class="ejite-skip" href="#main">Skip to main content</a>
