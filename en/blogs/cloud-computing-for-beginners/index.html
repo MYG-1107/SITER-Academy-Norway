@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Computing for Beginners: IaaS, PaaS &amp; SaaS | SITER</title>
+  <meta name="description" content="Understand cloud computing, public and private clouds, IaaS, PaaS, SaaS, shared responsibility, cloud security and a beginner learning roadmap.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#10243a">
+  <link rel="canonical" href="https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/">
+  <link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/">
+  <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SITER Academy Norway">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Cloud Computing for Beginners: IaaS, PaaS, SaaS and Real-World Examples">
+  <meta property="og:description" content="Understand cloud computing, public and private clouds, IaaS, PaaS, SaaS, shared responsibility, cloud security and a beginner learning roadmap.">
+  <meta property="og:url" content="https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:image:alt" content="Rows of servers in a modern cloud data centre">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-09">
+  <meta property="article:section" content="IT · Cloud computing">
+  <meta property="article:tag" content="cloud computing for beginners">
+  <meta property="article:tag" content="IaaS PaaS SaaS explained">
+  <meta property="article:tag" content="cloud computing models">
+  <meta property="article:tag" content="cloud security basics">
+  <meta property="article:tag" content="learn cloud computing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud Computing for Beginners: IaaS, PaaS, SaaS and Real-World Examples">
+  <meta name="twitter:description" content="Understand cloud computing, public and private clouds, IaaS, PaaS, SaaS, shared responsibility, cloud security and a beginner learning roadmap.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82">
+  <meta name="twitter:image:alt" content="Rows of servers in a modern cloud data centre">
+  <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/"},"headline":"Cloud Computing for Beginners: IaaS, PaaS, SaaS and Real-World Examples","description":"Understand cloud computing, public and private clouds, IaaS, PaaS, SaaS, shared responsibility, cloud security and a beginner learning roadmap.","image":["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82"],"datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"SITER Academy Norway Editorial Team","url":"https://siteracademynorge.no/en/"},"publisher":{"@type":"Organization","name":"SITER Academy Norway","url":"https://siteracademynorge.no/en/","logo":{"@type":"ImageObject","url":"https://siteracademynorge.no/SITER%20Academy%20Norway.png"}},"articleSection":"IT · Cloud computing","keywords":["cloud computing for beginners","IaaS PaaS SaaS explained","cloud computing models","cloud security basics","learn cloud computing"],"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://siteracademynorge.no/en/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://siteracademynorge.no/en/blogs/"},{"@type":"ListItem","position":3,"name":"Cloud Computing for Beginners: IaaS, PaaS, SaaS and Real-World Examples","item":"https://siteracademynorge.no/en/blogs/cloud-computing-for-beginners/"}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/en/" aria-label="SITER Academy Norway home">
+      <img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo" width="58" height="58">
+      <span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span>
+    </a>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="/en/about/">About</a><a href="/en/courses/">Courses</a><a href="/en/research/">Research</a><a href="/en/insights/">Insights</a><a href="/en/blogs/" aria-current="page">Blogs</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="/en/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="container blog-hero-inner">
+      <div class="blog-hero-copy">
+        <div class="breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/blogs/">Blogs</a> <span aria-hidden="true">/</span> IT · Cloud computing</div>
+        <span class="blog-meta-chip">IT · Cloud computing</span>
+        <h1>Cloud Computing for Beginners: IaaS, PaaS, SaaS and Real-World Examples</h1>
+        <p class="blog-deck">Cloud computing lets organisations access computing resources over a network instead of buying and managing every server themselves. The cloud is not magic or automatically cheaper: architecture, identity, security, reliability and cost management still matter.</p>
+        <div class="blog-byline"><span>By SITER Academy Norway Editorial Team</span><span>Updated 9 December 2026</span><span>8–10 minute read</span></div>
+      </div>
+      <figure class="blog-hero-image">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82" alt="Rows of servers in a modern cloud data centre" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative technology and workplace photography served through the Unsplash image CDN.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container blog-article-layout">
+    <aside class="blog-toc" aria-label="Article contents"><h2>In this article</h2><ol><li><a href="#cloud-definition">What is cloud computing?</a></li>
+<li><a href="#deployment-models">Public, private, hybrid and multi-cloud</a></li>
+<li><a href="#service-models">IaaS, PaaS and SaaS explained</a></li>
+<li><a href="#responsibility">Shared responsibility, identity and security</a></li>
+<li><a href="#roadmap">A practical cloud learning roadmap</a></li><li><a href="#faqs">Frequently asked questions</a></li><li><a href="#sources">Official sources and further reading</a></li></ol></aside>
+    <article class="blog-content">
+      <p>Cloud computing lets organisations access computing resources over a network instead of buying and managing every server themselves. The cloud is not magic or automatically cheaper: architecture, identity, security, reliability and cost management still matter.</p>
+      <h2 id="cloud-definition">1. What is cloud computing?</h2>
+<p><strong>Cloud computing</strong> is the on-demand delivery of computing services—such as virtual machines, storage, databases, networking, analytics and software—over a network. Customers can provision resources when needed and pay according to the provider's pricing model and contract.</p><p>Cloud services can reduce the time needed to obtain infrastructure and can help teams scale services. They do not remove the need to design secure systems, manage data, test recovery or monitor costs.</p>
+<h2 id="deployment-models">2. Public, private, hybrid and multi-cloud</h2>
+<p>A <strong>public cloud</strong> uses services offered by a cloud provider to many customers through logically separated environments. A <strong>private cloud</strong> is dedicated to one organisation. A <strong>hybrid cloud</strong> connects cloud resources with private infrastructure or another environment. <strong>Multi-cloud</strong> means using services from more than one cloud provider.</p><p>These terms describe deployment choices, not quality rankings. A good design starts with business requirements, data sensitivity, regulatory obligations, latency, skills, availability and cost—not with choosing a popular brand.</p>
+<h2 id="service-models">3. IaaS, PaaS and SaaS explained</h2>
+<p><strong>Infrastructure as a Service (IaaS)</strong> provides building blocks such as virtual machines, storage and networks. The customer generally manages the operating system, applications and much of the configuration.</p><p><strong>Platform as a Service (PaaS)</strong> provides a managed platform for developing or running applications. The provider manages more of the underlying infrastructure, while the customer remains responsible for application code, data and access configuration.</p><p><strong>Software as a Service (SaaS)</strong> delivers a complete application over the internet. The provider operates the service, but customers still need to manage users, permissions, data sharing, configuration and appropriate use.</p>
+<h2 id="responsibility">4. Shared responsibility, identity and security</h2>
+<p>Cloud security follows a <strong>shared responsibility model</strong>. The provider secures the underlying cloud infrastructure; the customer remains responsible for aspects such as account access, data, application configuration and workloads, with the exact boundary depending on the service.</p><p>Start with strong identity controls: multi-factor authentication, least-privilege permissions, separate administrator accounts and regular access reviews. Protect secrets, encrypt sensitive data where appropriate, keep systems patched, log important activity and test backups. Never expose access keys or passwords in a public code repository.</p>
+<h2 id="roadmap">5. A practical cloud learning roadmap</h2>
+<ol><li>Learn operating-system basics, IP networking, DNS, storage and command-line tools.</li><li>Choose one cloud platform and create a small learning account with budget alerts.</li><li>Deploy a static website, a simple application and a managed database in a sandbox.</li><li>Practise identity and access management, virtual networks, logs, backups and monitoring.</li><li>Document architecture diagrams, estimated costs, security choices and lessons learned.</li></ol><p>Certifications can provide structure, but a working project that you can explain often demonstrates practical understanding more clearly than a list of badges.</p>
+      <h2 id="faqs">Frequently asked questions</h2>
+      <div class="blog-faq"><details open><summary>Is cloud computing the same as storing files online?</summary><p>Online file storage is one cloud service. Cloud computing also includes networks, virtual machines, databases, application platforms, analytics and many other services.</p></details>
+<details><summary>Which cloud platform should a beginner learn?</summary><p>Choose one platform based on your goals, available learning resources and local job descriptions. The fundamentals of networking, identity, automation and security transfer across providers.</p></details>
+<details><summary>Is the cloud always cheaper than an on-premises server?</summary><p>No. Cloud costs depend on usage, data transfer, architecture, licensing, support and operational practices. Measure workloads and create cost controls before scaling.</p></details></div>
+      <section class="blog-sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Further reading and references</h2>
+        <p>Use these technical and learning resources to explore the subject in more depth.</p>
+        <ul><li><a href="https://aws.amazon.com/what-is-cloud-computing/" target="_blank" rel="noopener noreferrer">AWS: What is cloud computing?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" rel="noopener noreferrer">Microsoft Learn: Azure fundamentals</a></li>
+<li><a href="https://cloud.google.com/learn/what-is-cloud-computing" target="_blank" rel="noopener noreferrer">Google Cloud: Cloud computing overview</a></li></ul>
+      </section>
+      <p class="blog-disclaimer"><strong>Editorial note:</strong> This article is an educational overview, not professional, security or legal advice. Evaluate technical choices against your own requirements, risks and operating environment.</p>
+      <div class="blog-related"><h2>Related reading</h2><p><a href="/en/blogs/computer-networking-explained/">Explore the related guide</a> · <a href="/en/blogs/what-is-data-engineering/">Read another practical guide</a> · <a href="/en/blogs/cybersecurity-for-beginners/">Continue learning</a></p><p>Browse all technology and career articles in the <a href="/en/blogs/">SITER Academy Blogs directory</a>, or explore <a href="/en/career-guidance/">career guidance</a> and <a href="/en/courses/">technology programmes</a>.</p></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand footer-brand" href="/en/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo" width="58" height="58"><span><span class="brand-name" style="color:#fff">SITER Academy <span>Norway</span></span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a><p class="footer-about">Professional technology learning, applied projects, learner support, research and academic collaboration.</p></div>
+      <div><h2 class="footer-title">Programmes</h2><div class="footer-links"><a href="/en/courses/">All programmes</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a><a href="/en/full-stack-development/">Full Stack Development</a></div></div>
+      <div><h2 class="footer-title">Learning support</h2><div class="footer-links"><a href="/en/training-labs/">Training Labs</a><a href="/en/career-guidance/">Career Guidance</a><a href="/en/admissions/">Admissions</a></div></div>
+      <div><h2 class="footer-title">Community & research</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/en/conferences/">Conferences & Events</a><a href="/ejite/en/">EJITE Journal</a></div></div>
+      <div><h2 class="footer-title">Information</h2><div class="footer-links"><a href="/en/insights/">Insights & Resources</a><a href="/en/blogs/">Blogs</a><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/sitemap/">HTML Sitemap</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> SITER Academy Norway. All rights reserved.</span><span>Educational content is for general learning and career awareness.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

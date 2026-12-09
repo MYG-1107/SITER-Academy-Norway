@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Networking Explained: IP, DNS &amp; Protocols | SITER</title>
+  <meta name="description" content="Learn computer networking from the ground up: IP addresses, DNS, routers, switches, TCP, UDP, HTTPS, ports and practical lab exercises.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#10243a">
+  <link rel="canonical" href="https://siteracademynorge.no/en/blogs/computer-networking-explained/">
+  <link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/computer-networking-explained/">
+  <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/computer-networking-explained/">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SITER Academy Norway">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Computer Networking Explained: IP, DNS, Routers, Protocols and the Internet">
+  <meta property="og:description" content="Learn computer networking from the ground up: IP addresses, DNS, routers, switches, TCP, UDP, HTTPS, ports and practical lab exercises.">
+  <meta property="og:url" content="https://siteracademynorge.no/en/blogs/computer-networking-explained/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82">
+  <meta property="og:image:alt" content="Computer network hardware and electronic circuit components">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-09">
+  <meta property="article:section" content="IT · Computer networking">
+  <meta property="article:tag" content="computer networking explained">
+  <meta property="article:tag" content="IP address and DNS">
+  <meta property="article:tag" content="TCP IP basics">
+  <meta property="article:tag" content="networking for beginners">
+  <meta property="article:tag" content="network engineer skills">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Computer Networking Explained: IP, DNS, Routers, Protocols and the Internet">
+  <meta name="twitter:description" content="Learn computer networking from the ground up: IP addresses, DNS, routers, switches, TCP, UDP, HTTPS, ports and practical lab exercises.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82">
+  <meta name="twitter:image:alt" content="Computer network hardware and electronic circuit components">
+  <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://siteracademynorge.no/en/blogs/computer-networking-explained/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://siteracademynorge.no/en/blogs/computer-networking-explained/"},"headline":"Computer Networking Explained: IP, DNS, Routers, Protocols and the Internet","description":"Learn computer networking from the ground up: IP addresses, DNS, routers, switches, TCP, UDP, HTTPS, ports and practical lab exercises.","image":["https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82"],"datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"SITER Academy Norway Editorial Team","url":"https://siteracademynorge.no/en/"},"publisher":{"@type":"Organization","name":"SITER Academy Norway","url":"https://siteracademynorge.no/en/","logo":{"@type":"ImageObject","url":"https://siteracademynorge.no/SITER%20Academy%20Norway.png"}},"articleSection":"IT · Computer networking","keywords":["computer networking explained","IP address and DNS","TCP IP basics","networking for beginners","network engineer skills"],"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://siteracademynorge.no/en/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://siteracademynorge.no/en/blogs/"},{"@type":"ListItem","position":3,"name":"Computer Networking Explained: IP, DNS, Routers, Protocols and the Internet","item":"https://siteracademynorge.no/en/blogs/computer-networking-explained/"}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/en/" aria-label="SITER Academy Norway home">
+      <img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo" width="58" height="58">
+      <span><span class="brand-name">SITER Academy <span>Norway</span></span><span class="brand-sub">Learn · Research · Grow</span></span>
+    </a>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="/en/about/">About</a><a href="/en/courses/">Courses</a><a href="/en/research/">Research</a><a href="/en/insights/">Insights</a><a href="/en/blogs/" aria-current="page">Blogs</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="/en/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="container blog-hero-inner">
+      <div class="blog-hero-copy">
+        <div class="breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/blogs/">Blogs</a> <span aria-hidden="true">/</span> IT · Computer networking</div>
+        <span class="blog-meta-chip">IT · Computer networking</span>
+        <h1>Computer Networking Explained: IP, DNS, Routers, Protocols and the Internet</h1>
+        <p class="blog-deck">Computer networks make the internet, cloud platforms, business applications and connected devices possible. Understanding a few core ideas—addresses, routing, name resolution and protocols—gives beginners a practical foundation for IT support, cybersecurity, cloud engineering and network administration.</p>
+        <div class="blog-byline"><span>By SITER Academy Norway Editorial Team</span><span>Updated 9 December 2026</span><span>8–10 minute read</span></div>
+      </div>
+      <figure class="blog-hero-image">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82" alt="Computer network hardware and electronic circuit components" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative technology and workplace photography served through the Unsplash image CDN.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container blog-article-layout">
+    <aside class="blog-toc" aria-label="Article contents"><h2>In this article</h2><ol><li><a href="#network-basics">What is a computer network?</a></li>
+<li><a href="#addresses">IP addresses, subnets and DNS</a></li>
+<li><a href="#devices">What do routers, switches and access points do?</a></li>
+<li><a href="#protocols">TCP, UDP, HTTPS and ports</a></li>
+<li><a href="#learn-networking">How to practise networking skills</a></li><li><a href="#faqs">Frequently asked questions</a></li><li><a href="#sources">Official sources and further reading</a></li></ol></aside>
+    <article class="blog-content">
+      <p>Computer networks make the internet, cloud platforms, business applications and connected devices possible. Understanding a few core ideas—addresses, routing, name resolution and protocols—gives beginners a practical foundation for IT support, cybersecurity, cloud engineering and network administration.</p>
+      <h2 id="network-basics">1. What is a computer network?</h2>
+<p>A <strong>computer network</strong> is a group of devices that exchange information over wired or wireless connections. A home network might connect laptops, phones, printers and a router. An enterprise network can connect offices, data centres, cloud services and remote workers.</p><p>Networks are built from physical or virtual links, network interfaces, addressing, routing and agreed communication rules called <strong>protocols</strong>. The goal is not simply to connect devices; it is to deliver data to the right destination reliably and securely.</p>
+<h2 id="addresses">2. IP addresses, subnets and DNS</h2>
+<p>An <strong>IP address</strong> identifies a network interface for communication using Internet Protocol. IPv4 addresses are commonly written as four numbers separated by dots; IPv6 uses a longer hexadecimal format to provide a much larger address space.</p><p>A <strong>subnet</strong> groups addresses into a network range. The subnet mask or prefix length helps a device determine whether a destination is local or should be reached through a router. Private address ranges are commonly used inside homes and organisations, while public addresses are routable on the internet.</p><p><strong>DNS (Domain Name System)</strong> translates human-readable names such as a website domain into records that help a device locate the right service. DNS is often compared with a phone book, but it is a distributed, hierarchical system with different record types, caching and delegation.</p>
+<h2 id="devices">3. What do routers, switches and access points do?</h2>
+<p>A <strong>switch</strong> connects devices within a local network and forwards Ethernet frames using hardware addresses. A <strong>router</strong> connects different IP networks and chooses where packets should go next. A wireless access point lets Wi-Fi devices join a network; many home routers combine routing, switching and Wi-Fi in one appliance.</p><p>Firewalls apply rules to network traffic. They may filter connections by address, port, protocol, application or identity. In cloud environments, similar controls are configured through virtual networks, security groups, network access-control lists and managed firewall services.</p>
+<h2 id="protocols">4. TCP, UDP, HTTPS and ports</h2>
+<p><strong>TCP</strong> provides a connection-oriented transport with sequencing, retransmission and flow control. It is useful when applications need an ordered, reliable byte stream. <strong>UDP</strong> is connectionless and has less built-in delivery overhead; applications use it when low latency or application-managed delivery is appropriate.</p><p><strong>Ports</strong> help a device deliver traffic to the correct application or service. HTTPS normally uses TCP port 443, while DNS commonly uses port 53 over UDP or TCP depending on the query and use case. These are conventions, not proof that a service is safe.</p><p><strong>HTTPS</strong> protects web traffic using TLS encryption and authentication. It helps prevent network observers from reading or silently changing data in transit, but it does not make a malicious website trustworthy.</p>
+<h2 id="learn-networking">5. How to practise networking skills</h2>
+<ol><li>Learn IPv4, IPv6, subnet masks, gateways and DNS before memorising advanced vendor commands.</li><li>Build a small lab with virtual machines, a network simulator or spare home equipment.</li><li>Use tools such as <code>ping</code>, <code>traceroute</code>/<code>tracert</code>, <code>ipconfig</code>/<code>ip</code>, <code>nslookup</code> and Wireshark to observe what is happening.</li><li>Practise subnetting, VLANs, DHCP, routing, firewall rules and troubleshooting one layer at a time.</li><li>Write down the topology, problem, tests, findings and final fix as a portfolio case study.</li></ol><p>For an entry-level IT role, explain how you isolate a fault: check the physical link, IP configuration, local gateway, DNS resolution, route, firewall and application. A repeatable diagnostic method is more valuable than guessing.</p>
+      <h2 id="faqs">Frequently asked questions</h2>
+      <div class="blog-faq"><details open><summary>Do I need to learn networking before cybersecurity?</summary><p>Basic networking is essential for understanding how devices communicate, how attacks travel and where defensive controls operate. You can learn security alongside networking, but do not skip IP addressing, DNS, routing, ports and common protocols.</p></details>
+<details><summary>What is the difference between a router and a switch?</summary><p>A switch usually connects devices inside a local network. A router connects separate IP networks and forwards packets between them.</p></details>
+<details><summary>Can I practise networking without buying equipment?</summary><p>Yes. Network simulators, virtual machines and command-line tools let you build useful labs on a computer. Document each lab and explain what the commands demonstrate.</p></details></div>
+      <section class="blog-sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Further reading and references</h2>
+        <p>Use these technical and learning resources to explore the subject in more depth.</p>
+        <ul><li><a href="https://www.cloudflare.com/learning/network-layer/what-is-a-computer-network/" target="_blank" rel="noopener noreferrer">Cloudflare Learning Center: What is a computer network?</a></li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">Cloudflare Learning Center: What is DNS?</a></li>
+<li><a href="https://skillsforall.com/" target="_blank" rel="noopener noreferrer">Cisco Skills for All</a></li></ul>
+      </section>
+      <p class="blog-disclaimer"><strong>Editorial note:</strong> This article is an educational overview, not professional, security or legal advice. Evaluate technical choices against your own requirements, risks and operating environment.</p>
+      <div class="blog-related"><h2>Related reading</h2><p><a href="/en/blogs/cybersecurity-for-beginners/">Explore the related guide</a> · <a href="/en/blogs/how-computers-work/">Read another practical guide</a> · <a href="/en/blogs/what-is-data-engineering/">Continue learning</a></p><p>Browse all technology and career articles in the <a href="/en/blogs/">SITER Academy Blogs directory</a>, or explore <a href="/en/career-guidance/">career guidance</a> and <a href="/en/courses/">technology programmes</a>.</p></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand footer-brand" href="/en/"><img class="brand-mark" src="/SITER%20Academy%20Norway.png" alt="SITER Academy Norway logo" width="58" height="58"><span><span class="brand-name" style="color:#fff">SITER Academy <span>Norway</span></span><span class="brand-sub" style="color:#aebdca">Learn · Research · Grow</span></span></a><p class="footer-about">Professional technology learning, applied projects, learner support, research and academic collaboration.</p></div>
+      <div><h2 class="footer-title">Programmes</h2><div class="footer-links"><a href="/en/courses/">All programmes</a><a href="/en/ai-engineer/">AI Engineering</a><a href="/en/data-engineer/">Data Engineering</a><a href="/en/full-stack-development/">Full Stack Development</a></div></div>
+      <div><h2 class="footer-title">Learning support</h2><div class="footer-links"><a href="/en/training-labs/">Training Labs</a><a href="/en/career-guidance/">Career Guidance</a><a href="/en/admissions/">Admissions</a></div></div>
+      <div><h2 class="footer-title">Community & research</h2><div class="footer-links"><a href="/en/research/">Research</a><a href="/en/conferences/">Conferences & Events</a><a href="/ejite/en/">EJITE Journal</a></div></div>
+      <div><h2 class="footer-title">Information</h2><div class="footer-links"><a href="/en/insights/">Insights & Resources</a><a href="/en/blogs/">Blogs</a><a href="/en/contact/">Contact</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/sitemap/">HTML Sitemap</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> SITER Academy Norway. All rights reserved.</span><span>Educational content is for general learning and career awareness.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
