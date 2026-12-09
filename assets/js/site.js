@@ -298,6 +298,13 @@
     ];
     const match = pageImageGroups.find(([pattern]) => pattern.test(currentPath));
     const selectedPhoto = match ? match[1] : "photo-1522071820081-009f0129c71c";
+    const pageHeroUrl = "https://images.unsplash.com/" + selectedPhoto + "?auto=format&fit=crop&w=2200&q=85";
+    const pageHeroPreload = document.createElement("link");
+    pageHeroPreload.rel = "preload";
+    pageHeroPreload.as = "image";
+    pageHeroPreload.href = pageHeroUrl;
+    pageHeroPreload.fetchPriority = "high";
+    document.head.appendChild(pageHeroPreload);
     pageHero.style.setProperty("--page-hero-image", unsplash(selectedPhoto));
   }
 
