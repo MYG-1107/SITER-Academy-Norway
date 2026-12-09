@@ -67,8 +67,15 @@ if (pageHero && !pageHero.querySelector(".ejite-page-hero-media")) {
     const image = document.createElement("img");
     image.src = imageUrl;
     image.alt = pageImage[2];
-    image.loading = "lazy";
+    image.loading = "eager";
     image.decoding = "async";
+    image.fetchPriority = "high";
+    const pageHeroPreload = document.createElement("link");
+    pageHeroPreload.rel = "preload";
+    pageHeroPreload.as = "image";
+    pageHeroPreload.href = imageUrl;
+    pageHeroPreload.fetchPriority = "high";
+    document.head.appendChild(pageHeroPreload);
     figure.appendChild(image);
 
     wrap.append(copy, figure);
