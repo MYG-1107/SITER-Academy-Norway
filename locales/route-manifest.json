@@ -263,7 +263,27 @@
       "/blogs/how-to-get-an-it-job-in-new-zealand/",
       "/blogs/how-to-get-an-it-job-in-singapore/",
       "/blogs/how-to-get-an-it-job-in-the-uae/",
-      "/blogs/how-to-get-an-it-job-in-sweden/"
+      "/blogs/how-to-get-an-it-job-in-sweden/",
+      "/blogs/ai-agents-explained-guide/",
+      "/blogs/ai-agents-vs-ai-assistants/",
+      "/blogs/model-context-protocol-mcp-explained/",
+      "/blogs/retrieval-augmented-generation-rag-explained/",
+      "/blogs/rag-vs-fine-tuning/",
+      "/blogs/prompt-injection-and-llm-security/",
+      "/blogs/ai-coding-agents-vibe-coding-guide/",
+      "/blogs/how-to-build-an-ai-agent/",
+      "/blogs/ai-evaluation-llm-evals-guide/",
+      "/blogs/run-local-llms-on-your-computer/",
+      "/blogs/ai-automation-workflows-for-small-business/",
+      "/blogs/responsible-ai-governance-guide/",
+      "/blogs/ai-engineer-roadmap-2027/",
+      "/blogs/cybersecurity-career-roadmap-2027/",
+      "/blogs/passkeys-vs-passwords-mfa-guide/",
+      "/blogs/zero-trust-security-explained/",
+      "/blogs/docker-containers-for-beginners/",
+      "/blogs/kubernetes-for-beginners/",
+      "/blogs/devops-roadmap-ci-cd-github-actions/",
+      "/blogs/data-analyst-roadmap-sql-python-power-bi/"
     ],
     "no": [
       "/"

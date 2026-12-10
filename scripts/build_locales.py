@@ -521,6 +521,86 @@ def build_sitemap(manifest: dict) -> str:
             "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
             "Digital network visual representing connected technology services",
         ),
+        "/blogs/ai-agents-explained-guide/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence visual represented by a glowing digital network",
+        ),
+        "/blogs/ai-agents-vs-ai-assistants/": (
+            "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Small white robot representing an artificial intelligence assistant",
+        ),
+        "/blogs/model-context-protocol-mcp-explained/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Close-up of a computer circuit board representing connected software systems",
+        ),
+        "/blogs/retrieval-augmented-generation-rag-explained/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Laptop showing source code and technical work in a software development workspace",
+        ),
+        "/blogs/rag-vs-fine-tuning/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence and digital technology illustration",
+        ),
+        "/blogs/prompt-injection-and-llm-security/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital cybersecurity illustration with glowing security symbols and network lines",
+        ),
+        "/blogs/ai-coding-agents-vibe-coding-guide/": (
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Laptop with a code editor on a developer's desk",
+        ),
+        "/blogs/how-to-build-an-ai-agent/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract AI technology visual representing an intelligent software system",
+        ),
+        "/blogs/ai-evaluation-llm-evals-guide/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Analytics dashboard with charts used to review application performance",
+        ),
+        "/blogs/run-local-llms-on-your-computer/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of illuminated servers in a modern computing data centre",
+        ),
+        "/blogs/ai-automation-workflows-for-small-business/": (
+            "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Team collaborating around computers in a modern office workspace",
+        ),
+        "/blogs/responsible-ai-governance-guide/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Professional working at a laptop while reviewing digital information",
+        ),
+        "/blogs/ai-engineer-roadmap-2027/": (
+            "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer workspace with computer screens used for programming",
+        ),
+        "/blogs/cybersecurity-career-roadmap-2027/": (
+            "https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital cybersecurity visual with glowing network connections",
+        ),
+        "/blogs/passkeys-vs-passwords-mfa-guide/": (
+            "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Smartphone used for secure digital sign-in and account authentication",
+        ),
+        "/blogs/zero-trust-security-explained/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Network and data visualisation representing protected digital infrastructure",
+        ),
+        "/blogs/docker-containers-for-beginners/": (
+            "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer screen showing software code in a development environment",
+        ),
+        "/blogs/kubernetes-for-beginners/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre representing a cloud-native cluster",
+        ),
+        "/blogs/devops-roadmap-ci-cd-github-actions/": (
+            "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer hardware and circuit components representing software infrastructure",
+        ),
+        "/blogs/data-analyst-roadmap-sql-python-power-bi/": (
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Business analytics dashboard and charts displayed on a computer screen",
+        ),
     }
     for route in manifest["site"]["en"]:
         if route != "/":
