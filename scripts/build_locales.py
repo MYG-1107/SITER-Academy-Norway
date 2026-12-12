@@ -601,6 +601,114 @@ def build_sitemap(manifest: dict) -> str:
             "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
             "Business analytics dashboard and charts displayed on a computer screen",
         ),
+        "/best-it-academy/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating around computers in a technology workspace",
+        ),
+        "/best-full-stack-development-academy/": (
+            "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Code displayed on a computer screen during software development",
+        ),
+        "/best-ai-courses/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation on a digital display",
+        ),
+        "/best-data-courses/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data dashboards and analytics charts on a computer screen",
+        ),
+        "/best-it-fundamentals-courses/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer hardware and electronic components on a workbench",
+        ),
+        "/online-it-academy/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Student studying a technology lesson on a laptop",
+        ),
+        "/it-courses-for-beginners/": (
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Laptop showing a code editor on a desk",
+        ),
+        "/it-academy-in-norway/": (
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Colleagues collaborating at a table in a modern workplace",
+        ),
+        "/full-stack-development-courses/": (
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Software developer working with code on a desktop monitor",
+        ),
+        "/web-development-academy/": (
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Web developer workspace with a laptop and programming tools",
+        ),
+        "/frontend-development-courses/": (
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Frontend development code editor visible on a computer screen",
+        ),
+        "/backend-development-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of server infrastructure in a data centre",
+        ),
+        "/python-programming-courses/": (
+            "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Programming code displayed on a laptop screen",
+        ),
+        "/ai-courses-for-beginners/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Artificial intelligence concept represented by connected digital nodes",
+        ),
+        "/generative-ai-courses/": (
+            "https://images.unsplash.com/photo-1675557009875-436f3e0a1c3b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract generative AI visualisation on a computer display",
+        ),
+        "/machine-learning-courses/": (
+            "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code for a machine learning project",
+        ),
+        "/data-analytics-courses/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Analytics dashboard with charts and data visualisations",
+        ),
+        "/data-engineering-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Server racks representing data infrastructure and platform operations",
+        ),
+        "/sql-database-courses/": (
+            "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Database visualisation shown on a computer monitor",
+        ),
+        "/cloud-computing-courses/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital globe representing connected cloud infrastructure",
+        ),
+        "/cybersecurity-courses/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Cybersecurity themed digital lock and network visualisation",
+        ),
+        "/networking-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Network and server infrastructure inside a data centre",
+        ),
+        "/devops-training-courses/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer hardware and development workstation components",
+        ),
+        "/software-testing-courses/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer screen used for software testing and development",
+        ),
+        "/technology-career-training/": (
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Professionals discussing technology career development in a team meeting",
+        ),
+        "/it-training-for-working-professionals/": (
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Working professionals collaborating in an office environment",
+        ),
+        "/technology-learning-pathways/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating around computers in a technology workspace",
+        ),
     }
     for route in manifest["site"]["en"]:
         if route != "/":
