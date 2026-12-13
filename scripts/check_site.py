@@ -178,9 +178,10 @@ for file in html_files:
     relative = file.relative_to(ROOT).as_posix()
     source_text = file.read_text(encoding="utf-8")
     parser = parse_page(file)
-    if "GTM-PZ63RRCV" not in source_text:
-        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
     is_noindex = "noindex" in parser.robots
+    is_legacy_redirect = bool(parser.refresh_target) and parser.refresh_target == parser.canonical
+    if not is_legacy_redirect and "GTM-PZ63RRCV" not in source_text:
+        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
     is_ejite_portal = relative.startswith("ejite/")
     prefixed_page = is_prefixed_canonical_page(relative)
 
@@ -229,7 +230,7 @@ for file in html_files:
     if footer and not is_ejite_portal and "/SITER%20Academy%20Norway.png" not in footer.group(0):
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
 
-    if is_ejite_portal and not is_noindex:
+    if is_ejite_portal and not is_noindex and not is_legacy_redirect:
         main_match = re.search(r"<main\b[\s\S]*?</main>", source_text, re.IGNORECASE)
         main_html = main_match.group(0) if main_match else ""
         if not parser.keywords or len([item for item in parser.keywords.split(",") if item.strip()]) < 5:
@@ -245,7 +246,7 @@ for file in html_files:
         if parser.og_description != parser.description:
             errors.append(f"{relative}: EJITE Open Graph description must match the meta description")
 
-    if relative != "404.html" and not is_noindex:
+    if relative != "404.html" and not is_noindex and not is_legacy_redirect:
         if not parser.title.strip():
             errors.append(f"{relative}: missing <title>")
         if not parser.description:
@@ -383,13 +384,13 @@ else:
         errors.append(f"SEO metadata catalog is invalid: {exc}")
 
 # Sitemap and public crawling configuration.
-html_sitemap_page = ROOT / "sitemap" / "index.html"
+html_sitemap_page = ROOT / "en" / "sitemap" / "index.html"
 if html_sitemap_page.exists():
     html_sitemap_source = html_sitemap_page.read_text(encoding="utf-8")
     if 'href="/sitemap.xml"' not in html_sitemap_source:
-        errors.append("HTML sitemap page must link visitors and crawlers to /sitemap.xml")
+        errors.append("Canonical HTML sitemap page must link visitors and crawlers to /sitemap.xml")
     if "HTML Sitemap" not in html_sitemap_source:
-        errors.append("The /sitemap/ route must be clearly identified as the human-facing HTML directory")
+        errors.append("The /en/sitemap/ canonical route must be clearly identified as the human-facing HTML directory")
 
 # Validate sitemap URL coverage and hreflang targets.
 # /sitemap/ is the human-facing HTML directory; search engines must use /sitemap.xml.
