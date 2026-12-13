@@ -26,6 +26,7 @@ GTM_SNIPPET = """<!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
 <!-- End Google Tag Manager -->"""
 SITEMAP = ROOT / "sitemap.xml"
+SEO_METADATA = ROOT / "locales" / "seo-metadata.json"
 LANGUAGES = [
     "en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl",
     "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh",
@@ -36,14 +37,14 @@ SITE_REQUIRED = {
     "navContact", "skip", "language", "heroTitle", "heroLead", "ctaCourses",
     "ctaContact", "sectionTitle", "sectionLead", "ai", "data", "software",
     "cloud", "researchTitle", "researchLead", "ejiteTitle", "ejiteLead",
-    "note", "footer", "code", "name", "nativeName", "dir", "ogLocale",
+    "note", "footer", "code", "name", "nativeName", "dir", "ogLocale", "seoTitle", "seoDescription", "seoKeywords",
 }
 EJITE_REQUIRED = {
     "navTopics", "navCall", "navGuidelines", "navReview", "navPublications",
     "navEditorial", "navPaperchair", "heroTitle", "tagline", "heroLead",
     "ctaCall", "ctaTopics", "aboutTitle", "aboutText", "peerTitle",
     "peerText", "openTitle", "openText", "note", "footer", "code", "name",
-    "nativeName", "dir", "ogLocale",
+    "nativeName", "dir", "ogLocale", "seoTitle", "seoDescription", "seoKeywords",
 }
 
 
@@ -52,6 +53,11 @@ def read_dictionary(scope: str, lang: str) -> dict:
     if not path.exists():
         raise ValueError(f"Missing locale dictionary: {path.relative_to(ROOT)}")
     data = json.loads(path.read_text(encoding="utf-8"))
+    seo_catalog = json.loads(SEO_METADATA.read_text(encoding="utf-8"))
+    try:
+        data.update(seo_catalog[scope][lang])
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"Missing SEO metadata for {scope}/{lang} in locales/seo-metadata.json") from exc
     required = SITE_REQUIRED if scope == "site" else EJITE_REQUIRED
     missing = sorted(required - data.keys())
     if missing:
@@ -60,6 +66,12 @@ def read_dictionary(scope: str, lang: str) -> dict:
         raise ValueError(f"{path.relative_to(ROOT)} has mismatched language code")
     if data["dir"] not in {"ltr", "rtl"}:
         raise ValueError(f"{path.relative_to(ROOT)} has invalid text direction")
+    if not data["seoTitle"].strip() or len(data["seoTitle"]) > 110:
+        raise ValueError(f"{path.relative_to(ROOT)} has an invalid SEO title length")
+    if not data["seoDescription"].strip() or len(data["seoDescription"]) > 260:
+        raise ValueError(f"{path.relative_to(ROOT)} has an invalid SEO description length")
+    if len([word for word in data["seoKeywords"].split(",") if word.strip()]) < 5:
+        raise ValueError(f"{path.relative_to(ROOT)} must define at least five localized SEO keywords")
     return data
 
 
@@ -129,8 +141,9 @@ def site_course_graph(data: dict) -> str:
 def render_site_home(data: dict) -> str:
     lang = data["code"]
     base = f"{DOMAIN}/{lang}/"
-    title = escape(data["heroTitle"] + " | SITER Academy Norway")
-    description = escape(data["heroLead"])
+    title = escape(data["seoTitle"])
+    description = escape(data["seoDescription"])
+    keywords = escape(data["seoKeywords"])
     cards = [
         ("AI", "ai", "/en/ai-engineer/"),
         ("D", "data", "/en/data-engineer/"),
@@ -192,6 +205,7 @@ def render_site_home(data: dict) -> str:
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{description}">
+<meta name="keywords" content="{keywords}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#10243a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SITER Academy Norway">
@@ -276,7 +290,7 @@ def ejite_jsonld(data: dict, canonical: str) -> str:
             {
                 "@type": "WebPage",
                 "name": data["heroTitle"],
-                "description": data["heroLead"],
+                "description": data["seoDescription"],
                 "url": canonical,
                 "inLanguage": data["code"],
             },
@@ -288,12 +302,14 @@ def ejite_jsonld(data: dict, canonical: str) -> str:
 def render_ejite_home(data: dict) -> str:
     lang = data["code"]
     base = f"{DOMAIN}/ejite/{lang}/"
-    title = escape(data["heroTitle"] + " | EJITE — European Journal of Ingenious Technology and Engineering")
-    description = escape(data["heroLead"])
+    title = escape(data["seoTitle"])
+    description = escape(data["seoDescription"])
+    hero_description = escape(data["heroLead"])
+    keywords = escape(data["seoKeywords"])
     return f'''<!doctype html>
 <html lang="{escape(lang)}" dir="{escape(data["dir"])}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="{description}"><meta name="keywords" content="{keywords}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#142d47">
 <meta property="og:type" content="website"><meta property="og:site_name" content="EJITE">
 <meta property="og:locale" content="{escape(data["ogLocale"])}"><meta property="og:title" content="{title}">
@@ -323,7 +339,7 @@ def render_ejite_home(data: dict) -> str:
 <a href="/ejite/en/paperchair/">{escape(data["navPaperchair"])}</a></nav></div></header>
 <main id="main"><section class="ejite-home-hero"><div class="ejite-wrap"><div class="ejite-home-grid"><div>
 <span class="ejite-kicker">{escape(data["tagline"])}</span><h1>{escape(data["heroTitle"])}</h1>
-<span class="ejite-one-line">{escape(data["tagline"])}</span><p class="ejite-lead">{description}</p>
+<span class="ejite-one-line">{escape(data["tagline"])}</span><p class="ejite-lead">{hero_description}</p>
 <div class="ejite-actions"><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
 <a class="ejite-btn ejite-btn-outline" href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])}</a></div></div>
 <div class="ejite-hero-panel"><h2>{escape(data["aboutTitle"])}</h2><p>{escape(data["aboutText"])}</p>
@@ -335,7 +351,7 @@ def render_ejite_home(data: dict) -> str:
 <article class="ejite-card"><h3>{escape(data["openTitle"])}</h3><p>{escape(data["openText"])}</p><a href="/ejite/en/open-access/">{escape(data["openTitle"])} →</a></article>
 <article class="ejite-card"><h3>{escape(data["navTopics"])}</h3><p>{description}</p><a href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])} →</a></article></div></div></section>
 <section class="ejite-section ejite-section-soft"><div class="ejite-wrap"><div class="ejite-section-heading">
-<h2>{escape(data["ctaCall"])}</h2><p>{description}</p><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
+<h2>{escape(data["ctaCall"])}</h2><p>{hero_description}</p><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
 </div></div></section></main>
 <footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid">
 <div><a class="ejite-footer-logo-link" href="/ejite/{lang}/"><img class="ejite-footer-logo" src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>

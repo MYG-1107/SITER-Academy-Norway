@@ -18,6 +18,7 @@ The English page trees preserve the existing full programme, support, journal, p
 - `locales/site/{lang}.json`: main-site copy and metadata.
 - `locales/ejite/{lang}.json`: EJITE copy and metadata.
 - `locales/route-manifest.json`: available routes by language and scope.
+- `locales/seo-metadata.json`: localized SEO titles, descriptions and keyword phrases for SITER and EJITE in every supported language.
 
 Use the English dictionary as the key reference. Preserve the same key names when adding translations. Keep the journal name, legal entity names, programme names and policy details accurate; do not translate a credential or organization name into a different credential or organization.
 
@@ -32,6 +33,6 @@ python scripts/check_site.py
 node --check assets/js/locale-switcher.js
 ```
 
-The generator renders the non-English landing pages, normalizes legacy EJITE structured-data URLs, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
+The generator renders the non-English landing pages using the matching localized SEO title, description and keyword set, normalizes legacy EJITE structured-data URLs, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
 
 Arabic uses `dir="rtl"`; the other supported locales use `dir="ltr"`. The language preference is stored in `localStorage` and shared between the main site and EJITE.
