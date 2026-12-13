@@ -474,7 +474,7 @@ else:
                 errors.append(f"{source_url}: do not combine a permanent redirect with noindex")
             if target_url not in sitemap_urls:
                 errors.append(f"{source_url}: redirect target is not included in sitemap.xml")
-            if source_url in sitemap_urls:
+            if DOMAIN + source_url in sitemap_urls:
                 errors.append(f"{source_url}: redirected legacy URL must not be in sitemap.xml")
     except (ValueError, OSError, TypeError) as exc:
         errors.append(f"legacy redirect catalogue is invalid: {exc}")
