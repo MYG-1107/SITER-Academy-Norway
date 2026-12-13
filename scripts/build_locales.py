@@ -1089,9 +1089,7 @@ def check_existing(manifest: dict) -> None:
             failures.append(f"Missing legacy redirect target: {target}")
             continue
         redirect_html = source_file.read_text(encoding="utf-8")
-        if f'http-equiv="refresh" content="0; url="{DOMAIN}{target}"' in redirect_html:
-            pass
-        elif f'content="0; url={DOMAIN}{target}"' not in redirect_html:
+        if f'content="0; url={DOMAIN}{target}"' not in redirect_html:
             failures.append(f"Legacy URL is not an instant redirect to its canonical target: {source}")
         if f'<link rel="canonical" href="{DOMAIN}{target}">' not in redirect_html:
             failures.append(f"Legacy URL has an incorrect canonical destination: {source}")
