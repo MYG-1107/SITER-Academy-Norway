@@ -36,3 +36,9 @@ node --check assets/js/locale-switcher.js
 The generator renders the non-English landing pages using the matching localized SEO title, description and keyword set, normalizes legacy EJITE structured-data URLs, rebuilds the route manifest and regenerates the XML sitemap with `xhtml:link` hreflang alternates. The static validator checks the generated routes, locale dictionaries, canonical URLs, hreflang destinations, structured data, image alt text, internal assets and sitemap entries.
 
 Arabic uses `dir="rtl"`; the other supported locales use `dir="ltr"`. The language preference is stored in `localStorage` and shared between the main site and EJITE.
+
+## EJITE page imagery and detailed-page SEO
+
+`locales/ejite/page-images-seo.json` is the source-of-truth catalogue for EJITE detail-page keyword phrases, contextual editorial photographs and localized image alt text. `python scripts/build_locales.py` applies the catalogue to every EJITE HTML page, including the localized home routes and legacy aliases. It adds a visible image, contextual Open Graph/Twitter image metadata, page-specific keywords and consistent social titles/descriptions.
+
+The EJITE detailed editorial, policy, submission and proceedings pages remain English-only until their full page content has been translated and reviewed. The language switcher must not claim an alternate-language page exists when it does not.

@@ -15,3 +15,22 @@ The site uses image backgrounds from the Unsplash image CDN for decorative, cont
 | General learning pages | \`photo-1541339907198-e08756dedf3f\` | Education |
 
 Images are embedded from the Unsplash CDN and used under the [Unsplash License](https://unsplash.com/license). This project does not use the authenticated Unsplash API; no API key is embedded in the website.
+
+## EJITE page imagery
+
+The EJITE page generator uses the Unsplash image CDN with the free Unsplash License. Images are illustrative editorial photography, not representations of EJITE staff, authors, reviewers, institutions or specific research results. Attribution is included in the page caption as a courtesy.
+
+| EJITE page context | Unsplash image ID |
+|---|---|
+| Scholarly collaboration and journal overview | `photo-1522071820081-009f0129c71c` |
+| Research laboratory and peer review | `photo-1532094349884-543bc11b234d` |
+| Research topics and engineering technology | `photo-1518770660439-4636190af475` |
+| Publications and journal archives | `photo-1507842217343-583bb7270b66` |
+| Author and reviewer guidance | `photo-1541339907198-e08756dedf3f` |
+| Manuscript writing and submission | `photo-1455390582262-044cdead277a` |
+| Publication policies and ethics | `photo-1454165804606-c3d57bc86b40` |
+| PaperChair and editorial workflow | `photo-1547658719-da2b51169166` |
+| Conference proceedings | `photo-1540575467063-178a50c2df87` |
+| Publication charges and fee transparency | `photo-1554224155-6726b3ff858f` |
+
+The images are hotlinked from Unsplash's image CDN, not fetched through an unauthenticated API endpoint. Unsplash's free licence permits commercial and non-commercial use without mandatory attribution; the site nevertheless provides a visible source credit. The retired Unsplash Source endpoint is not used.

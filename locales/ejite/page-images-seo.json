@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "provider": "Unsplash",
+  "license": "https://unsplash.com/license",
+  "imageParameters": "auto=format&fit=crop&w=1600&h=900&q=82",
+  "images": {
+    "collaboration": {
+      "id": "photo-1522071820081-009f0129c71c",
+      "alt": "Researchers and colleagues collaborating around a table"
+    },
+    "data": {
+      "id": "photo-1551288049-bebda4e38f71",
+      "alt": "Data analytics dashboard visualisation on a computer screen"
+    },
+    "technology": {
+      "id": "photo-1518770660439-4636190af475",
+      "alt": "Close-up of electronic components and a technology circuit board"
+    },
+    "research": {
+      "id": "photo-1532094349884-543bc11b234d",
+      "alt": "Scientific research laboratory equipment"
+    },
+    "library": {
+      "id": "photo-1507842217343-583bb7270b66",
+      "alt": "Academic library with shelves of research books"
+    },
+    "education": {
+      "id": "photo-1541339907198-e08756dedf3f",
+      "alt": "University campus and academic learning environment"
+    },
+    "writing": {
+      "id": "photo-1455390582262-044cdead277a",
+      "alt": "Notebook and writing materials used for academic work"
+    },
+    "policy": {
+      "id": "photo-1454165804606-c3d57bc86b40",
+      "alt": "Documents and notes arranged for a professional review"
+    },
+    "software": {
+      "id": "photo-1547658719-da2b51169166",
+      "alt": "Web development workspace with a computer display"
+    },
+    "conference": {
+      "id": "photo-1540575467063-178a50c2df87",
+      "alt": "Conference venue prepared for a professional research event"
+    },
+    "ai": {
+      "id": "photo-1677442135703-1787eea5ce01",
+      "alt": "Abstract artificial intelligence and digital technology visual"
+    },
+    "cybersecurity": {
+      "id": "photo-1550751827-4bd374c3f58b",
+      "alt": "Cybersecurity concept with digital network imagery"
+    },
+    "cloud": {
+      "id": "photo-1451187580459-43490279c0fa",
+      "alt": "Global digital connectivity and cloud technology concept"
+    },
+    "finance": {
+      "id": "photo-1554224155-6726b3ff858f",
+      "alt": "Financial documents and calculator on a desk"
+    }
+  },
+  "pages": {
+    "about-publisher": {
+      "image": "collaboration",
+      "keywords": [
+        "EJITE publisher",
+        "journal publisher information",
+        "SITER Academy Norway",
+        "journal management",
+        "scholarly publishing",
+        "editorial office"
+      ]
+    },
+    "about": {
+      "image": "collaboration",
+      "keywords": [
+        "about EJITE",
+        "EJITE journal",
+        "engineering research journal",
+        "technology research",
+        "open access journal",
+        "peer reviewed publishing"
+      ]
+    },
+    "aims-scope": {
+      "image": "technology",
+      "keywords": [
+        "EJITE aims and scope",
+        "engineering research topics",
+        "artificial intelligence research",
+        "data technologies",
+        "cybersecurity research",
+        "networking and communication"
+      ]
+    },
+    "archives": {
+      "image": "library",
+      "keywords": [
+        "EJITE journal archive",
+        "journal issues",
+        "EJITE publications",
+        "conference proceedings",
+        "research articles",
+        "academic journal archive"
+      ]
+    },
+    "author-registration": {
+      "image": "education",
+      "keywords": [
+        "EJITE author registration",
+        "journal author account",
+        "manuscript submission account",
+        "institute selection",
+        "email verification",
+        "research paper submission"
+      ]
+    },
+    "call-for-papers": {
+      "image": "writing",
+      "keywords": [
+        "EJITE call for papers",
+        "submit research paper",
+        "engineering journal submissions",
+        "computer science research",
+        "technology manuscripts",
+        "open access publication"
+      ]
+    },
+    "contact": {
+      "image": "collaboration",
+      "keywords": [
+        "contact EJITE",
+        "EJITE editorial office",
+        "journal contact details",
+        "editorial enquiries",
+        "SITER Academy Norway",
+        "academic publishing support"
+      ]
+    },
+    "corrections-retractions": {
+      "image": "policy",
+      "keywords": [
+        "EJITE corrections policy",
+        "journal retractions",
+        "post publication corrections",
+        "expressions of concern",
+        "publication record integrity",
+        "editorial policy"
+      ]
+    },
+    "editor-login": {
+      "image": "data",
+      "keywords": [
+        "EJITE editor access",
+        "editor account information",
+        "journal editorial access",
+        "editor dashboard",
+        "PaperChair editor",
+        "journal administration"
+      ]
+    },
+    "editorial": {
+      "image": "collaboration",
+      "keywords": [
+        "EJITE editorial team",
+        "editorial board",
+        "journal editors",
+        "associate editors",
+        "editorial leadership",
+        "research journal governance"
+      ]
+    },
+    "for-authors": {
+      "image": "writing",
+      "keywords": [
+        "EJITE author guidelines",
+        "journal authors",
+        "manuscript preparation",
+        "research paper submission",
+        "author instructions",
+        "publication requirements"
+      ]
+    },
+    "for-reviewers": {
+      "image": "research",
+      "keywords": [
+        "EJITE reviewer guidelines",
+        "peer reviewer responsibilities",
+        "reviewer registration",
+        "manuscript assessment",
+        "double blind peer review",
+        "reviewer workflow"
+      ]
+    },
+    "institute-registration": {
+      "image": "education",
+      "keywords": [
+        "EJITE institute registration",
+        "college registration",
+        "research institute listing",
+        "institution profile",
+        "author institute selection",
+        "academic institution"
+      ]
+    },
+    "latest-issues": {
+      "image": "library",
+      "keywords": [
+        "latest EJITE issues",
+        "journal latest issue",
+        "EJITE volume and issue",
+        "research publications",
+        "journal articles",
+        "publication records"
+      ]
+    },
+    "login": {
+      "image": "software",
+      "keywords": [
+        "EJITE login information",
+        "PaperChair login",
+        "author account access",
+        "reviewer dashboard",
+        "secure journal access",
+        "email verification"
+      ]
+    },
+    "message-from-editor-in-chief": {
+      "image": "collaboration",
+      "keywords": [
+        "EJITE editor in chief message",
+        "editorial message",
+        "journal mission",
+        "research authors",
+        "reviewers and readers",
+        "scholarly communication"
+      ]
+    },
+    "open-access": {
+      "image": "library",
+      "keywords": [
+        "EJITE open access policy",
+        "copyright policy",
+        "article reuse",
+        "open access publishing",
+        "author rights",
+        "third party materials"
+      ]
+    },
+    "paperchair": {
+      "image": "software",
+      "keywords": [
+        "PaperChair platform",
+        "EJITE manuscript management",
+        "journal submission system",
+        "peer review platform",
+        "SITER Academy software",
+        "editorial workflow"
+      ]
+    },
+    "peer-review": {
+      "image": "research",
+      "keywords": [
+        "EJITE peer review policy",
+        "double blind peer review",
+        "reviewer responsibilities",
+        "editorial decisions",
+        "manuscript evaluation",
+        "research quality"
+      ]
+    },
+    "plagiarism-policy": {
+      "image": "writing",
+      "keywords": [
+        "EJITE plagiarism policy",
+        "research originality",
+        "similarity screening",
+        "duplicate submission",
+        "citation practices",
+        "responsible AI use"
+      ]
+    },
+    "privacy-policy": {
+      "image": "policy",
+      "keywords": [
+        "EJITE privacy policy",
+        "website privacy notice",
+        "personal information",
+        "data protection",
+        "PaperChair privacy",
+        "journal contact"
+      ]
+    },
+    "proceedings": {
+      "image": "conference",
+      "keywords": [
+        "EJITE conference proceedings",
+        "research conference records",
+        "symposium proceedings",
+        "conference publications",
+        "engineering technology events",
+        "academic proceedings"
+      ]
+    },
+    "proceedings/iciteb-2024": {
+      "image": "technology",
+      "keywords": [
+        "ICITEB 2024 proceedings",
+        "International Conference Innovative Technologies Engineering Business",
+        "EJITE Volume 1 Issue 1",
+        "conference research paper",
+        "IoT flood monitoring",
+        "machine learning application"
+      ]
+    },
+    "proceedings/international-symposium-2025": {
+      "image": "conference",
+      "keywords": [
+        "International Symposium 2025 proceedings",
+        "AI data cloud symposium",
+        "cybersecurity research event",
+        "SITER Academy Norway",
+        "Vel Tech research symposium",
+        "EJITE proceedings"
+      ]
+    },
+    "publication-ethics": {
+      "image": "policy",
+      "keywords": [
+        "EJITE publication ethics",
+        "research integrity",
+        "authorship ethics",
+        "conflict of interest",
+        "editorial conduct",
+        "publication standards"
+      ]
+    },
+    "publication-fees": {
+      "image": "finance",
+      "keywords": [
+        "EJITE publication fees",
+        "article processing charges",
+        "APC information",
+        "publication fee waivers",
+        "author fee transparency",
+        "journal publishing costs"
+      ]
+    },
+    "publication-process": {
+      "image": "software",
+      "keywords": [
+        "EJITE publication process",
+        "journal editorial workflow",
+        "peer review stages",
+        "camera ready manuscript",
+        "volume and issue publishing",
+        "article production"
+      ]
+    },
+    "reviewer-registration": {
+      "image": "research",
+      "keywords": [
+        "EJITE reviewer registration",
+        "peer reviewer account",
+        "reviewer resume upload",
+        "reviewer email verification",
+        "editor approval",
+        "review assignments"
+      ]
+    },
+    "submission-guidelines": {
+      "image": "writing",
+      "keywords": [
+        "EJITE submission guidelines",
+        "manuscript formatting",
+        "paper upload requirements",
+        "author registration",
+        "research paper files",
+        "journal submission process"
+      ]
+    },
+    "terms-and-conditions": {
+      "image": "policy",
+      "keywords": [
+        "EJITE terms and conditions",
+        "website terms of use",
+        "journal publication content",
+        "PaperChair service terms",
+        "website information",
+        "external links"
+      ]
+    }
+  },
+  "localizedHomeAlt": {
+    "en": "Illustrative photograph representing scholarly research and academic collaboration.",
+    "no": "Illustrasjonsfoto som viser forskning og akademisk samarbeid.",
+    "sv": "Illustrationsfoto som visar forskning och akademiskt samarbete.",
+    "da": "Illustrationsfoto, der viser forskning og akademisk samarbejde.",
+    "fi": "Kuvituskuva tutkimuksesta ja akateemisesta yhteistyöstä.",
+    "de": "Symbolfoto für Forschung und akademische Zusammenarbeit.",
+    "fr": "Photo illustrative de la recherche et de la collaboration universitaire.",
+    "es": "Fotografía ilustrativa de investigación y colaboración académica.",
+    "it": "Fotografia illustrativa di ricerca e collaborazione accademica.",
+    "pt": "Fotografia ilustrativa de investigação e colaboração académica.",
+    "nl": "Illustratieve foto van onderzoek en academische samenwerking.",
+    "pl": "Zdjęcie poglądowe przedstawiające badania i współpracę akademicką.",
+    "uk": "Ілюстративне фото досліджень та академічної співпраці.",
+    "el": "Ενδεικτική φωτογραφία έρευνας και ακαδημαϊκής συνεργασίας.",
+    "cs": "Ilustrační fotografie výzkumu a akademické spolupráce.",
+    "ro": "Fotografie ilustrativă despre cercetare și colaborare academică.",
+    "hu": "Illusztráció a kutatásról és az akadémiai együttműködésről.",
+    "ar": "صورة توضيحية للبحث والتعاون الأكاديمي.",
+    "hi": "शोध और शैक्षणिक सहयोग का उदाहरणात्मक चित्र।",
+    "ja": "研究と学術的な協力を表すイメージ写真。",
+    "ko": "연구 및 학술 협력을 보여주는 예시 이미지.",
+    "zh": "科研与学术合作的示意图片。"
+  }
+}

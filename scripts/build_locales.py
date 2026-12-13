@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
-from html import escape
+from html import escape, unescape
 import json
+import re
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -985,6 +986,204 @@ def normalize_legacy_ejite_urls() -> None:
             path.write_text(normalized, encoding="utf-8")
 
 
+
+def _matching_div_close(source: str, opening: re.Match[str]) -> int | None:
+    """Return the closing position for a previously matched opening div."""
+    depth = 1
+    tail = source[opening.end():]
+    for token in re.finditer(r"</?div\b[^>]*>", tail, re.IGNORECASE):
+        value = token.group(0)
+        if value.lower().startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return opening.end() + token.start()
+        elif not value.rstrip().endswith("/>"):
+            depth += 1
+    return None
+
+
+def _ejite_photo_markup(image_url: str, alt: str, hero: bool = False) -> str:
+    figure_class = "ejite-page-hero-media" if hero else "ejite-feature-image"
+    loading = "eager" if hero else "lazy"
+    priority = ' fetchpriority="high"' if hero else ""
+    return (
+        f'<figure class="{figure_class}">'
+        f'<img src="{escape(image_url)}" alt="{escape(alt)}" loading="{loading}" '
+        f'decoding="async" width="1600" height="900"{priority}>'
+        '<figcaption>Illustrative editorial photograph · '
+        '<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash free image licence</a>'
+        '</figcaption></figure>'
+    )
+
+
+def _ejite_route_and_language(path: Path) -> tuple[str, str]:
+    relative = path.relative_to(ROOT).as_posix().split("/")
+    parts = relative[1:-1]
+    language = "en"
+    if parts and parts[0] in LANGUAGES:
+        language = parts.pop(0)
+    route = "/".join(parts) or "home"
+    return route, language
+
+
+def enhance_ejite_page(path: Path, catalog: dict) -> bool:
+    """Add a relevant free image and complete page-level SEO metadata to an EJITE page."""
+    source = path.read_text(encoding="utf-8")
+    route, language = _ejite_route_and_language(path)
+    page_data = catalog.get("pages", {}).get(route, {})
+    image_key = page_data.get("image", "collaboration" if route == "home" else "research")
+    image_data = catalog.get("images", {}).get(image_key) or catalog["images"]["research"]
+    image_url = (
+        f'https://images.unsplash.com/{image_data["id"]}?{catalog["imageParameters"]}'
+    )
+    alt = (
+        catalog.get("localizedHomeAlt", {}).get(language, image_data["alt"])
+        if route == "home" else image_data["alt"]
+    )
+    keywords = ", ".join(page_data.get("keywords", []))
+    if route != "home" and not keywords:
+        title_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", source, re.IGNORECASE)
+        description_match = re.search(
+            r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',
+            source, re.IGNORECASE,
+        )
+        title_text = re.sub(r"<[^>]+>", "", unescape(title_match.group(1))).strip() if title_match else "EJITE"
+        description_text = unescape(description_match.group(1)).strip() if description_match else "Engineering and technology research."
+        keywords = ", ".join([
+            "EJITE journal", title_text, description_text[:90],
+            "open access journal", "engineering research", "technology research",
+            "academic publishing",
+        ])
+
+    # Insert a visible editorial image into the main content when the page does not already have one.
+    main_match = re.search(r"<main\b[^>]*>", source, re.IGNORECASE)
+    if main_match:
+        main_end = main_match.end()
+        main_close = source.lower().find("</main>", main_end)
+        main_content = source[main_end:main_close] if main_close >= 0 else source[main_end:]
+        has_external_photo = bool(re.search(
+            r'<img\b[^>]*src=["\']https://(?:images\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)/',
+            main_content, re.IGNORECASE,
+        ))
+        if not has_external_photo:
+            figure = _ejite_photo_markup(image_url, alt, hero=False)
+            hero_match = re.search(
+                r'<section\b[^>]*class=["\'][^"\']*ejite-page-hero[^"\']*["\'][^>]*>',
+                source[main_end:main_close if main_close >= 0 else None],
+                re.IGNORECASE,
+            )
+            if hero_match:
+                hero_start = main_end + hero_match.start()
+                hero_end = source.lower().find("</section>", hero_start)
+                section = source[hero_start:hero_end + len("</section>")]
+                section = re.sub(
+                    r'(class=["\'][^"\']*ejite-page-hero)(["\'])',
+                    r'\1 ejite-page-hero-has-image\2',
+                    section, count=1, flags=re.IGNORECASE,
+                )
+                wrap_match = re.search(r'<div\b[^>]*class=["\'][^"\']*ejite-wrap[^"\']*["\'][^>]*>', section, re.IGNORECASE)
+                if wrap_match:
+                    wrapper_close = _matching_div_close(section, wrap_match)
+                    if wrapper_close is not None:
+                        section = (
+                            section[:wrap_match.end()]
+                            + '<div class="ejite-page-hero-copy">'
+                            + section[wrap_match.end():wrapper_close]
+                            + '</div>'
+                            + _ejite_photo_markup(image_url, alt, hero=True)
+                            + section[wrapper_close:]
+                        )
+                        source = source[:hero_start] + section + source[hero_end + len("</section>"):]
+                    else:
+                        source = source[:hero_end + len("</section>")] + figure + source[hero_end + len("</section>"):]
+                else:
+                    source = source[:hero_end + len("</section>")] + figure + source[hero_end + len("</section>"):]
+            elif route == "home":
+                first_section_end = source.lower().find("</section>", main_end, main_close if main_close >= 0 else len(source))
+                if first_section_end >= 0:
+                    insert_at = first_section_end + len("</section>")
+                    source = source[:insert_at] + figure + source[insert_at:]
+                else:
+                    source = source[:main_end] + figure + source[main_end:]
+            else:
+                source = source[:main_end] + figure + source[main_end:]
+
+    # Use the same page title and description in search and social previews.
+    title_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", source, re.IGNORECASE)
+    description_match = re.search(
+        r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',
+        source, re.IGNORECASE,
+    )
+    title_text = re.sub(r"<[^>]+>", "", title_match.group(1)).strip() if title_match else "EJITE | Research Journal"
+    description_text = description_match.group(1).strip() if description_match else "Explore EJITE journal information and research guidance."
+    image_alt = escape(alt)
+    meta_updates = [
+        (r'<meta\s+property=["\']og:title["\'][^>]*>', f'<meta property="og:title" content="{title_text}">'),
+        (r'<meta\s+property=["\']og:description["\'][^>]*>', f'<meta property="og:description" content="{description_text}">'),
+        (r'<meta\s+property=["\']og:image["\'][^>]*>', f'<meta property="og:image" content="{image_url}">'),
+        (r'<meta\s+name=["\']twitter:title["\'][^>]*>', f'<meta name="twitter:title" content="{title_text}">'),
+        (r'<meta\s+name=["\']twitter:description["\'][^>]*>', f'<meta name="twitter:description" content="{description_text}">'),
+        (r'<meta\s+name=["\']twitter:image["\'][^>]*>', f'<meta name="twitter:image" content="{image_url}">'),
+        (r'<meta\s+name=["\']twitter:card["\'][^>]*>', '<meta name="twitter:card" content="summary_large_image">'),
+    ]
+    for pattern, replacement in meta_updates:
+        if re.search(pattern, source, re.IGNORECASE):
+            source = re.sub(pattern, lambda _: replacement, source, count=1, flags=re.IGNORECASE)
+        else:
+            source = source.replace("</head>", replacement + "\n</head>", 1)
+
+    # Always expose an image description and dimensions to social crawlers.
+    for name, value in [
+        ("og:image:alt", image_alt),
+        ("og:image:width", "1600"),
+        ("og:image:height", "900"),
+    ]:
+        pattern = rf'<meta\s+property=["\']{re.escape(name)}["\'][^>]*>'
+        replacement = f'<meta property="{name}" content="{value}">'
+        if re.search(pattern, source, re.IGNORECASE):
+            source = re.sub(pattern, lambda _: replacement, source, count=1, flags=re.IGNORECASE)
+        else:
+            source = source.replace("</head>", replacement + "\n</head>", 1)
+
+    twitter_alt = f'<meta name="twitter:image:alt" content="{image_alt}">'
+    if re.search(r'<meta\s+name=["\']twitter:image:alt["\']', source, re.IGNORECASE):
+        source = re.sub(r'<meta\s+name=["\']twitter:image:alt["\'][^>]*>', lambda _: twitter_alt, source, count=1, flags=re.IGNORECASE)
+    else:
+        source = source.replace("</head>", twitter_alt + "\n</head>", 1)
+
+    if keywords and not re.search(r'<meta\s+name=["\']keywords["\']', source, re.IGNORECASE):
+        keyword_meta = f'<meta name="keywords" content="{escape(keywords)}">'
+        source = re.sub(
+            r'(<meta\s+name=["\']description["\'][^>]*>)',
+            lambda match: match.group(1) + "\n" + keyword_meta,
+            source, count=1, flags=re.IGNORECASE,
+        )
+    elif keywords:
+        source = re.sub(
+            r'<meta\s+name=["\']keywords["\'][^>]*>',
+            lambda _: f'<meta name="keywords" content="{escape(keywords)}">',
+            source, count=1, flags=re.IGNORECASE,
+        )
+
+    if source != path.read_text(encoding="utf-8"):
+        path.write_text(source, encoding="utf-8")
+        return True
+    return False
+
+
+def enhance_ejite_pages() -> int:
+    """Apply page imagery and SEO metadata to every EJITE HTML route and legacy alias."""
+    catalog_path = ROOT / "locales" / "ejite" / "page-images-seo.json"
+    if not catalog_path.exists():
+        raise ValueError("Missing EJITE page SEO/image catalog: locales/ejite/page-images-seo.json")
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    updated = 0
+    for page in sorted((ROOT / "ejite").rglob("index.html")):
+        if enhance_ejite_page(page, catalog):
+            updated += 1
+    return updated
+
+
 def build() -> None:
     normalize_legacy_ejite_urls()
     for lang in LANGUAGES:
@@ -999,13 +1198,14 @@ def build() -> None:
         site_path.write_text(render_site_home(site), encoding="utf-8")
         ejite_path.write_text(render_ejite_home(ejite), encoding="utf-8")
 
+    enhanced_ejite_pages = enhance_ejite_pages()
     manifest = build_manifest()
     (ROOT / "locales" / "route-manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     (ROOT / "sitemap.xml").write_text(build_sitemap(manifest), encoding="utf-8")
-    print(f"Generated 42 localized landing pages for {len(LANGUAGES)} languages and updated the route manifest and sitemap.")
+    print(f"Generated localized landing pages for {len(LANGUAGES)} languages, enhanced {enhanced_ejite_pages} EJITE pages, and updated the route manifest and sitemap.")
 
 
 def main() -> int:
