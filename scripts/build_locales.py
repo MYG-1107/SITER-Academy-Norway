@@ -304,6 +304,7 @@ def render_ejite_home(data: dict) -> str:
     base = f"{DOMAIN}/ejite/{lang}/"
     title = escape(data["seoTitle"])
     description = escape(data["seoDescription"])
+    hero_description = escape(data["heroLead"])
     keywords = escape(data["seoKeywords"])
     return f'''<!doctype html>
 <html lang="{escape(lang)}" dir="{escape(data["dir"])}">
@@ -338,7 +339,7 @@ def render_ejite_home(data: dict) -> str:
 <a href="/ejite/en/paperchair/">{escape(data["navPaperchair"])}</a></nav></div></header>
 <main id="main"><section class="ejite-home-hero"><div class="ejite-wrap"><div class="ejite-home-grid"><div>
 <span class="ejite-kicker">{escape(data["tagline"])}</span><h1>{escape(data["heroTitle"])}</h1>
-<span class="ejite-one-line">{escape(data["tagline"])}</span><p class="ejite-lead">{description}</p>
+<span class="ejite-one-line">{escape(data["tagline"])}</span><p class="ejite-lead">{hero_description}</p>
 <div class="ejite-actions"><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
 <a class="ejite-btn ejite-btn-outline" href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])}</a></div></div>
 <div class="ejite-hero-panel"><h2>{escape(data["aboutTitle"])}</h2><p>{escape(data["aboutText"])}</p>
@@ -350,7 +351,7 @@ def render_ejite_home(data: dict) -> str:
 <article class="ejite-card"><h3>{escape(data["openTitle"])}</h3><p>{escape(data["openText"])}</p><a href="/ejite/en/open-access/">{escape(data["openTitle"])} →</a></article>
 <article class="ejite-card"><h3>{escape(data["navTopics"])}</h3><p>{description}</p><a href="/ejite/en/aims-scope/">{escape(data["ctaTopics"])} →</a></article></div></div></section>
 <section class="ejite-section ejite-section-soft"><div class="ejite-wrap"><div class="ejite-section-heading">
-<h2>{escape(data["ctaCall"])}</h2><p>{description}</p><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
+<h2>{escape(data["ctaCall"])}</h2><p>{hero_description}</p><a class="ejite-btn" href="/ejite/en/call-for-papers/">{escape(data["ctaCall"])} →</a>
 </div></div></section></main>
 <footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid">
 <div><a class="ejite-footer-logo-link" href="/ejite/{lang}/"><img class="ejite-footer-logo" src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>
