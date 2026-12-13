@@ -218,7 +218,7 @@ for file in html_files:
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
 
     if is_ejite_portal and not is_noindex:
-        main_match = re.search(r"<main\\b[\\s\\S]*?</main>", source_text, re.IGNORECASE)
+        main_match = re.search(r"<main\b[\s\S]*?</main>", source_text, re.IGNORECASE)
         main_html = main_match.group(0) if main_match else ""
         if not parser.keywords or len([item for item in parser.keywords.split(",") if item.strip()]) < 5:
             errors.append(f"{relative}: EJITE page must include at least five page-specific SEO keywords")
@@ -226,7 +226,7 @@ for file in html_files:
             errors.append(f"{relative}: EJITE social preview must use its contextual image, not the journal logo")
         if not parser.og_image_alt:
             errors.append(f"{relative}: missing Open Graph image alt text")
-        if not re.search(r'<img\\b[^>]*src=["\\']https://(?:images\\.unsplash\\.com|images\\.pexels\\.com|cdn\\.pixabay\\.com)/', main_html, re.IGNORECASE):
+        if not re.search(r'<img\b[^>]*src=["\']https://(?:images\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)/', main_html, re.IGNORECASE):
             errors.append(f"{relative}: EJITE page is missing a contextual image in its main content")
         if parser.og_title != parser.title.strip():
             errors.append(f"{relative}: EJITE Open Graph title must match the page title")
