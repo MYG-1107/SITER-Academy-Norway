@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "supportedLanguages": [
+    "en",
+    "no",
+    "sv",
+    "da",
+    "fi",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "pl",
+    "uk",
+    "el",
+    "cs",
+    "ro",
+    "hu",
+    "ar",
+    "hi",
+    "ja",
+    "ko",
+    "zh"
+  ],
+  "site": {
+    "en": {
+      "seoTitle": "IT Academy in Norway | Full Stack, AI & Data Courses | SITER Academy",
+      "seoDescription": "Build practical IT skills with SITER Academy Norway. Explore full stack development, AI, data engineering, cloud computing and cybersecurity courses.",
+      "seoKeywords": "IT academy Norway, full stack courses Norway, AI courses, data engineering courses, software development training, cloud computing courses, cybersecurity training"
+    },
+    "no": {
+      "seoTitle": "IT-akademi i Norge | Fullstack-, AI- og datakurs | SITER Academy",
+      "seoDescription": "Bygg praktiske IT-ferdigheter hos SITER Academy Norway. Utforsk fullstack-kurs, AI, datateknikk, skyteknologi og cybersikkerhet.",
+      "seoKeywords": "IT-akademi i Norge, fullstack-kurs, AI-kurs, datakurs, programvareutvikling, skyteknologi, cybersikkerhetskurs"
+    },
+    "sv": {
+      "seoTitle": "IT-akademi i Norge | Fullstack-, AI- och datakurser | SITER Academy",
+      "seoDescription": "Bygg praktiska IT-kunskaper hos SITER Academy Norway. Utforska kurser i fullstackutveckling, AI, data, molntjänster och cybersäkerhet.",
+      "seoKeywords": "IT-akademi i Norge, fullstackkurser, AI-kurser, datakurser, programmeringsutbildning, molntjänster, cybersäkerhet"
+    },
+    "da": {
+      "seoTitle": "IT-akademi i Norge | Fullstack-, AI- og datakurser | SITER Academy",
+      "seoDescription": "Opbyg praktiske IT-kompetencer hos SITER Academy Norway. Udforsk kurser i fullstackudvikling, AI, datateknik, cloud og cybersikkerhed.",
+      "seoKeywords": "IT-akademi i Norge, fullstackkurser, AI-kurser, datakurser, softwareudvikling, cloudkurser, cybersikkerhed"
+    },
+    "fi": {
+      "seoTitle": "IT-akatemia Norjassa | Full Stack-, tekoäly- ja datakurssit | SITER Academy",
+      "seoDescription": "Kehitä käytännön IT-taitoja SITER Academy Norwayn kursseilla. Tutustu full stack -kehitykseen, tekoälyyn, dataan, pilvipalveluihin ja kyberturvaan.",
+      "seoKeywords": "IT-akatemia Norjassa, full stack -kurssit, tekoälykurssit, datakurssit, ohjelmistokehitys, pilvipalvelut, kyberturvallisuus"
+    },
+    "de": {
+      "seoTitle": "IT-Akademie in Norwegen | Full-Stack-, KI- und Datenkurse | SITER Academy",
+      "seoDescription": "Entwickeln Sie praxisnahe IT-Kenntnisse bei SITER Academy Norway. Entdecken Sie Kurse zu Full-Stack-Entwicklung, KI, Data Engineering, Cloud und Cybersicherheit.",
+      "seoKeywords": "IT-Akademie Norwegen, Full-Stack-Kurse, KI-Kurse, Data-Engineering-Kurse, Softwareentwicklung, Cloud-Kurse, Cybersicherheit"
+    },
+    "fr": {
+      "seoTitle": "Académie informatique en Norvège | Formations Full Stack, IA et data | SITER Academy",
+      "seoDescription": "Développez vos compétences informatiques avec SITER Academy Norway. Découvrez les formations Full Stack, intelligence artificielle, data, cloud et cybersécurité.",
+      "seoKeywords": "académie informatique Norvège, formation Full Stack, cours IA, formation data, développement logiciel, formation cloud, cybersécurité"
+    },
+    "es": {
+      "seoTitle": "Academia de TI en Noruega | Cursos de Full Stack, IA y datos | SITER Academy",
+      "seoDescription": "Desarrolla habilidades tecnológicas con SITER Academy Norway. Explora cursos de Full Stack, inteligencia artificial, ingeniería de datos, nube y ciberseguridad.",
+      "seoKeywords": "academia TI Noruega, cursos Full Stack, cursos de IA, ingeniería de datos, desarrollo de software, computación en la nube, ciberseguridad"
+    },
+    "it": {
+      "seoTitle": "Accademia IT in Norvegia | Corsi Full Stack, IA e dati | SITER Academy",
+      "seoDescription": "Sviluppa competenze IT pratiche con SITER Academy Norway. Scopri i corsi di sviluppo Full Stack, intelligenza artificiale, dati, cloud e cybersicurezza.",
+      "seoKeywords": "accademia IT Norvegia, corsi Full Stack, corsi IA, data engineering, sviluppo software, cloud computing, cybersicurezza"
+    },
+    "pt": {
+      "seoTitle": "Academia de TI na Noruega | Cursos Full Stack, IA e dados | SITER Academy",
+      "seoDescription": "Desenvolva competências tecnológicas com a SITER Academy Norway. Conheça os cursos de Full Stack, inteligência artificial, dados, cloud e cibersegurança.",
+      "seoKeywords": "academia de TI Noruega, cursos Full Stack, cursos de IA, engenharia de dados, desenvolvimento de software, computação em nuvem, cibersegurança"
+    },
+    "nl": {
+      "seoTitle": "IT-academie in Noorwegen | Fullstack-, AI- en datacursussen | SITER Academy",
+      "seoDescription": "Ontwikkel praktische IT-vaardigheden bij SITER Academy Norway. Ontdek cursussen in fullstackontwikkeling, AI, data-engineering, cloud en cybersecurity.",
+      "seoKeywords": "IT-academie Noorwegen, fullstackcursussen, AI-cursussen, datacursussen, softwareontwikkeling, cloudcursussen, cybersecurity"
+    },
+    "pl": {
+      "seoTitle": "Akademia IT w Norwegii | Kursy Full Stack, AI i danych | SITER Academy",
+      "seoDescription": "Rozwijaj praktyczne umiejętności IT w SITER Academy Norway. Poznaj kursy Full Stack, sztucznej inteligencji, inżynierii danych, chmury i cyberbezpieczeństwa.",
+      "seoKeywords": "akademia IT Norwegia, kursy Full Stack, kursy AI, inżynieria danych, programowanie, chmura obliczeniowa, cyberbezpieczeństwo"
+    },
+    "uk": {
+      "seoTitle": "IT-академія в Норвегії | Курси Full Stack, ШІ та даних | SITER Academy",
+      "seoDescription": "Розвивайте практичні IT-навички в SITER Academy Norway. Ознайомтеся з курсами Full Stack, штучного інтелекту, інженерії даних, хмарних технологій і кібербезпеки.",
+      "seoKeywords": "IT-академія Норвегія, курси Full Stack, курси ШІ, інженерія даних, розробка програмного забезпечення, хмарні технології, кібербезпека"
+    },
+    "el": {
+      "seoTitle": "Ακαδημία IT στη Νορβηγία | Μαθήματα Full Stack, AI και δεδομένων | SITER Academy",
+      "seoDescription": "Αναπτύξτε πρακτικές δεξιότητες IT με τη SITER Academy Norway. Εξερευνήστε μαθήματα Full Stack, τεχνητής νοημοσύνης, δεδομένων, cloud και κυβερνοασφάλειας.",
+      "seoKeywords": "ακαδημία IT Νορβηγία, μαθήματα Full Stack, μαθήματα AI, μηχανική δεδομένων, ανάπτυξη λογισμικού, cloud, κυβερνοασφάλεια"
+    },
+    "cs": {
+      "seoTitle": "IT akademie v Norsku | Kurzy Full Stack, AI a dat | SITER Academy",
+      "seoDescription": "Získejte praktické IT dovednosti v SITER Academy Norway. Prozkoumejte kurzy Full Stack, umělé inteligence, datového inženýrství, cloudu a kyberbezpečnosti.",
+      "seoKeywords": "IT akademie Norsko, kurzy Full Stack, kurzy AI, datové inženýrství, vývoj softwaru, cloudové kurzy, kyberbezpečnost"
+    },
+    "ro": {
+      "seoTitle": "Academie IT în Norvegia | Cursuri Full Stack, AI și date | SITER Academy",
+      "seoDescription": "Dezvoltă abilități IT practice cu SITER Academy Norway. Explorează cursuri Full Stack, inteligență artificială, ingineria datelor, cloud și securitate cibernetică.",
+      "seoKeywords": "academie IT Norvegia, cursuri Full Stack, cursuri AI, ingineria datelor, dezvoltare software, cloud computing, securitate cibernetică"
+    },
+    "hu": {
+      "seoTitle": "IT-akadémia Norvégiában | Full Stack-, MI- és adatképzések | SITER Academy",
+      "seoDescription": "Fejlesszen gyakorlati IT-készségeket a SITER Academy Norway képzéseivel. Ismerje meg a Full Stack, MI, adatmérnöki, felhő- és kiberbiztonsági kurzusokat.",
+      "seoKeywords": "IT-akadémia Norvégia, Full Stack képzés, MI-kurzusok, adatmérnöki képzés, szoftverfejlesztés, felhőtechnológia, kiberbiztonság"
+    },
+    "ar": {
+      "seoTitle": "أكاديمية تقنية المعلومات في النرويج | دورات Full Stack والذكاء الاصطناعي والبيانات | SITER Academy",
+      "seoDescription": "طوّر مهارات تقنية المعلومات العملية مع SITER Academy Norway. استكشف دورات Full Stack والذكاء الاصطناعي وهندسة البيانات والحوسبة السحابية والأمن السيبراني.",
+      "seoKeywords": "أكاديمية تقنية المعلومات النرويج, دورات Full Stack, دورات الذكاء الاصطناعي, هندسة البيانات, تطوير البرمجيات, الحوسبة السحابية, الأمن السيبراني"
+    },
+    "hi": {
+      "seoTitle": "नॉर्वे में IT अकादमी | Full Stack, AI और डेटा कोर्स | SITER Academy",
+      "seoDescription": "SITER Academy Norway के साथ व्यावहारिक IT कौशल विकसित करें। Full Stack डेवलपमेंट, AI, डेटा इंजीनियरिंग, क्लाउड और साइबर सुरक्षा कोर्स देखें।",
+      "seoKeywords": "नॉर्वे IT अकादमी, Full Stack कोर्स, AI कोर्स, डेटा इंजीनियरिंग, सॉफ्टवेयर डेवलपमेंट, क्लाउड कंप्यूटिंग, साइबर सुरक्षा"
+    },
+    "ja": {
+      "seoTitle": "ノルウェーのITアカデミー | フルスタック・AI・データ講座 | SITER Academy",
+      "seoDescription": "SITER Academy Norwayで実践的なITスキルを身につけましょう。フルスタック開発、AI、データエンジニアリング、クラウド、サイバーセキュリティの講座を紹介します。",
+      "seoKeywords": "ノルウェー ITアカデミー, フルスタック講座, AI講座, データエンジニアリング, ソフトウェア開発, クラウド, サイバーセキュリティ"
+    },
+    "ko": {
+      "seoTitle": "노르웨이 IT 아카데미 | 풀스택·AI·데이터 교육과정 | SITER Academy",
+      "seoDescription": "SITER Academy Norway에서 실무 IT 역량을 키워 보세요. 풀스택 개발, AI, 데이터 엔지니어링, 클라우드 및 사이버 보안 과정을 살펴보세요.",
+      "seoKeywords": "노르웨이 IT 아카데미, 풀스택 교육, AI 교육, 데이터 엔지니어링, 소프트웨어 개발, 클라우드 컴퓨팅, 사이버 보안"
+    },
+    "zh": {
+      "seoTitle": "挪威 IT 学院 | 全栈、人工智能与数据课程 | SITER Academy",
+      "seoDescription": "通过 SITER Academy Norway 培养实用 IT 技能。了解全栈开发、人工智能、数据工程、云计算和网络安全课程。",
+      "seoKeywords": "挪威 IT 学院, 全栈课程, 人工智能课程, 数据工程, 软件开发培训, 云计算课程, 网络安全培训"
+    }
+  },
+  "ejite": {
+    "en": {
+      "seoTitle": "EJITE | Open Access Engineering & Technology Research Journal",
+      "seoDescription": "Explore EJITE, an open-access journal for peer-reviewed research in engineering, computer science and applied technology. Read author and publication guidance.",
+      "seoKeywords": "EJITE journal, open access journal, engineering research, computer science journal, technology research, peer reviewed journal, academic publishing"
+    },
+    "no": {
+      "seoTitle": "EJITE | Åpent forskningstidsskrift for ingeniørfag og teknologi",
+      "seoDescription": "Utforsk EJITE, et tidsskrift med åpen tilgang for fagfellevurdert forskning innen ingeniørfag, informatikk og anvendt teknologi. Se forfatterveiledning.",
+      "seoKeywords": "EJITE tidsskrift, åpen tilgang, ingeniørfaglig forskning, informatikk, teknologiforskning, fagfellevurdering, akademisk publisering"
+    },
+    "sv": {
+      "seoTitle": "EJITE | Vetenskaplig tidskrift för teknik och ingenjörsforskning",
+      "seoDescription": "Upptäck EJITE, en tidskrift med öppen tillgång för sakkunniggranskad forskning inom teknik, datavetenskap och tillämpad teknologi. Läs riktlinjer för författare.",
+      "seoKeywords": "EJITE tidskrift, öppen tillgång, ingenjörsforskning, datavetenskap, teknisk forskning, sakkunniggranskning, vetenskaplig publicering"
+    },
+    "da": {
+      "seoTitle": "EJITE | Open access-tidsskrift for ingeniørvidenskab og teknologi",
+      "seoDescription": "Udforsk EJITE, et open access-tidsskrift med fagfællebedømt forskning inden for ingeniørvidenskab, datalogi og anvendt teknologi. Læs vejledning til forfattere.",
+      "seoKeywords": "EJITE tidsskrift, open access, ingeniørforskning, datalogi, teknologiforskning, fagfællebedømmelse, akademisk publicering"
+    },
+    "fi": {
+      "seoTitle": "EJITE | Avoin tekniikan ja teknologiantutkimuksen tiedelehti",
+      "seoDescription": "Tutustu EJITEen, avoimen julkaisemisen tiedelehteen, joka julkaisee vertaisarvioitua tutkimusta tekniikasta, tietojenkäsittelystä ja soveltavasta teknologiasta.",
+      "seoKeywords": "EJITE tiedelehti, avoin julkaiseminen, tekniikan tutkimus, tietojenkäsittely, teknologiantutkimus, vertaisarviointi, tieteellinen julkaiseminen"
+    },
+    "de": {
+      "seoTitle": "EJITE | Open-Access-Fachzeitschrift für Ingenieurwesen und Technologie",
+      "seoDescription": "Entdecken Sie EJITE, eine Open-Access-Zeitschrift für begutachtete Forschung in Ingenieurwesen, Informatik und angewandter Technologie. Lesen Sie Hinweise für Autoren.",
+      "seoKeywords": "EJITE Zeitschrift, Open Access, Ingenieurforschung, Informatik, Technologieforschung, Peer Review, wissenschaftliches Publizieren"
+    },
+    "fr": {
+      "seoTitle": "EJITE | Revue en libre accès sur l’ingénierie et la technologie",
+      "seoDescription": "Découvrez EJITE, une revue en libre accès consacrée à la recherche évaluée par les pairs en ingénierie, informatique et technologies appliquées. Consultez les consignes aux auteurs.",
+      "seoKeywords": "revue EJITE, libre accès, recherche en ingénierie, revue informatique, recherche technologique, évaluation par les pairs, édition scientifique"
+    },
+    "es": {
+      "seoTitle": "EJITE | Revista de acceso abierto sobre ingeniería y tecnología",
+      "seoDescription": "Conoce EJITE, una revista de acceso abierto con investigación revisada por pares en ingeniería, informática y tecnología aplicada. Consulta las normas para autores.",
+      "seoKeywords": "revista EJITE, acceso abierto, investigación en ingeniería, revista informática, investigación tecnológica, revisión por pares, publicación académica"
+    },
+    "it": {
+      "seoTitle": "EJITE | Rivista open access di ingegneria e tecnologia",
+      "seoDescription": "Scopri EJITE, una rivista ad accesso aperto con ricerche sottoposte a revisione paritaria in ingegneria, informatica e tecnologia applicata. Consulta le guide per gli autori.",
+      "seoKeywords": "rivista EJITE, open access, ricerca ingegneristica, informatica, ricerca tecnologica, peer review, pubblicazione accademica"
+    },
+    "pt": {
+      "seoTitle": "EJITE | Revista de acesso aberto sobre engenharia e tecnologia",
+      "seoDescription": "Conheça a EJITE, uma revista de acesso aberto com investigação avaliada por pares em engenharia, ciência da computação e tecnologia aplicada. Consulte as orientações para autores.",
+      "seoKeywords": "revista EJITE, acesso aberto, investigação em engenharia, ciência da computação, pesquisa tecnológica, revisão por pares, publicação académica"
+    },
+    "nl": {
+      "seoTitle": "EJITE | Open-access tijdschrift voor techniek en technologie",
+      "seoDescription": "Ontdek EJITE, een open-access tijdschrift met peer-reviewed onderzoek in engineering, informatica en toegepaste technologie. Bekijk de richtlijnen voor auteurs.",
+      "seoKeywords": "EJITE tijdschrift, open access, technisch onderzoek, informatica, technologieonderzoek, peer review, academisch publiceren"
+    },
+    "pl": {
+      "seoTitle": "EJITE | Czasopismo open access o inżynierii i technologii",
+      "seoDescription": "Poznaj EJITE, czasopismo open access publikujące recenzowane badania z inżynierii, informatyki i technologii stosowanej. Sprawdź wytyczne dla autorów.",
+      "seoKeywords": "czasopismo EJITE, open access, badania inżynieryjne, informatyka, badania technologiczne, recenzja naukowa, publikacje akademickie"
+    },
+    "uk": {
+      "seoTitle": "EJITE | Науковий журнал відкритого доступу з інженерії та технологій",
+      "seoDescription": "Ознайомтеся з EJITE — журналом відкритого доступу з рецензованими дослідженнями в інженерії, комп’ютерних науках і прикладних технологіях.",
+      "seoKeywords": "журнал EJITE, відкритий доступ, інженерні дослідження, комп’ютерні науки, технологічні дослідження, рецензування, наукові публікації"
+    },
+    "el": {
+      "seoTitle": "EJITE | Περιοδικό ανοικτής πρόσβασης για μηχανική και τεχνολογία",
+      "seoDescription": "Γνωρίστε το EJITE, ένα περιοδικό ανοικτής πρόσβασης με αξιολογημένη έρευνα στη μηχανική, την επιστήμη υπολογιστών και την εφαρμοσμένη τεχνολογία.",
+      "seoKeywords": "περιοδικό EJITE, ανοικτή πρόσβαση, έρευνα μηχανικής, επιστήμη υπολογιστών, τεχνολογική έρευνα, αξιολόγηση από ομότιμους, ακαδημαϊκές δημοσιεύσεις"
+    },
+    "cs": {
+      "seoTitle": "EJITE | Odborný časopis s otevřeným přístupem pro techniku a technologie",
+      "seoDescription": "Poznejte EJITE, časopis s otevřeným přístupem a recenzovaným výzkumem v oblasti inženýrství, informatiky a aplikovaných technologií. Přečtěte si pokyny pro autory.",
+      "seoKeywords": "časopis EJITE, otevřený přístup, výzkum v inženýrství, informatika, technologický výzkum, recenzní řízení, akademické publikování"
+    },
+    "ro": {
+      "seoTitle": "EJITE | Revistă cu acces deschis pentru inginerie și tehnologie",
+      "seoDescription": "Descoperă EJITE, o revistă cu acces deschis care publică cercetare evaluată inter pares în inginerie, informatică și tehnologie aplicată. Consultă ghidul autorilor.",
+      "seoKeywords": "revista EJITE, acces deschis, cercetare în inginerie, informatică, cercetare tehnologică, evaluare inter pares, publicare academică"
+    },
+    "hu": {
+      "seoTitle": "EJITE | Nyílt hozzáférésű mérnöki és technológiai folyóirat",
+      "seoDescription": "Ismerje meg az EJITE nyílt hozzáférésű folyóiratot, amely lektorált kutatásokat közöl a mérnöki tudományok, informatika és alkalmazott technológia területéről.",
+      "seoKeywords": "EJITE folyóirat, nyílt hozzáférés, mérnöki kutatás, informatika, technológiai kutatás, szakmai lektorálás, tudományos publikálás"
+    },
+    "ar": {
+      "seoTitle": "EJITE | مجلة علمية مفتوحة الوصول للهندسة والتكنولوجيا",
+      "seoDescription": "اكتشف EJITE، وهي مجلة مفتوحة الوصول تنشر أبحاثًا محكّمة في الهندسة وعلوم الحاسوب والتكنولوجيا التطبيقية. اطّلع على إرشادات المؤلفين والنشر.",
+      "seoKeywords": "مجلة EJITE, الوصول المفتوح, أبحاث الهندسة, علوم الحاسوب, أبحاث التكنولوجيا, مراجعة الأقران, النشر الأكاديمي"
+    },
+    "hi": {
+      "seoTitle": "EJITE | इंजीनियरिंग और प्रौद्योगिकी की ओपन-एक्सेस शोध पत्रिका",
+      "seoDescription": "EJITE में इंजीनियरिंग, कंप्यूटर विज्ञान और अनुप्रयुक्त प्रौद्योगिकी के सहकर्मी-समीक्षित शोध पढ़ें। लेखकों के लिए दिशा-निर्देश और प्रकाशन जानकारी देखें।",
+      "seoKeywords": "EJITE शोध पत्रिका, ओपन एक्सेस, इंजीनियरिंग शोध, कंप्यूटर विज्ञान, प्रौद्योगिकी शोध, सहकर्मी समीक्षा, अकादमिक प्रकाशन"
+    },
+    "ja": {
+      "seoTitle": "EJITE | 工学・テクノロジー分野のオープンアクセス学術誌",
+      "seoDescription": "EJITEでは、工学、コンピューターサイエンス、応用技術分野の査読付き研究を公開しています。投稿規程や出版情報をご覧ください。",
+      "seoKeywords": "EJITE 学術誌, オープンアクセス, 工学研究, コンピューターサイエンス, 技術研究, 査読付き論文, 学術出版"
+    },
+    "ko": {
+      "seoTitle": "EJITE | 공학·기술 분야 오픈 액세스 학술지",
+      "seoDescription": "EJITE에서 공학, 컴퓨터 과학 및 응용 기술 분야의 동료 심사 연구를 살펴보세요. 저자 지침과 출판 정보를 확인할 수 있습니다.",
+      "seoKeywords": "EJITE 학술지, 오픈 액세스, 공학 연구, 컴퓨터 과학, 기술 연구, 동료 심사, 학술 출판"
+    },
+    "zh": {
+      "seoTitle": "EJITE | 工程与技术领域开放获取学术期刊",
+      "seoDescription": "了解 EJITE：专注于工程、计算机科学和应用技术领域的开放获取期刊，刊载同行评审研究，并提供作者指南与出版信息。",
+      "seoKeywords": "EJITE 学术期刊, 开放获取, 工程研究, 计算机科学, 技术研究, 同行评审, 学术出版"
+    }
+  }
+}
