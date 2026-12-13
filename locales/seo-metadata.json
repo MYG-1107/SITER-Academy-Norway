@@ -26,9 +26,9 @@
   ],
   "site": {
     "en": {
-      "seoTitle": "IT Academy in Norway | Full Stack, AI & Data Courses | SITER Academy",
-      "seoDescription": "Build practical IT skills with SITER Academy Norway. Explore full stack development, AI, data engineering, cloud computing and cybersecurity courses.",
-      "seoKeywords": "IT academy Norway, full stack courses Norway, AI courses, data engineering courses, software development training, cloud computing courses, cybersecurity training"
+      "seoTitle": "IT Academy in Norway | Full-Stack, AI and Data Courses | SITER Academy",
+      "seoDescription": "Build practical IT skills with SITER Academy Norway. Explore full-stack development, AI, data engineering, cloud computing and cybersecurity courses.",
+      "seoKeywords": "IT academy Norway, full-stack courses Norway, AI courses, data engineering courses, software development training, cloud computing courses, cybersecurity training"
     },
     "no": {
       "seoTitle": "IT-akademi i Norge | Fullstack-, AI- og datakurs | SITER Academy",
@@ -138,7 +138,7 @@
   },
   "ejite": {
     "en": {
-      "seoTitle": "EJITE | Open Access Engineering & Technology Research Journal",
+      "seoTitle": "EJITE | Open Access Engineering and Technology Research Journal",
       "seoDescription": "Explore EJITE, an open-access journal for peer-reviewed research in engineering, computer science and applied technology. Read author and publication guidance.",
       "seoKeywords": "EJITE journal, open access journal, engineering research, computer science journal, technology research, peer reviewed journal, academic publishing"
     },
