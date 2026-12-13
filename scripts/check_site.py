@@ -23,6 +23,9 @@ class PageParser(HTMLParser):
         self.title = ""
         self.in_title = False
         self.description = ""
+        self.keywords = ""
+        self.og_title = ""
+        self.og_description = ""
         self.robots = ""
         self.canonical = ""
         self.html_lang = ""
@@ -49,11 +52,17 @@ class PageParser(HTMLParser):
             name = (values.get("name") or "").lower()
             if name == "description":
                 self.description = values.get("content", "").strip()
+            elif name == "keywords":
+                self.keywords = values.get("content", "").strip()
             elif name == "robots":
                 self.robots = values.get("content", "").lower()
             property_name = (values.get("property") or "").lower()
             if property_name == "og:image":
                 self.og_image = values.get("content", "").strip()
+            elif property_name == "og:title":
+                self.og_title = values.get("content", "").strip()
+            elif property_name == "og:description":
+                self.og_description = values.get("content", "").strip()
         elif tag == "link":
             rel = (values.get("rel") or "").lower().split()
             href = values.get("href", "").strip()
@@ -227,6 +236,15 @@ for file in html_files:
             indexable[parser.canonical] = parser
 
         if prefixed_page:
+            if locale_for_path(relative) != "en":
+                if not parser.keywords:
+                    errors.append(f"{relative}: missing localized SEO keywords")
+                elif len([word for word in parser.keywords.split(",") if word.strip()]) < 5:
+                    errors.append(f"{relative}: expected at least five localized SEO keywords")
+                if parser.og_title != parser.title.strip():
+                    errors.append(f"{relative}: Open Graph title must match the localized page title")
+                if parser.og_description != parser.description:
+                    errors.append(f"{relative}: Open Graph description must match the localized meta description")
             if not parser.html_lang:
                 errors.append(f"{relative}: missing html lang attribute")
             if parser.html_dir not in {"ltr", "rtl"}:
@@ -314,6 +332,25 @@ for scope in ("site", "ejite"):
                     errors.append(f"locale dictionary metadata incomplete: {dictionary.relative_to(ROOT)}")
             except (ValueError, OSError) as exc:
                 errors.append(f"locale dictionary invalid: {dictionary.relative_to(ROOT)}: {exc}")
+
+# Validate the localized SEO metadata catalog used by the SITER and EJITE generators.
+seo_catalog_path = ROOT / "locales" / "seo-metadata.json"
+if not seo_catalog_path.exists():
+    errors.append("locales/seo-metadata.json is missing")
+else:
+    try:
+        seo_catalog = json.loads(seo_catalog_path.read_text(encoding="utf-8"))
+        catalog_codes = seo_catalog.get("supportedLanguages", [])
+        if catalog_codes != LANGUAGES:
+            errors.append("SEO metadata catalog must contain all 22 supported languages in order")
+        for scope in ("site", "ejite"):
+            for code in LANGUAGES:
+                entry = seo_catalog.get(scope, {}).get(code, {})
+                for field in ("seoTitle", "seoDescription", "seoKeywords"):
+                    if not isinstance(entry.get(field), str) or not entry[field].strip():
+                        errors.append(f"SEO metadata missing {scope}/{code}/{field}")
+    except (ValueError, OSError) as exc:
+        errors.append(f"SEO metadata catalog is invalid: {exc}")
 
 # Sitemap and public crawling configuration.
 html_sitemap_page = ROOT / "sitemap" / "index.html"
