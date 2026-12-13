@@ -59,6 +59,8 @@ class PageParser(HTMLParser):
             property_name = (values.get("property") or "").lower()
             if property_name == "og:image":
                 self.og_image = values.get("content", "").strip()
+            elif property_name == "og:image:alt":
+                self.og_image_alt = values.get("content", "").strip()
             elif property_name == "og:title":
                 self.og_title = values.get("content", "").strip()
             elif property_name == "og:description":
@@ -214,6 +216,22 @@ for file in html_files:
     footer = re.search(r"<footer\b[\s\S]*?</footer>", source_text, re.IGNORECASE)
     if footer and not is_ejite_portal and "/SITER%20Academy%20Norway.png" not in footer.group(0):
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
+
+    if is_ejite_portal and not is_noindex:
+        main_match = re.search(r"<main\\b[\\s\\S]*?</main>", source_text, re.IGNORECASE)
+        main_html = main_match.group(0) if main_match else ""
+        if not parser.keywords or len([item for item in parser.keywords.split(",") if item.strip()]) < 5:
+            errors.append(f"{relative}: EJITE page must include at least five page-specific SEO keywords")
+        if not parser.og_image.startswith("https://images.unsplash.com/"):
+            errors.append(f"{relative}: EJITE social preview must use its contextual image, not the journal logo")
+        if not parser.og_image_alt:
+            errors.append(f"{relative}: missing Open Graph image alt text")
+        if not re.search(r'<img\\b[^>]*src=["\\']https://(?:images\\.unsplash\\.com|images\\.pexels\\.com|cdn\\.pixabay\\.com)/', main_html, re.IGNORECASE):
+            errors.append(f"{relative}: EJITE page is missing a contextual image in its main content")
+        if parser.og_title != parser.title.strip():
+            errors.append(f"{relative}: EJITE Open Graph title must match the page title")
+        if parser.og_description != parser.description:
+            errors.append(f"{relative}: EJITE Open Graph description must match the meta description")
 
     if relative != "404.html" and not is_noindex:
         if not parser.title.strip():
