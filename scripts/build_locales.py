@@ -709,6 +709,214 @@ def build_sitemap(manifest: dict) -> str:
             "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
             "Learners collaborating around computers in a technology workspace",
         ),
+        "/best-computer-courses/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer circuit board and electronic components",
+        ),
+        "/computer-basics-for-adults/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/digital-skills-training/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/it-support-specialist-training/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer circuit board and electronic components",
+        ),
+        "/computer-hardware-courses/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer circuit board and electronic components",
+        ),
+        "/linux-and-windows-fundamentals/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/programming-basics-course/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/it-courses-for-career-changers/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/javascript-development-courses/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/react-js-training/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/node-js-backend-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/java-programming-training/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/python-developer-training/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/api-development-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/software-engineering-fundamentals/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/responsive-web-design-training/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/software-projects-for-beginners/": (
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Developer working with code on a laptop",
+        ),
+        "/web-developer-career-path/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/ai-engineering-roadmap/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/prompt-engineering-courses/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/generative-ai-for-business/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital technology and innovation concept",
+        ),
+        "/large-language-model-development/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/deep-learning-courses/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/natural-language-processing-training/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/computer-vision-courses/": (
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Abstract artificial intelligence network visualisation",
+        ),
+        "/applied-machine-learning-projects/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/responsible-ai-training/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital technology and innovation concept",
+        ),
+        "/ai-automation-training/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital technology and innovation concept",
+        ),
+        "/data-science-courses/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/business-intelligence-training/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/power-bi-training-courses/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/python-for-data-analysis/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/data-visualization-courses/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/big-data-engineering-courses/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/data-warehouse-training/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/data-analyst-career-path/": (
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Data analytics dashboard with charts",
+        ),
+        "/azure-cloud-training/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Global cloud connectivity concept",
+        ),
+        "/aws-cloud-training/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Global cloud connectivity concept",
+        ),
+        "/cloud-architecture-courses/": (
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Global cloud connectivity concept",
+        ),
+        "/docker-kubernetes-training/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/linux-administration-training/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/network-administration-courses/": (
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Computer circuit board and electronic components",
+        ),
+        "/information-security-foundations/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Cybersecurity concept with a digital lock",
+        ),
+        "/ethical-hacking-foundations/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Cybersecurity concept with a digital lock",
+        ),
+        "/cloud-security-training/": (
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Cybersecurity concept with a digital lock",
+        ),
+        "/devops-engineering-roadmap/": (
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Rows of servers in a data centre",
+        ),
+        "/tech-portfolio-projects/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/it-job-interview-preparation/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/it-certification-preparation/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital technology and innovation concept",
+        ),
+        "/tech-career-change-guide/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/project-based-it-learning/": (
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Learners collaborating in a technology workspace",
+        ),
+        "/it-training-for-managers/": (
+            "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1600&amp;q=82",
+            "Digital technology and innovation concept",
+        ),
     }
     for route in manifest["site"]["en"]:
         if route != "/":
