@@ -8,11 +8,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-from datetime import date
 from html import escape, unescape
 import json
 import re
 from pathlib import Path
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -27,6 +27,7 @@ GTM_SNIPPET = """<!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV"></script>
 <!-- End Google Tag Manager -->"""
 SITEMAP = ROOT / "sitemap.xml"
+LEGACY_REDIRECTS = ROOT / "locales" / "legacy-redirects.json"
 SEO_METADATA = ROOT / "locales" / "seo-metadata.json"
 LANGUAGES = [
     "en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl",
@@ -365,6 +366,127 @@ def render_ejite_home(data: dict) -> str:
 </body></html>'''
 
 
+
+def load_legacy_redirects() -> dict[str, str]:
+    if not LEGACY_REDIRECTS.exists():
+        raise ValueError("locales/legacy-redirects.json is missing")
+    data = json.loads(LEGACY_REDIRECTS.read_text(encoding="utf-8"))
+    redirects = data.get("redirects")
+    if not isinstance(redirects, dict) or not redirects:
+        raise ValueError("legacy redirect catalogue is empty or invalid")
+    return redirects
+
+
+def legacy_route_file(route: str) -> Path:
+    clean = route.strip("/")
+    return ROOT / (Path(*clean.split("/")) / "index.html" if clean else "index.html")
+
+
+def render_legacy_redirect(target: str) -> str:
+    destination = escape(DOMAIN + target, quote=True)
+    return f'''<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url={destination}">
+<link rel="canonical" href="{destination}">
+<meta name="description" content="This page has moved to the canonical SITER Academy Norway website address.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SITER Academy Norway">
+<meta property="og:title" content="Page moved | SITER Academy Norway">
+<meta property="og:description" content="Continue to the current SITER Academy Norway page.">
+<meta property="og:image" content="{DOMAIN}/SITER%20Academy%20Norway.png">
+<meta property="og:image:alt" content="SITER Academy Norway logo">
+<title>Page moved | SITER Academy Norway</title>
+</head>
+<body>
+<main>
+<h1>Page moved</h1>
+<p>This page has a new address. You are being redirected automatically.</p>
+<p><a href="{destination}">Continue to the current page</a></p>
+</main>
+</body>
+</html>
+'''
+
+
+def redirect_legacy_aliases() -> int:
+    """Convert unprefixed duplicate URLs into instant permanent-style redirects."""
+    redirects = load_legacy_redirects()
+    changed = 0
+    for source, target in redirects.items():
+        source_file = legacy_route_file(source)
+        target_file = legacy_route_file(target)
+        if not source_file.exists():
+            raise ValueError(f"Legacy redirect source does not exist: {source}")
+        if not target_file.exists():
+            raise ValueError(f"Legacy redirect target does not exist: {target}")
+        if source_file == target_file:
+            raise ValueError(f"Legacy redirect loops to itself: {source}")
+        desired = render_legacy_redirect(target)
+        current = source_file.read_text(encoding="utf-8")
+        if current != desired:
+            source_file.write_text(desired, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def normalize_legacy_internal_links() -> int:
+    """Point internal anchors directly at canonical URLs rather than duplicate aliases."""
+    redirects = load_legacy_redirects()
+    replacements = []
+    for source, target in redirects.items():
+        old_paths = {source}
+        if source != "/" and source.endswith("/"):
+            old_paths.add(source[:-1])
+        for old_path in old_paths:
+            replacements.append((old_path, target))
+            replacements.append((DOMAIN + old_path, target))
+
+    changed = 0
+    for page in ROOT.rglob("*.html"):
+        source = page.read_text(encoding="utf-8")
+        normalized = source
+        for old_path, target in replacements:
+            pattern = re.compile(
+                r'(?P<prefix>\\bhref\\s*=\\s*["\\'])'
+                + re.escape(old_path)
+                + r'(?P<suffix>[?#][^"\\']*)?(?P<quote>["\\'])',
+                re.IGNORECASE,
+            )
+            normalized = pattern.sub(
+                lambda match: match.group("prefix") + target
+                + (match.group("suffix") or "") + match.group("quote"),
+                normalized,
+            )
+        if normalized != source:
+            page.write_text(normalized, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def git_lastmod_for_url(url: str) -> str | None:
+    """Return the real last content-commit date for a sitemap URL, when Git history exists."""
+    page = legacy_route_file(url)
+    if not page.exists():
+        return None
+    relative = page.relative_to(ROOT).as_posix()
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", relative],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    value = result.stdout.strip()
+    return value if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value) else None
+
+
 def route_list(root: Path) -> list[str]:
     routes = ["/"]
     if root.exists():
@@ -412,10 +534,11 @@ def build_sitemap(manifest: dict) -> str:
         'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ]
-    lastmod = date.today().isoformat()
-
     def add(url: str, alternates: list[tuple[str, str]], image: tuple[str, str] | None = None) -> None:
-        lines.extend(["  <url>", f"    <loc>{DOMAIN}{url}</loc>", f"    <lastmod>{lastmod}</lastmod>"])
+        lines.extend(["  <url>", f"    <loc>{DOMAIN}{url}</loc>"])
+        lastmod = git_lastmod_for_url(url)
+        if lastmod:
+            lines.append(f"    <lastmod>{lastmod}</lastmod>")
         if image:
             lines.extend([
                 "    <image:image>",
@@ -956,6 +1079,23 @@ def build_sitemap(manifest: dict) -> str:
 
 def check_existing(manifest: dict) -> None:
     failures = []
+    for source, target in load_legacy_redirects().items():
+        source_file = legacy_route_file(source)
+        target_file = legacy_route_file(target)
+        if not source_file.exists():
+            failures.append(f"Missing legacy redirect source: {source}")
+            continue
+        if not target_file.exists():
+            failures.append(f"Missing legacy redirect target: {target}")
+            continue
+        redirect_html = source_file.read_text(encoding="utf-8")
+        if f'http-equiv="refresh" content="0; url="{DOMAIN}{target}"' in redirect_html:
+            pass
+        elif f'content="0; url={DOMAIN}{target}"' not in redirect_html:
+            failures.append(f"Legacy URL is not an instant redirect to its canonical target: {source}")
+        if f'<link rel="canonical" href="{DOMAIN}{target}">' not in redirect_html:
+            failures.append(f"Legacy URL has an incorrect canonical destination: {source}")
+
     for lang in LANGUAGES:
         site_page = ROOT / lang / "index.html"
         ejite_page = ROOT / "ejite" / lang / "index.html"
@@ -1199,13 +1339,19 @@ def build() -> None:
         ejite_path.write_text(render_ejite_home(ejite), encoding="utf-8")
 
     enhanced_ejite_pages = enhance_ejite_pages()
+    redirected_aliases = redirect_legacy_aliases()
+    normalized_link_pages = normalize_legacy_internal_links()
     manifest = build_manifest()
     (ROOT / "locales" / "route-manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     (ROOT / "sitemap.xml").write_text(build_sitemap(manifest), encoding="utf-8")
-    print(f"Generated localized landing pages for {len(LANGUAGES)} languages, enhanced {enhanced_ejite_pages} EJITE pages, and updated the route manifest and sitemap.")
+    print(
+        f"Generated localized landing pages for {len(LANGUAGES)} languages, enhanced "
+        f"{enhanced_ejite_pages} EJITE pages, redirected {redirected_aliases} legacy URLs, "
+        f"normalized internal links on {normalized_link_pages} pages, and updated the sitemap."
+    )
 
 
 def main() -> int:
