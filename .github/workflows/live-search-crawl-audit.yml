@@ -1,0 +1,23 @@
+name: Live Search Crawling Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out site audit scripts
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit sitemap URLs and legacy redirects as Googlebot
+        run: python scripts/audit_live_site.py --workers 6 --timeout 25
