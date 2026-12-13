@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://siteracademynorge.no"
 SITEMAP = ROOT / "sitemap.xml"
+LEGACY_REDIRECTS_FILE = ROOT / "locales" / "legacy-redirects.json"
 LANGUAGES = ["en", "no", "sv", "da", "fi", "de", "fr", "es", "it", "pt", "nl", "pl", "uk", "el", "cs", "ro", "hu", "ar", "hi", "ja", "ko", "zh"]
 
 
@@ -35,6 +36,8 @@ class PageParser(HTMLParser):
         self.images: list[dict[str, str]] = []
         self.alternates: list[tuple[str, str]] = []
         self.og_image = ""
+        self.refresh_target = ""
+        self.anchor_links: list[str] = []
         self.heading_levels: list[int] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
@@ -56,6 +59,12 @@ class PageParser(HTMLParser):
                 self.keywords = values.get("content", "").strip()
             elif name == "robots":
                 self.robots = values.get("content", "").lower()
+            http_equiv = (values.get("http-equiv") or "").lower()
+            if http_equiv == "refresh":
+                refresh_content = values.get("content", "")
+                refresh_match = re.search(r"(?:^|;)\s*url\s*=\s*([^;]+)", refresh_content, re.I)
+                if refresh_match:
+                    self.refresh_target = refresh_match.group(1).strip().strip(chr(34) + chr(39))
             property_name = (values.get("property") or "").lower()
             if property_name == "og:image":
                 self.og_image = values.get("content", "").strip()
@@ -74,6 +83,8 @@ class PageParser(HTMLParser):
                 self.alternates.append((values["hreflang"], href))
         if tag in {"a", "link"} and values.get("href"):
             self.links.append(values["href"])
+        if tag == "a" and values.get("href"):
+            self.anchor_links.append(values["href"])
         if tag in {"img", "script"} and values.get("src"):
             self.links.append(values["src"])
         if tag == "img":
@@ -151,6 +162,7 @@ for verification_file in ROOT.glob("google*.html"):
             errors.append(f"{verification_file.name}: Google site verification token does not match its filename")
 indexable: dict[str, PageParser] = {}
 canonical_owners: dict[str, str] = {}
+sitemap_urls: set[str] = set()
 copy_checks = [
     (r"\bDemonstratble\b", "Demonstratble spelling"),
     (r"Lean how to work productively", "Learn wording typo"),
@@ -166,9 +178,10 @@ for file in html_files:
     relative = file.relative_to(ROOT).as_posix()
     source_text = file.read_text(encoding="utf-8")
     parser = parse_page(file)
-    if "GTM-PZ63RRCV" not in source_text:
-        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
     is_noindex = "noindex" in parser.robots
+    is_legacy_redirect = bool(parser.refresh_target) and parser.refresh_target == parser.canonical
+    if not is_legacy_redirect and "GTM-PZ63RRCV" not in source_text:
+        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
     is_ejite_portal = relative.startswith("ejite/")
     prefixed_page = is_prefixed_canonical_page(relative)
 
@@ -217,7 +230,7 @@ for file in html_files:
     if footer and not is_ejite_portal and "/SITER%20Academy%20Norway.png" not in footer.group(0):
         errors.append(f"{relative}: footer must use the horizontal SITER logo")
 
-    if is_ejite_portal and not is_noindex:
+    if is_ejite_portal and not is_noindex and not is_legacy_redirect:
         main_match = re.search(r"<main\b[\s\S]*?</main>", source_text, re.IGNORECASE)
         main_html = main_match.group(0) if main_match else ""
         if not parser.keywords or len([item for item in parser.keywords.split(",") if item.strip()]) < 5:
@@ -233,7 +246,7 @@ for file in html_files:
         if parser.og_description != parser.description:
             errors.append(f"{relative}: EJITE Open Graph description must match the meta description")
 
-    if relative != "404.html" and not is_noindex:
+    if relative != "404.html" and not is_noindex and not is_legacy_redirect:
         if not parser.title.strip():
             errors.append(f"{relative}: missing <title>")
         if not parser.description:
@@ -371,13 +384,13 @@ else:
         errors.append(f"SEO metadata catalog is invalid: {exc}")
 
 # Sitemap and public crawling configuration.
-html_sitemap_page = ROOT / "sitemap" / "index.html"
+html_sitemap_page = ROOT / "en" / "sitemap" / "index.html"
 if html_sitemap_page.exists():
     html_sitemap_source = html_sitemap_page.read_text(encoding="utf-8")
     if 'href="/sitemap.xml"' not in html_sitemap_source:
-        errors.append("HTML sitemap page must link visitors and crawlers to /sitemap.xml")
+        errors.append("Canonical HTML sitemap page must link visitors and crawlers to /sitemap.xml")
     if "HTML Sitemap" not in html_sitemap_source:
-        errors.append("The /sitemap/ route must be clearly identified as the human-facing HTML directory")
+        errors.append("The /en/sitemap/ canonical route must be clearly identified as the human-facing HTML directory")
 
 # Validate sitemap URL coverage and hreflang targets.
 # /sitemap/ is the human-facing HTML directory; search engines must use /sitemap.xml.
@@ -434,6 +447,38 @@ else:
                 errors.append(f"sitemap.xml: URL is not an indexable canonical page: {url}")
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML: {exc}")
+
+# Verify every legacy duplicate route is an immediate redirect to a live canonical page.
+if not LEGACY_REDIRECTS_FILE.exists():
+    errors.append("locales/legacy-redirects.json is missing")
+else:
+    try:
+        legacy_redirects = json.loads(LEGACY_REDIRECTS_FILE.read_text(encoding="utf-8")).get("redirects", {})
+        for source_url, target_path in legacy_redirects.items():
+            source_route = source_url.strip("/")
+            target_route = target_path.strip("/")
+            source_file = ROOT / (Path(*source_route.split("/")) / "index.html" if source_route else "index.html")
+            target_file = ROOT / (Path(*target_route.split("/")) / "index.html" if target_route else "index.html")
+            if not source_file.exists():
+                errors.append(f"legacy redirect source does not exist: {source_url}")
+                continue
+            if not target_file.exists():
+                errors.append(f"legacy redirect target does not exist: {target_path}")
+                continue
+            page = parse_page(source_file)
+            target_url = DOMAIN + target_path
+            if page.refresh_target != target_url:
+                errors.append(f"{source_url}: must use an immediate meta-refresh redirect to {target_url}")
+            if page.canonical != target_url:
+                errors.append(f"{source_url}: canonical must point directly to {target_url}")
+            if "noindex" in page.robots:
+                errors.append(f"{source_url}: do not combine a permanent redirect with noindex")
+            if target_url not in sitemap_urls:
+                errors.append(f"{source_url}: redirect target is not included in sitemap.xml")
+            if DOMAIN + source_url in sitemap_urls:
+                errors.append(f"{source_url}: redirected legacy URL must not be in sitemap.xml")
+    except (ValueError, OSError, TypeError) as exc:
+        errors.append(f"legacy redirect catalogue is invalid: {exc}")
 
 # JavaScript and route generation safeguards.
 switcher_js = ROOT / "assets/js/locale-switcher.js"
