@@ -450,9 +450,9 @@ def normalize_legacy_internal_links() -> int:
         normalized = source
         for old_path, target in replacements:
             pattern = re.compile(
-                r'(?P<prefix>\\bhref\\s*=\\s*["\\'])'
+                r'(?P<prefix>\bhref\s*=\s*["\'])'
                 + re.escape(old_path)
-                + r'(?P<suffix>[?#][^"\\']*)?(?P<quote>["\\'])',
+                + r'(?P<suffix>[?#][^"\']*)?(?P<quote>["\'])',
                 re.IGNORECASE,
             )
             normalized = pattern.sub(
@@ -484,7 +484,7 @@ def git_lastmod_for_url(url: str) -> str | None:
     except (OSError, subprocess.TimeoutExpired):
         return None
     value = result.stdout.strip()
-    return value if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value) else None
+    return value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else None
 
 
 def route_list(root: Path) -> list[str]:
