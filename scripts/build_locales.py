@@ -991,7 +991,7 @@ def _matching_div_close(source: str, opening: re.Match[str]) -> int | None:
     """Return the closing position for a previously matched opening div."""
     depth = 1
     tail = source[opening.end():]
-    for token in re.finditer(r"</?div\\b[^>]*>", tail, re.IGNORECASE):
+    for token in re.finditer(r"</?div\b[^>]*>", tail, re.IGNORECASE):
         value = token.group(0)
         if value.lower().startswith("</"):
             depth -= 1
@@ -1042,9 +1042,9 @@ def enhance_ejite_page(path: Path, catalog: dict) -> bool:
     )
     keywords = ", ".join(page_data.get("keywords", []))
     if route != "home" and not keywords:
-        title_match = re.search(r"<title[^>]*>([\\s\\S]*?)</title>", source, re.IGNORECASE)
+        title_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", source, re.IGNORECASE)
         description_match = re.search(
-            r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)["\\']',
+            r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',
             source, re.IGNORECASE,
         )
         title_text = re.sub(r"<[^>]+>", "", unescape(title_match.group(1))).strip() if title_match else "EJITE"
@@ -1056,19 +1056,19 @@ def enhance_ejite_page(path: Path, catalog: dict) -> bool:
         ])
 
     # Insert a visible editorial image into the main content when the page does not already have one.
-    main_match = re.search(r"<main\\b[^>]*>", source, re.IGNORECASE)
+    main_match = re.search(r"<main\b[^>]*>", source, re.IGNORECASE)
     if main_match:
         main_end = main_match.end()
         main_close = source.lower().find("</main>", main_end)
         main_content = source[main_end:main_close] if main_close >= 0 else source[main_end:]
         has_external_photo = bool(re.search(
-            r'<img\\b[^>]*src=["\\']https://(?:images\\.unsplash\\.com|images\\.pexels\\.com|cdn\\.pixabay\\.com)/',
+            r'<img\b[^>]*src=["\']https://(?:images\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)/',
             main_content, re.IGNORECASE,
         ))
         if not has_external_photo:
             figure = _ejite_photo_markup(image_url, alt, hero=False)
             hero_match = re.search(
-                r'<section\\b[^>]*class=["\\'][^"\\']*ejite-page-hero[^"\\']*["\\'][^>]*>',
+                r'<section\b[^>]*class=["\'][^"\']*ejite-page-hero[^"\']*["\'][^>]*>',
                 source[main_end:main_close if main_close >= 0 else None],
                 re.IGNORECASE,
             )
@@ -1077,11 +1077,11 @@ def enhance_ejite_page(path: Path, catalog: dict) -> bool:
                 hero_end = source.lower().find("</section>", hero_start)
                 section = source[hero_start:hero_end + len("</section>")]
                 section = re.sub(
-                    r'(class=["\\'][^"\\']*ejite-page-hero)(["\\'])',
-                    r'\\1 ejite-page-hero-has-image\\2',
+                    r'(class=["\'][^"\']*ejite-page-hero)(["\'])',
+                    r'\1 ejite-page-hero-has-image\2',
                     section, count=1, flags=re.IGNORECASE,
                 )
-                wrap_match = re.search(r'<div\\b[^>]*class=["\\'][^"\\']*ejite-wrap[^"\\']*["\\'][^>]*>', section, re.IGNORECASE)
+                wrap_match = re.search(r'<div\b[^>]*class=["\'][^"\']*ejite-wrap[^"\']*["\'][^>]*>', section, re.IGNORECASE)
                 if wrap_match:
                     wrapper_close = _matching_div_close(section, wrap_match)
                     if wrapper_close is not None:
@@ -1109,28 +1109,28 @@ def enhance_ejite_page(path: Path, catalog: dict) -> bool:
                 source = source[:main_end] + figure + source[main_end:]
 
     # Use the same page title and description in search and social previews.
-    title_match = re.search(r"<title[^>]*>([\\s\\S]*?)</title>", source, re.IGNORECASE)
+    title_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", source, re.IGNORECASE)
     description_match = re.search(
-        r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)["\\']',
+        r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',
         source, re.IGNORECASE,
     )
     title_text = re.sub(r"<[^>]+>", "", title_match.group(1)).strip() if title_match else "EJITE | Research Journal"
     description_text = description_match.group(1).strip() if description_match else "Explore EJITE journal information and research guidance."
     image_alt = escape(alt)
     meta_updates = [
-        (r'<meta\\s+property=["\\']og:title["\\'][^>]*>', f'<meta property="og:title" content="{title_text}">'),
-        (r'<meta\\s+property=["\\']og:description["\\'][^>]*>', f'<meta property="og:description" content="{description_text}">'),
-        (r'<meta\\s+property=["\\']og:image["\\'][^>]*>', f'<meta property="og:image" content="{image_url}">'),
-        (r'<meta\\s+name=["\\']twitter:title["\\'][^>]*>', f'<meta name="twitter:title" content="{title_text}">'),
-        (r'<meta\\s+name=["\\']twitter:description["\\'][^>]*>', f'<meta name="twitter:description" content="{description_text}">'),
-        (r'<meta\\s+name=["\\']twitter:image["\\'][^>]*>', f'<meta name="twitter:image" content="{image_url}">'),
-        (r'<meta\\s+name=["\\']twitter:card["\\'][^>]*>', '<meta name="twitter:card" content="summary_large_image">'),
+        (r'<meta\s+property=["\']og:title["\'][^>]*>', f'<meta property="og:title" content="{title_text}">'),
+        (r'<meta\s+property=["\']og:description["\'][^>]*>', f'<meta property="og:description" content="{description_text}">'),
+        (r'<meta\s+property=["\']og:image["\'][^>]*>', f'<meta property="og:image" content="{image_url}">'),
+        (r'<meta\s+name=["\']twitter:title["\'][^>]*>', f'<meta name="twitter:title" content="{title_text}">'),
+        (r'<meta\s+name=["\']twitter:description["\'][^>]*>', f'<meta name="twitter:description" content="{description_text}">'),
+        (r'<meta\s+name=["\']twitter:image["\'][^>]*>', f'<meta name="twitter:image" content="{image_url}">'),
+        (r'<meta\s+name=["\']twitter:card["\'][^>]*>', '<meta name="twitter:card" content="summary_large_image">'),
     ]
     for pattern, replacement in meta_updates:
         if re.search(pattern, source, re.IGNORECASE):
             source = re.sub(pattern, lambda _: replacement, source, count=1, flags=re.IGNORECASE)
         else:
-            source = source.replace("</head>", replacement + "\\n</head>", 1)
+            source = source.replace("</head>", replacement + "\n</head>", 1)
 
     # Always expose an image description and dimensions to social crawlers.
     for name, value in [
@@ -1138,29 +1138,29 @@ def enhance_ejite_page(path: Path, catalog: dict) -> bool:
         ("og:image:width", "1600"),
         ("og:image:height", "900"),
     ]:
-        pattern = rf'<meta\\s+property=["\\']{re.escape(name)}["\\'][^>]*>'
+        pattern = rf'<meta\s+property=["\']{re.escape(name)}["\'][^>]*>'
         replacement = f'<meta property="{name}" content="{value}">'
         if re.search(pattern, source, re.IGNORECASE):
             source = re.sub(pattern, lambda _: replacement, source, count=1, flags=re.IGNORECASE)
         else:
-            source = source.replace("</head>", replacement + "\\n</head>", 1)
+            source = source.replace("</head>", replacement + "\n</head>", 1)
 
     twitter_alt = f'<meta name="twitter:image:alt" content="{image_alt}">'
-    if re.search(r'<meta\\s+name=["\\']twitter:image:alt["\\']', source, re.IGNORECASE):
-        source = re.sub(r'<meta\\s+name=["\\']twitter:image:alt["\\'][^>]*>', lambda _: twitter_alt, source, count=1, flags=re.IGNORECASE)
+    if re.search(r'<meta\s+name=["\']twitter:image:alt["\']', source, re.IGNORECASE):
+        source = re.sub(r'<meta\s+name=["\']twitter:image:alt["\'][^>]*>', lambda _: twitter_alt, source, count=1, flags=re.IGNORECASE)
     else:
-        source = source.replace("</head>", twitter_alt + "\\n</head>", 1)
+        source = source.replace("</head>", twitter_alt + "\n</head>", 1)
 
-    if keywords and not re.search(r'<meta\\s+name=["\\']keywords["\\']', source, re.IGNORECASE):
+    if keywords and not re.search(r'<meta\s+name=["\']keywords["\']', source, re.IGNORECASE):
         keyword_meta = f'<meta name="keywords" content="{escape(keywords)}">'
         source = re.sub(
-            r'(<meta\\s+name=["\\']description["\\'][^>]*>)',
-            lambda match: match.group(1) + "\\n" + keyword_meta,
+            r'(<meta\s+name=["\']description["\'][^>]*>)',
+            lambda match: match.group(1) + "\n" + keyword_meta,
             source, count=1, flags=re.IGNORECASE,
         )
     elif keywords:
         source = re.sub(
-            r'<meta\\s+name=["\\']keywords["\\'][^>]*>',
+            r'<meta\s+name=["\']keywords["\'][^>]*>',
             lambda _: f'<meta name="keywords" content="{escape(keywords)}">',
             source, count=1, flags=re.IGNORECASE,
         )
