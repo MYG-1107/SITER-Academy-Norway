@@ -1046,24 +1046,48 @@ input:focus, select:focus, textarea:focus {
 .hero-slider-ui { bottom: 10px; }
 .hero-slider-dots { gap: 10px; }
 .hero-slider-dots button {
-  width: 9px;
-  min-width: 9px;
-  height: 9px;
-  min-height: 9px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 183, 47, .72);
+  overflow: visible;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .28);
+  background: transparent;
   color: transparent;
   font-size: 0;
   line-height: 0;
+}
+.hero-slider-dots button::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255, 183, 47, .72);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
   transition: width .2s ease, background .2s ease, border-color .2s ease;
 }
 .hero-slider-dots button[aria-pressed="true"] {
+  background: transparent;
+  color: transparent;
+}
+.hero-slider-dots button[aria-pressed="true"]::before {
   width: 24px;
   border-color: var(--gold);
   border-radius: 99px;
+  background: var(--gold);
+}
+.hero-slider-dots button:hover,
+.hero-slider-dots button:focus-visible {
+  background: transparent;
+  color: transparent;
+}
+.hero-slider-dots button:hover::before {
+  border-color: var(--gold);
   background: var(--gold);
 }
 @media (max-width: 680px) {
