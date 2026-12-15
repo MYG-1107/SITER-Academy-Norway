@@ -98,7 +98,7 @@ def organization_jsonld() -> str:
                 "name": "SITER Academy Norway",
                 "url": f"{DOMAIN}/",
                 "logo": f"{DOMAIN}/SITER%20Academy%20Norway.png",
-                "email": "siteracademynorge@gmail.com",
+                "email": "service@siteracademynorge.no",
                 "telephone": "+47 412 86 050",
                 "address": {
                     "@type": "PostalAddress",
@@ -123,7 +123,7 @@ def site_course_graph(data: dict) -> str:
                 "name": "SITER Academy Norway",
                 "url": f"{DOMAIN}/",
                 "logo": f"{DOMAIN}/SITER%20Academy%20Norway.png",
-                "email": "siteracademynorge@gmail.com",
+                "email": "service@siteracademynorge.no",
                 "telephone": "+47 412 86 050",
             },
             *[
@@ -287,7 +287,7 @@ def ejite_jsonld(data: dict, canonical: str) -> str:
                 "@type": "Organization",
                 "name": "European Journal of Ingenious Technology and Engineering",
                 "url": f"{DOMAIN}/ejite/",
-                "email": "siteracademynorge@gmail.com",
+                "email": "service@siteracademynorge.no",
             },
             {
                 "@type": "WebPage",
@@ -357,7 +357,7 @@ def render_ejite_home(data: dict) -> str:
 </div></div></section></main>
 <footer class="ejite-footer"><div class="ejite-wrap"><div class="ejite-footer-grid">
 <div><a class="ejite-footer-logo-link" href="/ejite/{lang}/"><img class="ejite-footer-logo" src="/ejite/ejite-logo.png" alt="EJITE journal logo"></a>
-<p>{escape(data["footer"])}</p><a class="ejite-footer-contact" href="mailto:siteracademynorge@gmail.com">siteracademynorge@gmail.com</a></div>
+<p>{escape(data["footer"])}</p><a class="ejite-footer-contact" href="mailto:service@siteracademynorge.no">service@siteracademynorge.no</a></div>
 <div><h2>{escape(data["navEditorial"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/about/">About EJITE</a><a href="/ejite/en/archives/">Publications</a></div></div>
 <div><h2>{escape(data["navGuidelines"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/call-for-papers/">Call for Papers</a><a href="/ejite/en/submission-guidelines/">Guidelines</a><a href="/ejite/en/peer-review/">Peer Review</a></div></div>
 <div><h2>{escape(data["navTopics"])}</h2><div class="ejite-footer-links"><a href="/ejite/en/aims-scope/">Topics</a><a href="/ejite/en/open-access/">Open Access</a><a href="/ejite/en/contact/">Contact</a><a href="/{lang}/">SITER Academy Norway</a></div></div>
