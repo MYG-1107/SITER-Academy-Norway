@@ -1206,3 +1206,50 @@ html[dir="rtl"] .locale-menu{text-align:right}
     contain-intrinsic-size: auto 760px;
   }
 }
+
+
+/* December 2026: admissions, higher-education consultation and careers pages */
+.site-form, .form-panel { min-width: 0; }
+.form-panel { padding: 26px; border: 1px solid rgba(16,36,58,.14); border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(16,36,58,.06); }
+.site-form { display: grid; gap: 18px; }
+.site-form h3 { margin: 10px 0 0; color: #18344c; }
+.site-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.site-form-field { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.site-form-field label, .site-form-field legend { font-weight: 650; color: #24394b; }
+.site-form-field input:not([type="checkbox"]):not([type="radio"]), .site-form-field select, .site-form-field textarea { width: 100%; max-width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #cbd5df; border-radius: 8px; background: #fff; color: #172b3d; }
+.site-form-field textarea { min-height: 112px; resize: vertical; }
+.site-form-field input:focus, .site-form-field select:focus, .site-form-field textarea:focus { outline: 3px solid rgba(30,104,160,.18); border-color: #2878aa; }
+.site-form-field fieldset { padding: 0; border: 0; }
+.site-form-field legend { margin-bottom: 8px; }
+.field-full { grid-column: 1 / -1; }
+.site-choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 16px; }
+.site-choice-grid label, .site-consent { display: flex; align-items: flex-start; gap: 9px; font-weight: 500; line-height: 1.5; }
+.site-choice-grid input, .site-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; accent-color: #1d587f; }
+.form-note { color: #526579; font-size: .92rem; margin: 0; }
+.job-filter-bar { display: grid; grid-template-columns: 2fr 1.1fr 1fr 1fr; gap: 14px; margin: 24px 0 10px; padding: 18px; border: 1px solid #dce4eb; border-radius: 14px; background: #f7f9fb; }
+.job-card { display: flex; flex-direction: column; align-items: flex-start; }
+.job-card .text-link { margin-top: auto; padding-top: 12px; }
+.job-meta { font-size: .92rem; color: #526579; line-height: 1.55; }
+.empty-state { padding: 20px; border: 1px dashed #b8c6d1; border-radius: 12px; color: #526579; text-align: center; }
+[hidden] { display: none !important; }
+.job-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 22px 0; }
+.job-fact { padding: 15px; border: 1px solid #dce4eb; border-radius: 12px; background: #fff; }
+.job-fact strong { display: block; color: #18344c; margin-bottom: 5px; }
+.job-fact span { color: #526579; font-size: .94rem; }
+.job-detail-grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(250px,.8fr); gap: 24px; align-items: start; }
+.job-detail-side { padding: 22px; background: #f5f8fa; border: 1px solid #dce4eb; border-radius: 14px; }
+.job-detail-side h2, .job-detail-side h3 { margin-top: 0; }
+.job-detail-content h2 { margin-top: 30px; }
+.job-detail-content ul { padding-left: 1.2rem; }
+.job-detail-content li { margin: 0 0 8px; }
+@media (max-width: 760px) {
+  .site-form-grid, .site-choice-grid { grid-template-columns: 1fr; }
+  .job-filter-bar { grid-template-columns: 1fr 1fr; }
+  .job-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .job-detail-grid { grid-template-columns: 1fr; }
+  .form-panel { padding: 18px; }
+}
+@media (max-width: 480px) {
+  .job-filter-bar { grid-template-columns: 1fr; }
+  .job-facts { grid-template-columns: 1fr 1fr; }
+}
