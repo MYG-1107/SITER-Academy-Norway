@@ -287,10 +287,37 @@ for file in html_files:
             if parser.html_lang != locale_for_path(relative):
                 errors.append(f"{relative}: html lang does not match the language route")
             codes = {lang for lang, _ in parser.alternates}
+            alternate_map = dict(parser.alternates)
             if "x-default" not in codes:
                 errors.append(f"{relative}: missing x-default hreflang")
             if not parser.alternates:
                 errors.append(f"{relative}: missing hreflang alternates")
+            localized_home = relative in {
+                f"{locale_for_path(relative)}/index.html",
+                f"ejite/{locale_for_path(relative)}/index.html",
+            }
+            if localized_home:
+                scope_prefix = "/ejite" if is_ejite_portal else ""
+                for language in LANGUAGES:
+                    expected = f"{DOMAIN}{scope_prefix}/{language}/"
+                    if alternate_map.get(language) != expected:
+                        errors.append(
+                            f"{relative}: hreflang {language} must target its localized home page"
+                        )
+                expected_default = f"{DOMAIN}{scope_prefix}/en/"
+                if alternate_map.get("x-default") != expected_default:
+                    errors.append(
+                        f"{relative}: x-default must target the English home page"
+                    )
+            else:
+                if alternate_map.get("en") != parser.canonical:
+                    errors.append(
+                        f"{relative}: English-only content must point hreflang en to its canonical URL"
+                    )
+                if alternate_map.get("x-default") != parser.canonical:
+                    errors.append(
+                        f"{relative}: English-only content must point x-default to its canonical URL"
+                    )
             if not re.search(r'<meta\s+property=["\']og:locale["\']', source_text, re.I):
                 errors.append(f"{relative}: missing og:locale")
             for hreflang, href in parser.alternates:
