@@ -25,7 +25,7 @@
   <div class="job-fact"><strong>Employment type</strong><span>Full-time</span></div>
   <div class="job-fact"><strong>Experience</strong><span>2–4 years</span></div>
  </div>
- <div class="hero-actions"><a class="btn" href="mailto:siteracademynorge@gmail.com?subject=Application%3A%20Software%20Engineer%20%E2%80%94%20SITER%20Academy&body=Dear%20SITER%20Academy%20Recruitment%20Team%2C%5Cn%5CnI%20would%20like%20to%20apply%20for%20the%20Software%20Engineer%20opportunity.%20Please%20find%20my%20CV%20and%20cover%20letter%20attached.%5Cn%5CnKind%20regards%2C%5Cn">Apply Now ↗</a><a class="btn btn-outline" href="mailto:?subject=SITER%20Academy%20role%3A%20Software%20Engineer&body=I%20thought%20you%20might%20be%20interested%20in%20this%20role%3A%20https%3A%2F%2Fsiteracademynorge.no%2Fen%2Fjobs%2Fsoftware-engineer%2F">Share Position</a></div>
+ <div class="hero-actions"><a class="btn" href="mailto:siteracademynorge@gmail.com?subject=Application%3A%20Software%20Engineer%20%E2%80%94%20SITER%20Academy&amp;body=Dear%20SITER%20Academy%20Recruitment%20Team%2C%5Cn%5CnI%20would%20like%20to%20apply%20for%20the%20Software%20Engineer%20opportunity.%20Please%20find%20my%20CV%20and%20cover%20letter%20attached.%5Cn%5CnKind%20regards%2C%5Cn">Apply Now ↗</a><a class="btn btn-outline" href="mailto:?subject=SITER%20Academy%20role%3A%20Software%20Engineer&amp;body=I%20thought%20you%20might%20be%20interested%20in%20this%20role%3A%20https%3A%2F%2Fsiteracademynorge.no%2Fen%2Fjobs%2Fsoftware-engineer%2F">Share Position</a></div>
 </div></section>
 <section class="section"><div class="container job-detail-grid">
  <div class="job-detail-content">
@@ -49,7 +49,7 @@
   <p><strong>Application deadline:</strong> 30 September 2026 — passed. Please contact the recruitment team to confirm whether the position has reopened.</p>
   <div class="notice">The supplied brief lists this role as 2+ years on the vacancy overview and 2–4 years in the detailed specification. The detailed specification is shown here. The listed deadline has passed; availability must be confirmed.</div>
   <h3>Prepare your application</h3><ul><li>Updated Curriculum Vitae (CV)</li><li>Cover letter outlining your motivation</li><li>LinkedIn profile (optional)</li><li>Portfolio or GitHub profile, if applicable</li><li>Relevant certifications or supporting documents</li></ul>
-  <a class="btn" href="mailto:siteracademynorge@gmail.com?subject=Application%3A%20Software%20Engineer%20%E2%80%94%20SITER%20Academy&body=Dear%20SITER%20Academy%20Recruitment%20Team%2C%5Cn%5CnI%20would%20like%20to%20apply%20for%20the%20Software%20Engineer%20opportunity.%20Please%20find%20my%20CV%20and%20cover%20letter%20attached.%5Cn%5CnKind%20regards%2C%5Cn">Apply by Email →</a>
+  <a class="btn" href="mailto:siteracademynorge@gmail.com?subject=Application%3A%20Software%20Engineer%20%E2%80%94%20SITER%20Academy&amp;body=Dear%20SITER%20Academy%20Recruitment%20Team%2C%5Cn%5CnI%20would%20like%20to%20apply%20for%20the%20Software%20Engineer%20opportunity.%20Please%20find%20my%20CV%20and%20cover%20letter%20attached.%5Cn%5CnKind%20regards%2C%5Cn">Apply by Email →</a>
   <p class="form-note">Your email app will open a draft. Attach your CV and cover letter before sending.</p>
   <p><a href="/en/careers/">← Back to all opportunities</a></p>
  </aside>
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
         rows.push(key.replace(/[_-]/g, ' ') + ': ' + String(value));
       }
       const subject = form.getAttribute('data-subject') || 'SITER Academy enquiry';
-      const href = 'mailto:siteracademynorge@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rows.join('\n'));
+      const href = 'mailto:siteracademynorge@gmail.com?subject=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(rows.join('\n'));
       const note = form.querySelector('[data-form-note]');
       if (note) note.textContent = 'Your email application is ready to open. Review the message, attach any requested documents, and send it from your email app.';
       window.location.href = href;
