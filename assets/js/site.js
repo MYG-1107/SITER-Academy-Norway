@@ -130,6 +130,16 @@
         '</div></details>';
     }).join("");
 
+    if (document.documentElement.lang === "en") {
+      const consultationLink = document.createElement("a");
+      consultationLink.className = "consultation-nav-link";
+      consultationLink.href = "https://calendly.com/siter/consultation";
+      consultationLink.target = "_blank";
+      consultationLink.rel = "noopener noreferrer";
+      consultationLink.textContent = "Book a consultation";
+      nav.appendChild(consultationLink);
+    }
+
     const dropdowns = Array.from(nav.querySelectorAll(".nav-dropdown"));
     const closeOtherDropdowns = (keep = null) => {
       dropdowns.forEach((item) => {
