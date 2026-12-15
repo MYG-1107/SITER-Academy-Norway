@@ -614,7 +614,7 @@
   </url>
   <url>
     <loc>https://siteracademynorge.no/en/career-guidance/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/career-guidance/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/career-guidance/" />
   </url>
@@ -770,13 +770,13 @@
   </url>
   <url>
     <loc>https://siteracademynorge.no/en/career-opportunities/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/career-opportunities/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/career-opportunities/" />
   </url>
   <url>
     <loc>https://siteracademynorge.no/en/latest-jobs/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/latest-jobs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/latest-jobs/" />
   </url>
@@ -3209,6 +3209,12 @@
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/careers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/careers/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/open-positions/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/open-positions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/open-positions/" />
   </url>
   <url>
     <loc>https://siteracademynorge.no/en/higher-education-consultation/</loc>
