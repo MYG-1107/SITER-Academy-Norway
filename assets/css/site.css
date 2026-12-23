@@ -1286,3 +1286,56 @@ html[dir="rtl"] .locale-menu{text-align:right}
   .job-filter-bar { grid-template-columns: 1fr; }
   .job-facts { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Two-location office details shared by every main SITER Academy page. */
+.footer-addresses {
+  margin-top: 4px;
+  padding: 24px 0 22px;
+  border-top: 1px solid rgba(255, 183, 47, .25);
+}
+.footer-addresses-title {
+  margin: 0 0 16px;
+  color: var(--gold);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.footer-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+.footer-address {
+  min-width: 0;
+  color: #d1ccc1;
+}
+.footer-address-label {
+  margin: 0 0 6px;
+  color: #b8b1a4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+.footer-address strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 13px;
+}
+.footer-address address {
+  display: grid;
+  gap: 3px;
+  color: #d1ccc1;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .footer-address-grid { grid-template-columns: 1fr; gap: 16px; }
+  .footer-addresses { padding: 20px 0; }
+}
