@@ -29,7 +29,7 @@ The separate legacy domain `siteracademy.no` is not configured in this repositor
 
 ## Google Tag Manager
 
-Keep the existing Google Tag Manager container `GTM-PZ63RRCV`. The existing site validator checks every HTML file, including localized pages and legacy aliases, for the container ID. Do not add a second copy of the container.
+Keep the existing Google Tag Manager container `GTM-PZ63RRCV`. Every canonical content page must load exactly one `https://www.googletagmanager.com/gtm.js?id=GTM-PZ63RRCV` script inside its HTML `<head>`. The validator checks the loader location and duplicate count across all HTML pages; intentional immediate-redirect aliases are exempt because the browser proceeds to their canonical destination. Do not add a second container or a separate direct Google Analytics tag unless it has been verified as part of the intended GTM setup.
 
 ## Hosting actions still required
 
