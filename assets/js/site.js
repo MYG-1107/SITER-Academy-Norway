@@ -409,6 +409,62 @@
     window.addEventListener("pagehide", stopAutoplay);
   }
 
+
+  // Show both official SITER Academy locations consistently across the main site.
+  const installOfficeAddresses = () => {
+    const footer = document.querySelector(".site-footer");
+    const footerContainer = footer && footer.querySelector(".container");
+    const footerGrid = footerContainer && footerContainer.querySelector(".footer-grid");
+    if (!footerContainer || !footerGrid || footerContainer.querySelector(".footer-addresses")) return;
+
+    const section = document.createElement("section");
+    section.className = "footer-addresses";
+    section.setAttribute("aria-labelledby", "footer-addresses-title");
+
+    const heading = document.createElement("h2");
+    heading.className = "footer-addresses-title";
+    heading.id = "footer-addresses-title";
+    heading.textContent = "Our offices";
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "footer-address-grid";
+
+    const createAddress = (label, organisation, lines) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "footer-address";
+      const tag = document.createElement("p");
+      tag.className = "footer-address-label";
+      tag.textContent = label;
+      const name = document.createElement("strong");
+      name.textContent = organisation;
+      const address = document.createElement("address");
+      lines.forEach((line) => {
+        const span = document.createElement("span");
+        span.textContent = line;
+        address.appendChild(span);
+      });
+      wrapper.append(tag, name, address);
+      return wrapper;
+    };
+
+    grid.append(
+      createAddress("Norway · Academy office", "SITER Academy Norway", [
+        "Langenesvegen 25",
+        "5258 Blomsterdalen",
+        "Bergen, Norway"
+      ]),
+      createAddress("India · Registered office", "SITER Academy", [
+        "5A, 1A Cross Road",
+        "Dollar Scheme Colony, BTM 1st Stage",
+        "Bengaluru 560068, India"
+      ])
+    );
+    section.appendChild(grid);
+    footerGrid.insertAdjacentElement("afterend", section);
+  };
+  installOfficeAddresses();
+
   document.querySelectorAll("[data-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
