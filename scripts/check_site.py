@@ -39,9 +39,20 @@ class PageParser(HTMLParser):
         self.refresh_target = ""
         self.anchor_links: list[str] = []
         self.heading_levels: list[int] = []
+        self.in_head = False
+        self.gtm_head_count = 0
+        self.gtm_total_count = 0
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if tag == "script":
+            script_src = values.get("src", "")
+            if "googletagmanager.com/gtm.js" in script_src and "id=GTM-PZ63RRCV" in script_src:
+                self.gtm_total_count += 1
+                if self.in_head:
+                    self.gtm_head_count += 1
         if tag == "html":
             self.html_lang = values.get("lang", "")
             self.html_dir = values.get("dir", "")
@@ -93,6 +104,8 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
+        elif tag == "head":
+            self.in_head = False
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
@@ -180,8 +193,13 @@ for file in html_files:
     parser = parse_page(file)
     is_noindex = "noindex" in parser.robots
     is_legacy_redirect = bool(parser.refresh_target) and parser.refresh_target == parser.canonical
-    if not is_legacy_redirect and "GTM-PZ63RRCV" not in source_text:
-        errors.append(f"{relative}: missing Google Tag Manager container GTM-PZ63RRCV")
+    if not is_legacy_redirect:
+        if parser.gtm_head_count == 0:
+            errors.append(f"{relative}: Google Tag Manager container GTM-PZ63RRCV is missing from the document head")
+        elif parser.gtm_head_count > 1:
+            errors.append(f"{relative}: duplicate Google Tag Manager container loaders in the document head")
+        if parser.gtm_total_count != parser.gtm_head_count:
+            errors.append(f"{relative}: Google Tag Manager container loader must appear only in the document head")
     is_ejite_portal = relative.startswith("ejite/")
     prefixed_page = is_prefixed_canonical_page(relative)
 
