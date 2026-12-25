@@ -3720,4 +3720,324 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/edge-computing-explained-iot-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/edge-computing-explained-iot-guide/" />
   </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/ai-inference-optimization-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/ai-inference-optimization-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/ai-inference-optimization-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/multimodal-rag-architecture-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/multimodal-rag-architecture-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/multimodal-rag-architecture-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/ai-red-teaming-security-testing-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/ai-red-teaming-security-testing-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/ai-red-teaming-security-testing-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/feature-stores-machine-learning-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/feature-stores-machine-learning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/feature-stores-machine-learning-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/feature-engineering-machine-learning-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/feature-engineering-machine-learning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/feature-engineering-machine-learning-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/time-series-forecasting-machine-learning-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/time-series-forecasting-machine-learning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/time-series-forecasting-machine-learning-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/recommendation-systems-collaborative-filtering-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/recommendation-systems-collaborative-filtering-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/recommendation-systems-collaborative-filtering-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/object-detection-vs-image-classification-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/object-detection-vs-image-classification-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/object-detection-vs-image-classification-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/api-versioning-best-practices-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/api-versioning-best-practices-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/api-versioning-best-practices-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/event-driven-architecture-patterns-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/event-driven-architecture-patterns-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/event-driven-architecture-patterns-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/grpc-vs-rest-api-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/grpc-vs-rest-api-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/grpc-vs-rest-api-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/websockets-vs-server-sent-events-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/websockets-vs-server-sent-events-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/websockets-vs-server-sent-events-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/software-design-patterns-practical-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/software-design-patterns-practical-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/software-design-patterns-practical-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/clean-architecture-principles-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/clean-architecture-principles-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/clean-architecture-principles-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/technical-debt-management-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/technical-debt-management-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/technical-debt-management-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/contract-testing-microservices-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/contract-testing-microservices-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/contract-testing-microservices-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/opentelemetry-distributed-tracing-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/opentelemetry-distributed-tracing-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/opentelemetry-distributed-tracing-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/database-replication-failover-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/database-replication-failover-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/database-replication-failover-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/message-queues-vs-event-streaming-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/message-queues-vs-event-streaming-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/message-queues-vs-event-streaming-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/cdn-explained-content-delivery-network-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cdn-explained-content-delivery-network-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cdn-explained-content-delivery-network-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/cloud-finops-cost-optimization-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cloud-finops-cost-optimization-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cloud-finops-cost-optimization-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/containers-vs-virtual-machines-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/containers-vs-virtual-machines-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/containers-vs-virtual-machines-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/cloud-migration-strategy-checklist/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cloud-migration-strategy-checklist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cloud-migration-strategy-checklist/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/database-connection-pooling-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/database-connection-pooling-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/database-connection-pooling-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/oauth2-openid-connect-explained-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/oauth2-openid-connect-explained-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/oauth2-openid-connect-explained-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/cross-site-scripting-xss-prevention-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/cross-site-scripting-xss-prevention-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/cross-site-scripting-xss-prevention-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/csrf-prevention-web-security-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/csrf-prevention-web-security-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/csrf-prevention-web-security-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/content-security-policy-csp-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/content-security-policy-csp-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/content-security-policy-csp-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/ssrf-server-side-request-forgery-prevention-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/ssrf-server-side-request-forgery-prevention-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/ssrf-server-side-request-forgery-prevention-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/secure-session-management-web-app-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/secure-session-management-web-app-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/secure-session-management-web-app-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/browser-security-headers-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/browser-security-headers-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/browser-security-headers-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/secure-code-review-checklist-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/secure-code-review-checklist-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/secure-code-review-checklist-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/ipv6-explained-practical-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/ipv6-explained-practical-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/ipv6-explained-practical-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/load-balancing-algorithms-explained-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/load-balancing-algorithms-explained-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/load-balancing-algorithms-explained-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/reverse-proxy-vs-api-gateway-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/reverse-proxy-vs-api-gateway-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/reverse-proxy-vs-api-gateway-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/tls-handshake-explained-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/tls-handshake-explained-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/tls-handshake-explained-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/vpn-architecture-types-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/vpn-architecture-types-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/vpn-architecture-types-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/sql-query-execution-plans-explained/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/sql-query-execution-plans-explained/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/sql-query-execution-plans-explained/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/database-normalization-practical-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/database-normalization-practical-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/database-normalization-practical-guide/" />
+  </url>
+  <url>
+    <loc>https://siteracademynorge.no/en/blogs/systemd-linux-service-management-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteracademynorge.no/en/blogs/systemd-linux-service-management-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/systemd-linux-service-management-guide/" />
+  </url>
 </urlset>
