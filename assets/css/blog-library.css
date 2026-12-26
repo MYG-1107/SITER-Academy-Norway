@@ -1,0 +1,237 @@
+/* Searchable, category-led blog library */
+.blog-library-section {
+  padding-top: 54px;
+  scroll-margin-top: 90px;
+}
+.blog-library-section[hidden] { display: none !important; }
+.blog-library-controls {
+  margin: 26px 0 30px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #dbe4e9;
+  background: #f6f8f9;
+}
+.blog-library-search-label,
+.blog-filter-heading,
+.blog-sort-label {
+  display: block;
+  color: #17324a;
+  font-size: 14px;
+  font-weight: 800;
+}
+.blog-library-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 9px;
+}
+.blog-library-search-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid #bac8d1;
+  border-radius: 8px;
+  background: #fff;
+  color: #18344c;
+  font: inherit;
+  font-size: 16px;
+}
+.blog-library-search-row input::placeholder { color: #778895; }
+.blog-library-search-row input:focus {
+  outline: 3px solid rgba(35, 111, 153, .18);
+  border-color: #28739a;
+}
+.blog-library-clear,
+.blog-library-reset,
+.blog-page-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #b9c8d1;
+  border-radius: 8px;
+  background: #fff;
+  color: #24445d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.blog-library-clear:hover,
+.blog-library-reset:hover,
+.blog-page-button:not(:disabled):hover { background: #edf3f5; border-color: #8fa5b2; }
+.blog-library-help {
+  margin: 9px 0 0;
+  color: #637583;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.blog-popular-keywords,
+.blog-category-filters,
+.blog-card-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.blog-popular-keywords { margin-top: 16px; }
+.blog-keyword-button,
+.blog-card-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #d3dfe4;
+  border-radius: 999px;
+  background: #fff;
+  color: #34576d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.blog-keyword-button:hover,
+.blog-card-tag:hover { border-color: #7695a7; background: #edf4f6; color: #173c56; }
+.blog-category-filter-block { margin-top: 24px; }
+.blog-category-filter-block .blog-filter-heading { margin: 0 0 11px; }
+.blog-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 7px 12px;
+  border: 1px solid #cbd7dd;
+  border-radius: 7px;
+  background: #fff;
+  color: #29495f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.blog-filter-chip:hover { border-color: #7897a8; background: #f0f5f6; }
+.blog-filter-chip.is-active {
+  border-color: #173e5b;
+  background: #173e5b;
+  color: #fff;
+}
+.blog-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: rgba(23, 62, 91, .08);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 800;
+}
+.blog-filter-chip.is-active .blog-filter-count { background: rgba(255, 255, 255, .17); }
+.blog-library-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0 18px;
+  padding-top: 17px;
+  border-top: 1px solid #dbe4e9;
+}
+.blog-library-result-bar p {
+  margin: 0;
+  color: #536879;
+  font-size: 13px;
+  font-weight: 700;
+}
+.blog-library-sort {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.blog-library-sort label {
+  color: #536879;
+  font-size: 12px;
+  font-weight: 700;
+}
+.blog-library-sort select {
+  min-height: 38px;
+  padding: 7px 32px 7px 10px;
+  border: 1px solid #c5d1d8;
+  border-radius: 7px;
+  background: #fff;
+  color: #29465b;
+  font: inherit;
+  font-size: 12px;
+}
+.blog-library-ready .blog-list-section,
+.blog-library-ready .blog-topics-section,
+.blog-library-ready section.section-muted { display: none !important; }
+.blog-library-section .blog-topic-grid { margin-top: 0; }
+.blog-library-section .blog-catalog-card { min-height: 100%; }
+.blog-catalog-card .blog-topic-copy { gap: 10px; }
+.blog-catalog-card .blog-topic-copy h3 { font-size: 18px; }
+.blog-catalog-card .blog-topic-copy p { line-height: 1.65; }
+.blog-card-keywords { margin: 2px 0 4px; }
+.blog-card-tag {
+  min-height: 25px;
+  padding: 4px 8px;
+  background: #f5f7f7;
+  color: #526b7d;
+  font-size: 10px;
+  font-weight: 700;
+}
+.blog-library-empty {
+  padding: 30px 20px;
+  border: 1px dashed #b9c9d2;
+  background: #f7f9fa;
+  color: #536879;
+  text-align: center;
+}
+.blog-library-empty h3 { margin: 0 0 7px; color: #17324a; font-size: 20px; }
+.blog-library-empty p { margin: 0 0 15px; font-size: 14px; }
+.blog-library-empty button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #173e5b;
+  border-radius: 7px;
+  background: #173e5b;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.blog-library-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 28px 0 8px;
+}
+.blog-page-button:disabled { opacity: .45; cursor: not-allowed; }
+.blog-page-status { color: #536879; font-size: 13px; font-weight: 750; }
+.blog-library-section button:focus-visible,
+.blog-library-section input:focus-visible,
+.blog-library-section select:focus-visible {
+  outline: 3px solid rgba(35, 111, 153, .28);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .blog-library-section { padding-top: 38px; }
+  .blog-library-controls { padding: 17px; }
+  .blog-library-result-bar { align-items: flex-start; flex-direction: column; }
+  .blog-library-sort { width: 100%; justify-content: space-between; }
+  .blog-library-sort select { flex: 1; max-width: 220px; }
+}
+@media (max-width: 520px) {
+  .blog-library-search-row { grid-template-columns: 1fr; }
+  .blog-library-clear { width: 100%; }
+  .blog-filter-chip { min-height: 36px; padding: 6px 10px; font-size: 11px; }
+  .blog-library-pagination { gap: 9px; }
+  .blog-page-button { padding: 9px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-filter-chip { transition: none; }
+}

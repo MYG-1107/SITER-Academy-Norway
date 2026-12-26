@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blogs & Explainers | SITER Academy Norway</title>
-  <meta name="description" content="Explore 140+ practical guides from SITER Academy Norway on artificial intelligence, computer science, ethical hacking, cybersecurity, software, cloud, data and technology careers.">
+  <meta name="description" content="Browse SITER Academy Norway’s searchable library of practical guides on AI, cybersecurity, software engineering, cloud, data, networking, computer science and technology careers.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#10243a">
   <link rel="canonical" href="https://siteracademynorge.no/en/blogs/">
@@ -12,17 +12,18 @@
   <link rel="alternate" hreflang="x-default" href="https://siteracademynorge.no/en/blogs/">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/blogs.css">
+  <link rel="stylesheet" href="/assets/css/blog-library.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SITER Academy Norway">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Blogs & Explainers | SITER Academy Norway">
-  <meta property="og:description" content="Explore IT, AI agents, cybersecurity, software development, cloud, data and global technology career guides from SITER Academy Norway.">
+  <meta property="og:description" content="Search and filter practical technology guides by subject, category and keyword.">
   <meta property="og:url" content="https://siteracademynorge.no/en/blogs/">
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=82">
   <meta property="og:image:alt" content="Computer circuit board and electronic components">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blogs & Explainers | SITER Academy Norway">
-  <meta name="twitter:description" content="Explore practical IT and computer guides, AI and data explainers, and country-by-country technology career guidance from SITER Academy Norway.">
+  <meta name="twitter:description" content="Search and filter practical technology guides by subject, category and keyword.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1572610865009-ac1ddf0189f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80">
   <link rel="icon" type="image/png" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
   <link rel="apple-touch-icon" href="/SITER%20Academy%20Norway%20-Title%20logo.png">
@@ -31,7 +32,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Blogs & Explainers",
-    "description": "Clear, research-led explainers from SITER Academy Norway.",
+    "description": "A searchable, category-organised library of research-led technology explainers from SITER Academy Norway.",
     "url": "https://siteracademynorge.no/en/blogs/",
     "isPartOf": {"@type": "WebSite", "name": "SITER Academy Norway", "url": "https://siteracademynorge.no/"}
   }
@@ -68,7 +69,7 @@
       <div class="breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Blogs</div>
       <span class="eyebrow">SITER Academy · Reading & explainers</span>
       <h1>Blogs & Explainers</h1>
-      <p>Explore carefully sourced IT and computer guides, practical AI explainers, cybersecurity advice, software tutorials and technology career guidance.</p>
+      <p>Explore the complete technology learning library. Search by keyword, browse subject categories and filter guides to find the information you need.</p>
     </div>
   </section>
 
@@ -91,7 +92,56 @@
           <a class="text-link" href="/en/blogs/what-is-nipah-virus/">Read the complete article →</a>
         </div>
       </article>
-      <section class="section blog-topics-section">
+    <section class="section blog-library-section" id="blog-library" hidden aria-labelledby="blog-library-title">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Complete reading library · 149 articles</span>
+      <h2 id="blog-library-title">Find a guide by category or keyword</h2>
+      <p>Browse every article in one place. Categories are organised around each article’s subject, while search matches titles, summaries, topics and related keywords.</p>
+    </div>
+
+    <div class="blog-library-controls">
+      <label class="blog-library-search-label" for="blog-search">Search the article library</label>
+      <div class="blog-library-search-row">
+        <input id="blog-search" name="q" type="search" placeholder="Try “AI agents”, “Python”, “TLS”, “database” or “cloud security”" autocomplete="off" aria-describedby="blog-search-help">
+        <button class="blog-library-clear" id="blog-clear-search" type="button">Clear search</button>
+      </div>
+      <p class="blog-library-help" id="blog-search-help">Search article titles, summaries, category topics and keywords. Multiple words narrow the results together.</p>
+
+      <div class="blog-popular-keywords" id="blog-popular-keywords" aria-label="Popular keyword searches"></div>
+
+      <div class="blog-category-filter-block">
+        <p class="blog-filter-heading">Browse by category</p>
+        <div class="blog-category-filters" id="blog-category-filters" aria-label="Filter articles by category"></div>
+      </div>
+
+      <div class="blog-library-result-bar">
+        <p id="blog-result-count" role="status" aria-live="polite">Preparing the article library…</p>
+        <div class="blog-library-sort">
+          <label for="blog-sort">Sort by</label>
+          <select id="blog-sort" name="sort">
+            <option value="recommended">Recommended</option>
+            <option value="title-asc">Title: A to Z</option>
+            <option value="title-desc">Title: Z to A</option>
+          </select>
+          <button class="blog-library-reset" id="blog-reset-filters" type="button">Reset filters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-topic-grid" id="blog-catalog-grid" aria-live="polite"></div>
+
+    <div class="blog-library-empty" id="blog-empty-state" hidden role="status">
+      <h3>No matching guides found</h3>
+      <p>Try a different keyword or remove the selected category filter.</p>
+      <button type="button" data-reset>Show all articles</button>
+    </div>
+
+    <nav class="blog-library-pagination" id="blog-pagination" aria-label="Blog search results pages" hidden></nav>
+  </div>
+</section>
+
+  <section class="section blog-topics-section">
   <div class="container">
     <div class="section-heading">
       <span class="eyebrow">Technology learning library</span>
@@ -438,5 +488,6 @@
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/blog-library.js" defer></script>
 </body>
 </html>
