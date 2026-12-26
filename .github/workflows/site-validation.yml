@@ -32,8 +32,10 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           python tests/test_mobile_navigation.py
+          python tests/test_blog_library.py
       - name: Validate JavaScript syntax
         run: |
+          node --check assets/js/blog-library.js
           node --check assets/js/site.js
           node --check assets/js/locale-switcher.js
           node --check assets/ejite/ejite.js
